@@ -98,6 +98,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `forge check`: inside an imported module, a module-level name that is also a builtin's (`let mut count = 0`, a helper `fn title()`) is the module's own binding, as at run time. The checker typed it as the builtin, so calls to the module's functions got function types and false T0005 warnings (`operator '+' cannot be applied to fn(Any, Any) -> Int and Int`). Names in imported function bodies no longer resolve to the importing file's functions either.
 
 
+### Security
+
+- **Dependency updates for 14 RustSec advisories** — `rustls` 0.23.46, `rustls-webpki`, `webpki-roots`, `tokio` 1.54, `url` 2.5.9, `quinn-udp`, `zstd` and others through `cargo update`; `rusqlite` 0.34 → 0.43 (bundled SQLite, RUSTSEC-2026-0459) and `ed25519-dalek` 2.2 → 3.0 (`curve25519-dalek` 5.1, RUSTSEC-2026-0620). `cargo audit` reports no vulnerabilities.
+
 ## [0.11.0] - 2026-10-11
 
 ### Added
