@@ -65,7 +65,9 @@ jobs:
         env:
           SECONDS_PER_TARGET: ${{ github.event.inputs.seconds || '900' }}
         run: |
-          cargo fuzz run --debug-assertions ${{ matrix.target }} "fuzz/corpus/${{ matrix.target }}" -- \
+          # The prebuilt cargo-fuzz is a musl binary and defaults to its own
+          # host triple, which the address sanitizer cannot build for.
+          cargo fuzz run --target x86_64-unknown-linux-gnu --debug-assertions ${{ matrix.target }} "fuzz/corpus/${{ matrix.target }}" -- \
             -max_total_time="$SECONDS_PER_TARGET" -timeout=30 -rss_limit_mb=4096 \
             -max_len=65536 -print_final_stats=1
       - name: Upload crashes

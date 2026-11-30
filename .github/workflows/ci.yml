@@ -127,7 +127,8 @@ jobs:
   eval-tasks:
     name: Eval tasks (references on both engines, both editions)
     needs: build-forge
-    runs-on: ubuntu-latest
+    # Pinned: setup-python has no Python 3.9 for newer runner images.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
