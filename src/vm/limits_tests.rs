@@ -348,6 +348,7 @@ fn fuel_keeps_hot_functions_out_of_the_jit() {
 // ---------------------------------------------------------------------------
 
 /// A server template built under `limits`, like `forge run --max-fuel ...`.
+#[cfg(feature = "host")]
 fn serve_template(source: &str, limits: Limits) -> crate::vm::serve::VmTemplate {
     let tokens = Lexer::new(source).tokenize().expect("lex");
     let program = Parser::new(tokens).parse_program().expect("parse");
@@ -360,6 +361,7 @@ fn serve_template(source: &str, limits: Limits) -> crate::vm::serve::VmTemplate 
         .expect("template")
 }
 
+#[cfg(feature = "host")]
 const HANDLERS: &str = r#"
 fn work() {
     let mut i = 0
@@ -378,6 +380,7 @@ fn hoard() {
 }
 "#;
 
+#[cfg(feature = "host")]
 #[test]
 fn every_request_fork_gets_a_fresh_budget() {
     use crate::runtime::server::{HandlerRequest, ServeEngine};
@@ -415,6 +418,7 @@ fn every_request_fork_gets_a_fresh_budget() {
     assert_eq!(call("work").0.as_u16(), 200);
 }
 
+#[cfg(feature = "host")]
 #[test]
 fn websocket_connections_have_their_own_budget() {
     use crate::runtime::server::ServeEngine;
