@@ -595,7 +595,10 @@ mod tests {
     #[test]
     fn hello_world_on_every_engine() {
         for engine in ENGINES {
-            let r = run_on(engine, "say \"hello\"\nprint(\"a\", \"b\")\nyell \"hi\"\n");
+            let r = run_on(
+                engine,
+                "println(\"hello\")\nprint(\"a\", \"b\")\nprintln(upper(\"hi\"))\n",
+            );
             assert!(r.ok, "{engine:?}: {:?}", r.error);
             assert_eq!(r.stdout, "hello\na bHI\n", "{engine:?}");
             let expected = if engine == Engine::Interp {
@@ -608,23 +611,23 @@ mod tests {
     }
 
     #[test]
-    fn natural_syntax_and_stdlib() {
+    fn syntax_and_stdlib() {
         let src = r#"
-set name to "Forge"
-define greet(who) {
+let name = "Forge"
+fn greet(who) {
     return "Hello, {who}!"
 }
-say greet(name)
+println(greet(name))
 let nums = [1, 2, 3, 4]
-say sum(map(nums, fn(x) { return x * x }))
-say math.sqrt(16)
-say json.stringify({ a: 1 })
-say regex.test("abc123", "[0-9]+")
+println(sum(map(nums, fn(x) { return x * x })))
+println(math.sqrt(16))
+println(json.stringify({ a: 1 }))
+println(regex.test("abc123", "[0-9]+"))
 let label = when 15 {
     < 13 -> "kid",
     else -> "older"
 }
-say label
+println(label)
 "#;
         for engine in ENGINES {
             let r = run_on(engine, src);
@@ -639,10 +642,10 @@ say label
     #[test]
     fn stderr_is_captured_separately() {
         for engine in ENGINES {
-            let r = run_on(engine, "let x = sus(42)\nsay x\n");
+            let r = run_on(engine, "eprintln(\"note\")\nprintln(42)\n");
             assert!(r.ok, "{engine:?}: {:?}", r.error);
             assert_eq!(r.stdout, "42\n");
-            assert!(r.stderr.contains("SUS CHECK"), "{engine:?}: {}", r.stderr);
+            assert!(r.stderr.contains("note"), "{engine:?}: {}", r.stderr);
             assert_eq!(r.output.len(), 2);
             assert_eq!(r.output[0].stream, "stderr");
         }
@@ -650,7 +653,7 @@ say label
 
     #[test]
     fn syntax_errors_have_a_position() {
-        let r = run_on(Engine::Auto, "say \"ok\"\nlet = 5\n");
+        let r = run_on(Engine::Auto, "println(\"ok\")\nlet = 5\n");
         let e = r.error.expect("syntax error");
         assert_eq!(e.kind, ErrorKind::Syntax);
         assert_eq!(e.line, 2);
@@ -660,7 +663,7 @@ say label
     #[test]
     fn runtime_errors_have_a_position_and_keep_output() {
         for engine in ENGINES {
-            let r = run_on(engine, "say \"before\"\nlet x = 1\nlet y = x / 0\n");
+            let r = run_on(engine, "println(\"before\")\nlet x = 1\nlet y = x / 0\n");
             assert!(!r.ok);
             assert_eq!(r.stdout, "before\n", "{engine:?}");
             let e = r.error.expect("runtime error");
@@ -689,7 +692,7 @@ say label
 
     #[test]
     fn the_budget_cannot_be_caught() {
-        let src = "while true {\n  try {\n    while true { }\n  } catch e {\n    say \"caught\"\n  }\n}\n";
+        let src = "while true {\n  try {\n    while true { }\n  } catch e {\n    println(\"caught\")\n  }\n}\n";
         for engine in ENGINES {
             let r = run(
                 src,
@@ -716,7 +719,7 @@ say label
     #[test]
     fn output_is_capped() {
         let r = run(
-            "let mut i = 0\nwhile i < 1000 { say \"0123456789\"\n i = i + 1 }\n",
+            "let mut i = 0\nwhile i < 1000 { println(\"0123456789\")\n i = i + 1 }\n",
             &RunOptions {
                 max_output: Some(100),
                 ..RunOptions::default()
@@ -756,10 +759,10 @@ say label
     #[test]
     fn thread_constructs_are_rejected_with_a_position() {
         for (src, line) in [
-            ("say 1\nlet h = spawn { return 1 }\n", 2),
+            ("println(1)\nlet h = spawn { return 1 }\n", 2),
             ("squad {\n}\n", 1),
-            ("say 1\n\ntimeout 1 seconds { say 2 }\n", 3),
-            ("schedule every 1 seconds { say 1 }\n", 1),
+            ("println(1)\n\ntimeout 1 seconds { println(2) }\n", 3),
+            ("schedule every 1 seconds { println(1) }\n", 1),
         ] {
             let r = run_on(Engine::Auto, src);
             let e = r.error.expect("unsupported");
@@ -866,7 +869,7 @@ say label
 
     #[test]
     fn check_reports_diagnostics() {
-        assert!(check("let x = 1\nsay x\n").is_empty());
+        assert!(check("let x = 1\nprintln(x)\n").is_empty());
         let d = check("let = 1\n");
         assert_eq!(d[0].severity, "error");
         assert_eq!(d[0].line, 1);

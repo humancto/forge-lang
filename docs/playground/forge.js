@@ -3,7 +3,7 @@
 //
 //   import { load } from "./forge.js";
 //   const forge = await load();                 // fetches ./pkg/forge_wasm_bg.wasm
-//   const r = forge.run('say "hi"', { engine: "auto" });
+//   const r = forge.run('println("hi")', { engine: "auto" });
 //   r.stdout            // "hi\n"
 //   r.error             // null | { kind, message, line, col, code?, trace? }
 //   forge.check(src)    // [{ severity, message, help?, code?, line, col, end_line, end_col }]

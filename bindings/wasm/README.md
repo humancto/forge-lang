@@ -37,7 +37,7 @@ a recent binaryen.
 import { load } from "./forge.js";
 const forge = await load();          // or load(bytes | WebAssembly.Module | URL)
 
-forge.run('say "hi"', { engine: "auto" });
+forge.run('println("hi")', { engine: "auto" });
 // { ok, stdout, stderr, output: [{stream, text}], truncated, engine: "vm"|"interp",
 //   elapsed_ms, error: null | { kind, message, line, col, code?, trace? } }
 // error.kind: "syntax" | "unsupported" | "compile" | "runtime" | "limit"

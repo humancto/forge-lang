@@ -29,7 +29,7 @@ test("version matches the crate", () => {
 
 test("hello world on every engine", () => {
   for (const engine of ENGINES) {
-    const r = forge.run('say "hello"\nyell "hi"', { engine });
+    const r = forge.run('println("hello")\nprintln(upper("hi"))', { engine });
     assert.equal(r.ok, true, `${engine}: ${JSON.stringify(r.error)}`);
     assert.equal(r.stdout, "hello\nHI\n");
     assert.equal(r.engine, engine === "interp" ? "interp" : "vm");
@@ -38,19 +38,19 @@ test("hello world on every engine", () => {
 
 test("clock, randomness and uuid work in wasm", () => {
   const r = forge.run(
-    'say time.unix() > 1700000000\nsay len(uuid())\nsay math.random_int(5, 5)\nlet t = cook(fn() { return 1 })\nwait 0.01 seconds\nsay "done"',
+    'println(time.unix() > 1700000000)\nprintln(len(uuid()))\nprintln(math.random_int(5, 5))\neprintln("timing")\nwait 0.01 seconds\nprintln("done")',
   );
   assert.equal(r.ok, true, JSON.stringify(r.error));
   assert.equal(r.stdout, "true\n36\n5\ndone\n");
-  assert.match(r.stderr, /COOKED/);
+  assert.match(r.stderr, /timing/);
 });
 
 test("errors carry kind and position", () => {
-  const syntax = forge.run("say 1\nlet = 2");
+  const syntax = forge.run("println(1)\nlet = 2");
   assert.equal(syntax.error.kind, "syntax");
   assert.equal(syntax.error.line, 2);
   for (const engine of ENGINES) {
-    const r = forge.run('say "a"\nlet x = 1 / 0', { engine });
+    const r = forge.run('println("a")\nlet x = 1 / 0', { engine });
     assert.equal(r.error.kind, "runtime");
     assert.equal(r.error.line, 2, engine);
     assert.equal(r.stdout, "a\n");
@@ -62,24 +62,24 @@ test("infinite loops stop at the fuel limit, uncatchably", () => {
     const r = forge.run("while true { }", { engine, maxInstructions: 2_000_000, maxSteps: 200_000 });
     assert.equal(r.error.kind, "limit", engine);
     assert.match(r.error.message, /fuel exhausted/);
-    const caught = forge.run("while true { try { while true { } } catch e { say 1 } }", { engine, maxInstructions: 200_000, maxSteps: 20_000 });
+    const caught = forge.run("while true { try { while true { } } catch e { println(1) } }", { engine, maxInstructions: 200_000, maxSteps: 20_000 });
     assert.equal(caught.error.kind, "limit", engine);
   }
 });
 
 test("channels work single-threaded; a receive that could never complete fails", () => {
   for (const engine of ENGINES) {
-    const r = forge.run("let ch = channel()\nsend(ch, 5)\nsay receive(ch)", { engine });
+    const r = forge.run("let ch = channel()\nsend(ch, 5)\nprintln(receive(ch))", { engine });
     assert.equal(r.stdout, "5\n", engine);
   }
   for (const engine of ["vm", "interp"]) {
-    const r = forge.run("let ch = channel()\nsay receive(ch)", { engine });
+    const r = forge.run("let ch = channel()\nprintln(receive(ch))", { engine });
     assert.match(r.error.message, /would wait forever/, engine);
   }
 });
 
 test("output is capped", () => {
-  const r = forge.run('repeat 1000 times { say "0123456789" }', { maxOutput: 55 });
+  const r = forge.run('for _ in range(1000) { println("0123456789") }', { maxOutput: 55 });
   assert.equal(r.truncated, true);
   assert.equal(r.stdout.length, 55);
 });
@@ -89,13 +89,13 @@ test("host capabilities fail clearly", () => {
     const r = forge.run(src);
     assert.match(r.error.message, /not available in the browser playground/, src);
   }
-  const spawn = forge.run("say 1\nlet h = spawn { return 1 }");
+  const spawn = forge.run("println(1)\nlet h = spawn { return 1 }");
   assert.equal(spawn.error.kind, "unsupported");
   assert.equal(spawn.error.line, 2);
 });
 
 test("check and format", () => {
-  assert.deepEqual(forge.check("let x = 1\nsay x"), []);
+  assert.deepEqual(forge.check("let x = 1\nprintln(x)"), []);
   const [d] = forge.check('fn f(a: Int) -> Int { return a }\nf("x")');
   assert.equal(d.line, 2);
   assert.match(d.code, /^T\d{4}$/);
@@ -134,12 +134,12 @@ test("deep callback recursion fails cleanly (last: may poison the instance)", ()
   // or an uncaught exception.
   for (const engine of ["vm", "interp"]) {
     const src =
-      "fn down(n) { if n == 0 { return 0 } return map([n], fn(x) { return down(x - 1) + 1 })[0] }\nsay down(5000)";
+      "fn down(n) { if n == 0 { return 0 } return map([n], fn(x) { return down(x - 1) + 1 })[0] }\nprintln(down(5000))";
     const r = forge.run(src, { engine });
     assert.equal(r.ok, false, engine);
     assert.match(r.error.message, /recursion/, engine);
     if (r.crashed) {
-      assert.throws(() => forge.run("say 1"), /crashed/);
+      assert.throws(() => forge.run("println(1)"), /crashed/);
       return;
     }
   }

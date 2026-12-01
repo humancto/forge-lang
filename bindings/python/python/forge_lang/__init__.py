@@ -1,7 +1,7 @@
 """Run untrusted Forge code from Python in a deny-by-default sandbox.
 
 >>> from forge_lang import Sandbox
->>> Sandbox().run('say "hello"').stdout
+>>> Sandbox().run('println("hello")').stdout
 'hello\\n'
 
 See https://github.com/humancto/forge-lang/tree/main/bindings/python
