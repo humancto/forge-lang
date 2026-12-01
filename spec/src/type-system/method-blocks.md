@@ -29,7 +29,7 @@ thing Person {
 
 give Person {
     define greet(it) {
-        say "Hello, I'm " + it.name
+        println("Hello, I'm " + it.name)
     }
 
     define birthday(it) {
@@ -43,7 +43,7 @@ Classic syntax:
 ```forge
 impl Person {
     fn greet(it) {
-        say "Hello, I'm " + it.name
+        println("Hello, I'm " + it.name)
     }
 }
 ```
@@ -158,7 +158,7 @@ give Car {
 
 give Car {
     define honk(it) {
-        say "Beep!"
+        println("Beep!")
     }
 }
 
@@ -197,11 +197,11 @@ Natural (`define`) and classic (`fn`) function syntax may be used interchangeabl
 ```forge
 give Greeter {
     define hello(it) {
-        say "hi from " + it.name
+        println("hi from " + it.name)
     }
 
     fn goodbye(it) {
-        say "bye from " + it.name
+        println("bye from " + it.name)
     }
 }
 ```

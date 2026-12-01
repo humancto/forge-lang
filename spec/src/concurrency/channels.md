@@ -142,7 +142,7 @@ spawn {
 // Consumer
 repeat 5 times {
     let val = receive(ch)
-    say "got: " + str(val)
+    println("got: " + str(val))
 }
 ```
 

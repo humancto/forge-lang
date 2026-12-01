@@ -8,7 +8,7 @@ Function declarations introduce named, callable units of code. Forge supports bo
 
 ```forge
 fn greet(name) {
-    say "Hello, {name}!"
+    println("Hello, {name}!")
 }
 ```
 
@@ -16,7 +16,7 @@ fn greet(name) {
 
 ```forge
 define greet(name) {
-    say "Hello, {name}!"
+    println("Hello, {name}!")
 }
 ```
 
@@ -30,7 +30,7 @@ Parameters are comma-separated identifiers enclosed in parentheses.
 fn add(a, b) {
     a + b
 }
-say add(3, 4)   // 7
+println(add(3, 4))   // 7
 ```
 
 ### No Parameters
@@ -39,7 +39,7 @@ Functions with no parameters use empty parentheses:
 
 ```forge
 fn hello() {
-    say "hello"
+    println("hello")
 }
 hello()
 ```
@@ -50,7 +50,7 @@ Parameters can have default values. Default values are used when the caller does
 
 ```forge
 fn greet(name, greeting = "Hello") {
-    say "{greeting}, {name}!"
+    println("{greeting}, {name}!")
 }
 greet("Alice")              // "Hello, Alice!"
 greet("Bob", "Hi")          // "Hi, Bob!"
@@ -66,7 +66,7 @@ Forge does not support variadic parameters (rest parameters). To accept a variab
 fn sum_all(numbers) {
     reduce(numbers, 0, fn(acc, n) { acc + n })
 }
-say sum_all([1, 2, 3, 4])  // 10
+println(sum_all([1, 2, 3, 4]))  // 10
 ```
 
 ## Return Type Annotation
@@ -91,7 +91,7 @@ The last expression in a function body is its return value. This is the idiomati
 fn double(x) {
     x * 2
 }
-say double(5)   // 10
+println(double(5))   // 10
 ```
 
 ### Explicit Return
@@ -114,7 +114,7 @@ fn log_if_positive(x) {
     if x <= 0 {
         return
     }
-    say "positive: {x}"
+    println("positive: {x}")
 }
 ```
 
@@ -130,7 +130,7 @@ let multiplier = 10
 fn scale(x) {
     x * multiplier      // accesses 'multiplier' from outer scope
 }
-say scale(5)    // 50
+println(scale(5))    // 50
 ```
 
 ## Recursion
@@ -142,7 +142,7 @@ fn factorial(n) {
     if n <= 1 { return 1 }
     n * factorial(n - 1)
 }
-say factorial(5)    // 120
+println(factorial(5))    // 120
 ```
 
 ```forge
@@ -150,7 +150,7 @@ fn fib(n) {
     if n <= 1 { return n }
     fib(n - 1) + fib(n - 2)
 }
-say fib(10)     // 55
+println(fib(10))     // 55
 ```
 
 ## Async Functions
@@ -179,7 +179,7 @@ Functions can be declared inside other functions:
 ```forge
 fn outer() {
     fn inner() {
-        say "inside"
+        println("inside")
     }
     inner()
 }
@@ -197,8 +197,8 @@ fn add(a, b) { a + b }
 fn sub(a, b) { a - b }
 
 let ops = [add, sub]
-say ops[0](10, 3)   // 13
-say ops[1](10, 3)   // 7
+println(ops[0](10, 3))   // 13
+println(ops[1](10, 3))   // 7
 ```
 
 ## Parameter Type Annotations

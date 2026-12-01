@@ -21,7 +21,7 @@
 | Concurrency           | Complete                  | `squad`/`spawn` structured concurrency, channels, `select`, `await_all`, `await_timeout`                   |
 | Packages              | Working                   | `forge.toml`, `forge install/add/update/search/publish`, semver resolution, lockfile checksums             |
 | Tooling               | Working                   | LSP, DAP, formatter, test runner with coverage, `forge doc`, `forge watch`                                 |
-| Type checker          | Gradual                   | Arity + type warnings; `--strict` turns them into errors                                                   |
+| Type checker          | Gradual, enforced         | Edition 2027 (the default): declared types are errors and checked at run time; unannotated code stays gradual |
 | Tests                 | 4,700+ Rust, 870+ Forge   | Plus a backend parity corpus (`tests/parity/`) run in CI                                                   |
 | Distribution          | Complete                  | crates.io, Homebrew, curl installer, GitHub Releases                                                       |
 
@@ -625,10 +625,10 @@ M1 (Bytecode Persistence + VM Parity)
 
 ---
 
-## Design Principles (Unchanged)
+## Design Principles
 
 1. **Internet-native** — HTTP, databases, crypto are language primitives
-2. **Human-readable** — natural syntax is first-class
+2. **Written right the first time** — one syntax, checked (edition 2027); measured by the eval harness
 3. **Errors are values** — no exceptions, no invisible control flow
 4. **Immutable by default** — `let` is immutable, `let mut` opts in
 5. **No null** — `Option<T>` is the only nullable path

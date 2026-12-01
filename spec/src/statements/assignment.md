@@ -9,7 +9,7 @@ Assignment statements change the value of an existing mutable binding. The targe
 ```forge
 let mut x = 10
 x = 20
-say x       // 20
+println(x)       // 20
 ```
 
 ### Natural Syntax
@@ -17,7 +17,7 @@ say x       // 20
 ```forge
 set mut x to 10
 change x to 20
-say x       // 20
+println(x)       // 20
 ```
 
 Both forms evaluate the right-hand expression and store the result in the named variable.
@@ -56,7 +56,7 @@ Compound assignment with `+=` on strings performs concatenation:
 ```forge
 let mut msg = "hello"
 msg += " world"
-say msg     // "hello world"
+println(msg)     // "hello world"
 ```
 
 ## Field Assignment
@@ -66,7 +66,7 @@ Fields on objects and struct instances can be assigned using dot notation:
 ```forge
 let mut user = { name: "Alice", age: 30 }
 user.age = 31
-say user.age    // 31
+println(user.age)    // 31
 ```
 
 Nested field assignment is supported:
@@ -74,7 +74,7 @@ Nested field assignment is supported:
 ```forge
 let mut config = { server: { port: 8080 } }
 config.server.port = 3000
-say config.server.port  // 3000
+println(config.server.port)  // 3000
 ```
 
 ## Index Assignment
@@ -84,11 +84,11 @@ Array elements and object keys can be assigned using bracket notation:
 ```forge
 let mut items = [10, 20, 30]
 items[1] = 99
-say items       // [10, 99, 30]
+println(items)       // [10, 99, 30]
 
 let mut obj = { a: 1, b: 2 }
 obj["a"] = 100
-say obj.a       // 100
+println(obj.a)       // 100
 ```
 
 ## Assignment Is Not an Expression

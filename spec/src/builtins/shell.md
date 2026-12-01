@@ -8,10 +8,10 @@ Executes a shell command and returns stdout as a string. Errors if the command f
 
 ```forge
 let files = sh("ls -la")
-say files
+println(files)
 
 let count = sh("wc -l < data.txt")
-say count
+println(count)
 ```
 
 ## shell(command) -> object
@@ -21,9 +21,9 @@ Executes a shell command and returns a detailed result object with `stdout`, `st
 ```forge
 let result = shell("git status")
 if result.ok {
-    say result.stdout
+    println(result.stdout)
 } else {
-    say "Error: " + result.stderr
+    println("Error: " + result.stderr)
 }
 ```
 
@@ -34,7 +34,7 @@ Executes a shell command and returns stdout split into an array of lines.
 ```forge
 let files = sh_lines("ls *.fg")
 for file in files {
-    say "Found: " + file
+    println("Found: " + file)
 }
 ```
 
@@ -44,8 +44,8 @@ Executes a shell command and parses stdout as JSON.
 
 ```forge
 let config = sh_json("cat package.json")
-say config.name
-say config.version
+println(config.name)
+println(config.version)
 ```
 
 ## sh_ok(command) -> bool
@@ -54,7 +54,7 @@ Executes a shell command and returns `true` if the exit code is 0.
 
 ```forge
 if sh_ok("which python3") {
-    say "Python 3 is installed"
+    println("Python 3 is installed")
 }
 ```
 
@@ -72,7 +72,7 @@ which("foobar")  // null
 Returns the current working directory as a string.
 
 ```forge
-say cwd()  // "/home/alice/project"
+println(cwd())  // "/home/alice/project"
 ```
 
 ## cd(path) -> null
@@ -81,7 +81,7 @@ Changes the current working directory.
 
 ```forge
 cd("/tmp")
-say cwd()  // "/tmp"
+println(cwd())  // "/tmp"
 ```
 
 ## pipe_to(command, input) -> string
@@ -90,7 +90,7 @@ Pipes `input` as stdin to the given command and returns stdout.
 
 ```forge
 let sorted = pipe_to("sort", "banana\napple\ncherry")
-say sorted
+println(sorted)
 // apple
 // banana
 // cherry

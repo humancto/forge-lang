@@ -39,9 +39,9 @@ let e = 10 % 3      // 1
 Integer division truncates toward zero. The result is always an integer when both operands are integers.
 
 ```forge
-say 7 / 2       // 3
-say -7 / 2      // -3
-say 7 / -2      // -3
+println(7 / 2)       // 3
+println(-7 / 2)      // -3
+println(7 / -2)      // -3
 ```
 
 ## Float Arithmetic
@@ -59,9 +59,9 @@ let c = 2.5 % 1.0      // 0.5
 When one operand is `int` and the other is `float`, the integer is promoted to a float before the operation. The result is always `float`.
 
 ```forge
-say 5 + 2.0      // 7.0
-say 10 / 3.0     // 3.3333333333333335
-say 3 * 1.5      // 4.5
+println(5 + 2.0)      // 7.0
+println(10 / 3.0)     // 3.3333333333333335
+println(3 * 1.5)      // 4.5
 ```
 
 ## String Concatenation
@@ -69,14 +69,14 @@ say 3 * 1.5      // 4.5
 The `+` operator concatenates two strings. If one operand is a string and the other is not, the non-string operand is converted to its string representation.
 
 ```forge
-say "hello" + " " + "world"    // "hello world"
-say "count: " + str(42)        // "count: 42"
+println("hello" + " " + "world")    // "hello world"
+println("count: " + str(42))        // "count: 42"
 ```
 
 For embedding expressions in strings, prefer [string interpolation](./string-interpolation.md):
 
 ```forge
-say "count: {42}"              // "count: 42"
+println("count: {42}")              // "count: 42"
 ```
 
 ## Unary Negation
@@ -85,8 +85,8 @@ The `-` prefix operator negates a numeric value.
 
 ```forge
 let x = 5
-say -x          // -5
-say -3.14       // -3.14
+println(-x)          // -5
+println(-3.14)       // -3.14
 ```
 
 ## Operator Precedence
@@ -100,8 +100,8 @@ Arithmetic operators follow standard mathematical precedence:
 Parentheses override precedence:
 
 ```forge
-say 2 + 3 * 4       // 14
-say (2 + 3) * 4     // 20
+println(2 + 3 * 4)       // 14
+println((2 + 3) * 4)     // 20
 ```
 
 See the [Operator Precedence](../appendix/precedence.md) appendix for the full precedence table including all operator categories.
@@ -111,7 +111,7 @@ See the [Operator Precedence](../appendix/precedence.md) appendix for the full p
 Dividing by zero produces a runtime error:
 
 ```forge
-say 10 / 0      // runtime error: division by zero
+println(10 / 0)      // runtime error: division by zero
 ```
 
 Float division by zero follows IEEE 754 rules and may produce infinity or NaN.

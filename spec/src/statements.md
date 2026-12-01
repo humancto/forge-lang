@@ -80,7 +80,7 @@ Forge does not require semicolons or other explicit statement terminators. State
 ```forge
 let x = 10
 let y = 20
-say x + y
+println(x + y)
 ```
 
 ## Blocks
@@ -91,7 +91,7 @@ A **block** is a sequence of statements enclosed in `{` and `}`. Blocks appear a
 let x = "outer"
 {
     let x = "inner"
-    say x           // "inner"
+    println(x)           // "inner"
 }
-say x               // "outer"
+println(x)               // "outer"
 ```

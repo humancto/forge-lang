@@ -24,7 +24,7 @@ Unit variants are used as simple enumeration values:
 
 ```forge
 set c to Red
-say c  // Red
+println(c)  // Red
 ```
 
 ### Data Variants
@@ -40,8 +40,8 @@ Data variants are constructed by calling the variant name as a function:
 ```forge
 set circle to Circle(5.0)
 set rect to Rect(3.0, 4.0)
-say circle  // Circle(5.0)
-say rect    // Rect(3.0, 4.0)
+println(circle)  // Circle(5.0)
+println(rect)    // Rect(3.0, 4.0)
 ```
 
 ### Mixed Variants
@@ -81,9 +81,9 @@ type Color = Red | Green | Blue
 let c = Red
 
 match c {
-    Red => say "Red!"
-    Green => say "Green!"
-    Blue => say "Blue!"
+    Red => println("Red!")
+    Green => println("Green!")
+    Blue => println("Blue!")
 }
 ```
 
@@ -97,10 +97,10 @@ type Shape = Circle(Float) | Rect(Float, Float)
 define describe_shape(s) {
     match s {
         Circle(r) => {
-            say "Circle with radius {r}, area = {3.14159 * r * r}"
+            println("Circle with radius {r}, area = {3.14159 * r * r}")
         }
         Rect(w, h) => {
-            say "Rectangle {w}x{h}, area = {w * h}"
+            println("Rectangle {w}x{h}, area = {w * h}")
         }
     }
 }
@@ -132,9 +132,9 @@ type Color = Red | Green | Blue
 
 // This handles all variants
 match c {
-    Red => say "Red!"
-    Green => say "Green!"
-    Blue => say "Blue!"
+    Red => println("Red!")
+    Green => println("Green!")
+    Blue => println("Blue!")
 }
 ```
 
@@ -144,8 +144,8 @@ The `_` pattern matches any value, serving as a catch-all:
 
 ```forge
 match c {
-    Red => say "It's red"
-    _ => say "It's not red"
+    Red => println("It's red")
+    _ => println("It's not red")
 }
 ```
 
@@ -162,8 +162,8 @@ These follow the same pattern matching conventions as user-defined ADTs:
 let x = Some(42)
 
 match x {
-    Some(val) => say "Got: {val}"
-    None => say "Nothing"
+    Some(val) => println("Got: {val}")
+    None => println("Nothing")
 }
 ```
 

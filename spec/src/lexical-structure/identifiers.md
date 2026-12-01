@@ -32,9 +32,9 @@ Identifiers are **case-sensitive**. The names `name`, `Name`, and `NAME` refer t
 let name = "alice"
 let Name = "Bob"
 let NAME = "CHARLIE"
-say name   // alice
-say Name   // Bob
-say NAME   // CHARLIE
+println(name)   // alice
+println(Name)   // Bob
+println(NAME)   // CHARLIE
 ```
 
 ## Reserved Words
@@ -76,7 +76,7 @@ give Person {
 }
 
 set p to craft Person { name: "Alice", age: 30 }
-say p.greet()  // Hi, I'm Alice
+println(p.greet())  // Hi, I'm Alice
 ```
 
 When `p.greet()` is called, the value of `p` is automatically bound to `it` inside the method body. The caller does not pass `it` explicitly.
@@ -101,14 +101,14 @@ A lone underscore (`_`) is a valid identifier. By convention, it is used as a pl
 
 ```forge
 match result {
-    Ok(_) => say "success"
-    Err(msg) => say "error: {msg}"
+    Ok(_) => println("success")
+    Err(msg) => println("error: {msg}")
 }
 ```
 
 ```forge
 for _, value in enumerate(items) {
-    say value
+    println(value)
 }
 ```
 
@@ -118,14 +118,14 @@ A new `let` or `set` declaration may reuse an identifier that is already in scop
 
 ```forge
 let x = 10
-say x        // 10
+println(x)        // 10
 
 if true {
     let x = 20
-    say x    // 20 (shadows outer x)
+    println(x)    // 20 (shadows outer x)
 }
 
-say x        // 10 (outer x is unchanged)
+println(x)        // 10 (outer x is unchanged)
 ```
 
 Shadowing creates a new binding; it does not mutate the original variable.

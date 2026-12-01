@@ -2,7 +2,7 @@
 
 # ⚒️ Forge
 
-### The internet-native programming language that reads like English.
+### The internet-native programming language built for code that AI agents write.
 
 Built-in HTTP, databases, crypto, AI, and a JIT compiler.<br>
 **22 stdlib modules. 200+ functions. No extra packages required.**
@@ -11,7 +11,7 @@ Built-in HTTP, databases, crypto, AI, and a JIT compiler.<br>
 [![Release](https://img.shields.io/github/v/release/humancto/forge-lang?color=%23ff6b35&style=flat-square)](https://github.com/humancto/forge-lang/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64ffda?style=flat-square)](LICENSE)
 [![Built with Rust](https://img.shields.io/badge/built_with-Rust-%23f74c00?style=flat-square)](https://www.rust-lang.org/)
-[![Tests](https://img.shields.io/badge/tests-2,200%2B_passing-64ffda?style=flat-square)](#project-status)
+[![Tests](https://img.shields.io/badge/tests-5,500%2B_passing-64ffda?style=flat-square)](#project-status)
 [![Stars](https://img.shields.io/github/stars/humancto/forge-lang?color=%23ff6b35&style=flat-square)](https://github.com/humancto/forge-lang/stargazers)
 [![crates.io](https://img.shields.io/crates/v/forge-lang?color=%23ff6b35&style=flat-square)](https://crates.io/crates/forge-lang)
 
@@ -61,7 +61,7 @@ db.execute("INSERT INTO users VALUES ('Alice')")
 let users = db.query("SELECT * FROM users")
 term.table(users)
 
-say crypto.sha256("password")
+println(crypto.sha256("password"))
 ```
 
 </td>
@@ -77,8 +77,8 @@ say crypto.sha256("password")
 |                                                      |                                 |                                       |
 | ---------------------------------------------------- | ------------------------------- | ------------------------------------- |
 | [⚡ Quick Example](#-see-it-in-action)               | [🎯 Why Forge?](#-why-forge)    | [📦 Installation](#-installation)     |
-| [🗣️ Dual Syntax](#️-dual-syntax)                      | [🚀 Quick Tour](#-quick-tour)   | [🏗️ Type System](#️-type-system)       |
-| [📚 Standard Library](#-standard-library-22-modules) | [⚡ Performance](#-performance) | [🎮 GenZ Debug Kit](#-genz-debug-kit) |
+| [✍️ One Syntax](#️-one-syntax-checked)                | [🚀 Quick Tour](#-quick-tour)   | [🏗️ Type System](#️-type-system)       |
+| [📚 Standard Library](#-standard-library-22-modules) | [⚡ Performance](#-performance) | [🕰️ Edition 2026](#️-edition-2026)     |
 | [🔧 CLI](#-cli-commands)                             | [📂 Examples](#-examples)       | [🏛️ Architecture](#️-architecture)     |
 | [📕 Book](#-the-book)                                | [🗺️ Roadmap](#️-roadmap)         | [🤝 Contributing](#-contributing)     |
 | [🤖 AI agents (MCP)](#-use-forge-from-an-ai-agent-mcp) | [🐍 Python](#-use-forge-from-python) | [🦀 Calling Rust](#-calling-rust-from-forge) |
@@ -137,87 +137,39 @@ forge                  # start REPL
 
 ---
 
-## 🗣️ Dual Syntax
+## ✍️ One Syntax, Checked
 
-Write it your way. Both compile identically.
-
-<table>
-<tr>
-<td width="50%">
-
-**✦ Natural — reads like English**
-
-```forge
-set name to "Forge"
-say "Hello, {name}!"
-
-define greet(who) {
-    say "Welcome, {who}!"
-}
-
-set mut score to 0
-repeat 5 times {
-    change score to score + 10
-}
-
-if score > 40 {
-    yell "You win!"
-} otherwise {
-    whisper "try again..."
-}
-```
-
-</td>
-<td width="50%">
-
-**⚙ Classic — familiar syntax**
+Forge has one way to write each thing, so a model (or a person) reading
+[`llms.txt`](llms.txt) writes correct code on the first try, and mistakes
+fail loudly instead of running wrong:
 
 ```forge
 let name = "Forge"
 println("Hello, {name}!")
 
-fn greet(who) {
-    println("Welcome, {who}!")
+fn greet(who: String) -> String {
+    return "Welcome, {who}!"
 }
 
 let mut score = 0
-for i in range(0, 5) {
+for _ in range(5) {
     score += 10
 }
 
 if score > 40 {
-    println("You win!")
+    println(greet(name))
 } else {
     println("try again...")
 }
 ```
 
-</td>
-</tr>
-</table>
+- **Declared types are enforced.** `fn total(xs: [Int]) -> Int` is checked before the program runs and at every call.
+- **No silent conversions.** `"total: " + 3` is an error; write `"total: {n}"` or `str(n)`.
+- **Stable error codes.** Every diagnostic has a code (`E0034`, `T0003`), a hint and `forge explain CODE`; `--error-format json` gives agents one JSON line per error.
+- **Measured.** An [evaluation harness](eval/README.md) scores how often a model writes a correct Forge program on the first try, and every language change has to hold that rate.
 
-<details>
-<summary><strong>📋 Full syntax mapping (click to expand)</strong></summary>
-
-| Concept    | Classic                    | Natural                     |
-| ---------- | -------------------------- | --------------------------- |
-| Variables  | `let x = 5`                | `set x to 5`                |
-| Mutable    | `let mut x = 0`            | `set mut x to 0`            |
-| Reassign   | `x = 10`                   | `change x to 10`            |
-| Functions  | `fn add(a, b) { }`         | `define add(a, b) { }`      |
-| Output     | `println("hi")`            | `say` / `yell` / `whisper`  |
-| Else       | `else { }`                 | `otherwise { }` / `nah { }` |
-| Async      | `async fn x() { }`         | `forge x() { }`             |
-| Await      | `await expr`               | `hold expr`                 |
-| Structs    | `struct Foo { }`           | `thing Foo { }`             |
-| Methods    | `impl Foo { }`             | `give Foo { }`              |
-| Interfaces | `interface Bar { }`        | `power Bar { }`             |
-| Construct  | `Foo { x: 1 }`             | `craft Foo { x: 1 }`        |
-| Fetch      | `fetch("url")`             | `grab resp from "url"`      |
-| Loops      | `for i in range(0, 3) { }` | `repeat 3 times { }`        |
-| Destruct   | `let {a, b} = obj`         | `unpack {a, b} from obj`    |
-
-</details>
+These are the rules of **edition 2027**, the default. Code written for the
+earlier edition still runs: see [Edition 2026](#️-edition-2026).
 
 ---
 
@@ -234,20 +186,12 @@ fn add(a, b) { return a + b }
 let double = fn(x) { return x * 2 }   // anonymous function
 ```
 
-### 🎤 The Output Trio
-
-```forge
-say "Normal volume"              // standard output
-yell "LOUD AND PROUD!"          // UPPERCASE + !
-whisper "quiet and gentle"       // lowercase + ...
-```
-
 ### Control Flow & Pattern Matching
 
 ```forge
-if score > 90 { say "A" }
-otherwise if score > 80 { say "B" }
-otherwise { say "C" }
+if score > 90 { println("A") }
+else if score > 80 { println("B") }
+else { println("C") }
 
 // When guards
 let label = when temp {
@@ -259,20 +203,19 @@ let label = when temp {
 // Algebraic data types + pattern matching
 type Shape = Circle(Float) | Rect(Float, Float)
 match Circle(5.0) {
-    Circle(r) => say "Area = {3.14 * r * r}"
-    Rect(w, h) => say "Area = {w * h}"
+    Circle(r) => println("Area = {3.14 * r * r}")
+    Rect(w, h) => println("Area = {w * h}")
 }
 ```
 
 ### 🔑 Innovation Keywords
 
 ```forge
-safe { risky_function() }                         // returns null on error
-must parse_config("app.toml")                     // crash with clear message
-check email is not empty                          // declarative validation
 retry 3 times { fetch("https://api.example.com") } // automatic retry
 timeout 5 seconds { long_operation() }             // enforced time limit
 wait 2 seconds                                     // sleep with units
+schedule every 5 minutes { cleanup() }             // recurring task
+let label = when temp { > 100 -> "hot", else -> "ok" }   // guards as an expression
 ```
 
 ### Collections & Functional
@@ -280,11 +223,11 @@ wait 2 seconds                                     // sleep with units
 ```forge
 let nums = [1, 2, 3, 4, 5]
 let result = nums.filter(fn(x) { return x % 2 == 0 }).map(fn(x) { return x * 2 })
-say result   // [4, 8]
+println(result)   // [4, 8]
 
 let user = { name: "Alice", age: 30 }
-say pick(user, ["name"])            // { name: "Alice" }
-say get(user, "email", "N/A")      // safe access with default
+println(pick(user, ["name"]))            // { name: "Alice" }
+println(get(user, "email", "N/A"))      // safe access with default
 ```
 
 ### Error Handling
@@ -301,8 +244,8 @@ fn halve_quotient(a, b) {
     return Ok(q / 2)
 }
 
-if is_err(halve_quotient(10, 0)) { say "failed" }
-say unwrap_or(halve_quotient(20, 2), 0)   // 5
+if is_err(halve_quotient(10, 0)) { println("failed") }
+println(unwrap_or(halve_quotient(20, 2), 0))   // 5
 ```
 
 ---
@@ -325,7 +268,7 @@ thing Person {
 }
 
 give Person {
-    define greet(it) {
+    fn greet(it) {
         return "Hi, I'm " + it.name
     }
 }
@@ -335,14 +278,14 @@ power Describable {
 }
 
 give Person the power Describable {
-    define describe(it) {
+    fn describe(it) {
         return it.name + " (" + it.role + ")"
     }
 }
 
-set p to craft Person { name: "Alice", age: 30 }
-say p.greet()                      // Hi, I'm Alice
-say satisfies(p, Describable)      // true
+let p = craft Person { name: "Alice", age: 30 }
+println(p.greet())                      // Hi, I'm Alice
+println(satisfies(p, Describable))      // true
 ```
 
 </td>
@@ -389,16 +332,16 @@ thing Address { street: String, city: String }
 thing Employee { name: String, has addr: Address }
 
 give Address {
-    define full(it) { return it.street + ", " + it.city }
+    fn full(it) { return it.street + ", " + it.city }
 }
 
-set emp to craft Employee {
+let emp = craft Employee {
     name: "Charlie",
     addr: craft Address { street: "123 Main St", city: "Portland" }
 }
 
-say emp.city        // delegated to emp.addr.city → "Portland"
-say emp.full()      // delegated to emp.addr.full() → "123 Main St, Portland"
+println(emp.city)        // delegated to emp.addr.city → "Portland"
+println(emp.full())      // delegated to emp.addr.full() → "123 Main St, Portland"
 ```
 
 | Keyword                 | Purpose                                     |
@@ -429,7 +372,7 @@ fn get_user(id: String) -> Json {
 
 // Client — just fetch
 let resp = fetch("https://api.github.com/repos/rust-lang/rust")
-say resp.json.stargazers_count
+println(resp.json.stargazers_count)
 ```
 
 ### 🗄️ Database (SQLite + PostgreSQL + MySQL)
@@ -452,16 +395,16 @@ mysql.close(conn)
 ```forge
 let token = jwt.sign({ user_id: 123, role: "admin" }, "secret", { expires: "1h" })
 let claims = jwt.verify(token, "secret")
-say claims.user_id       // 123
-say jwt.valid(token, "secret")  // true
+println(claims.user_id)       // 123
+println(jwt.valid(token, "secret"))  // true
 ```
 
 ### 🐚 Shell Integration
 
 ```forge
-say sh("whoami")                           // quick stdout
+println(sh("whoami"))                           // quick stdout
 let files = sh_lines("ls /etc | head -5")  // stdout as array
-if sh_ok("which docker") { say "Docker installed" }
+if sh_ok("which docker") { println("Docker installed") }
 let sorted = pipe_to(csv_data, "sort")     // pipe Forge data into shell
 ```
 
@@ -473,16 +416,16 @@ Shell builtins are opt-in: run scripts with `forge --allow-run run script.fg`.
 term.table(data)                   // formatted tables
 term.sparkline([1, 5, 3, 8, 2])   // inline charts ▁▅▃█▂
 term.bar("Progress", 75, 100)     // progress bars
-say term.red("Error!")             // 🔴 colored output
-say term.green("Success!")         // 🟢
+println(term.red("Error!"))             // 🔴 colored output
+println(term.green("Success!"))         // 🟢
 term.banner("FORGE")               // ASCII art banner
 ```
 
 ### 🔐 Crypto + 📄 CSV + 📁 File System
 
 ```forge
-say crypto.sha256("forge")                    // hash anything
-say crypto.base64_encode("secret")             // encode/decode
+println(crypto.sha256("forge"))                    // hash anything
+println(crypto.base64_encode("secret"))             // encode/decode
 
 let data = csv.read("users.csv")               // parse CSV files
 csv.write("output.csv", processed_data)         // write CSV
@@ -581,26 +524,25 @@ ab -n 20000 -c 200 http://127.0.0.1:9090/ping   # or use ab/wrk/oha
 
 ---
 
-## 🎮 GenZ Debug Kit
+## 🕰️ Edition 2026
 
-Debugging should have personality. Forge ships both classic and GenZ-flavored debug tools.
+Forge 0.11 and earlier defaulted to edition 2026, which also accepts a
+"natural" syntax (`set x to 5`, `say`, `define`, `otherwise`,
+`repeat 3 times`, `unpack`, `must`, `safe`, `check`), converts values to
+text in `"a" + 1`, treats type annotations as advisory, and ships the GenZ
+debug builtins (`sus`, `bruh`, `bet`, `no_cap`, `ick`, `cook`, `yolo`,
+`ghost`, `slay`). Edition 2027 removed these.
 
-```forge
-sus(my_object)         // 🔍 inspect any value (= debug/inspect)
-bruh("it broke")       // 💀 crash with a message (= panic)
-bet(score > 0)         // 💯 assert it's true (= assert)
-no_cap(result, 42)     // 🧢 assert equality (= assert_eq)
-ick(is_deleted)        // 🤮 assert it's false (= assert_false)
+Edition 2026 is still supported, and such code keeps its meaning once it
+names its edition:
+
+```bash
+forge --edition 2026 run old.fg       # one run
+forge fix --edition 2027 .            # or migrate the code (rewrites what it can, reports the rest)
 ```
 
-**Plus execution tools:**
-
-```forge
-cook { expensive_op() }           // ⏱️ profile execution time
-slay 1000 { fibonacci(20) }      // 📊 benchmark (1000 iterations)
-ghost { might_fail() }           // 👻 silent execution (swallow errors)
-yolo { send_analytics(data) }    // 🚀 fire-and-forget async
-```
+or `edition = "2026"` under `[project]` in `forge.toml`. What changed and
+how each form maps: [docs/editions/2027.md](docs/editions/2027.md).
 
 ---
 
@@ -657,9 +599,9 @@ export!(name = "hello", functions = [add, divide]);
 import native "target/release/libhello" as hello   // .so / .dylib / .dll added for you
 import { add } from native "target/release/libhello"
 
-say add(1, 2)                  // 3
-say hello.divide(7, 2)         // 3.5
-try { hello.divide(1, 0) } catch e { say e.message }   // division by zero
+println(add(1, 2))                  // 3
+println(hello.divide(7, 2))         // 3.5
+try { hello.divide(1, 0) } catch e { println(e.message) }   // division by zero
 ```
 
 ```bash
@@ -777,7 +719,7 @@ sb = Sandbox(
 )
 
 try:
-    print(sb.run('say "hello from Forge"').stdout)
+    print(sb.run('println("hello from Forge")').stdout)
 except ForgeError as e:                  # ForgeSyntaxError, ForgePermissionError,
     print(e.kind, e, e.stdout)           # ForgeRuntimeError, ForgeTimeoutError, ...
 ```
@@ -790,7 +732,6 @@ except ForgeError as e:                  # ForgeSyntaxError, ForgePermissionErro
 
 ```bash
 forge run examples/hello.fg        # basics
-forge run examples/natural.fg      # natural syntax
 forge run examples/types.fg        # type system — thing/give/power/craft/has
 forge run examples/api.fg          # REST API server
 forge run examples/data.fg         # data processing + visualization
@@ -842,6 +783,8 @@ Source (.fg) → Lexer → Tokens → Parser → AST → Type Checker
 
 ## 📕 The Book
 
+> The book was written for edition 2026 and uses its natural syntax throughout; run its examples with `forge --edition 2026`, or see [docs/editions/2027.md](docs/editions/2027.md) for the current forms.
+
 <p align="center">
   <a href="https://github.com/humancto/forge-lang/releases/download/v0.4.1/programming-forge.pdf">
     <img src="docs/cover.jpeg" alt="Programming Forge — The Internet-Native Language That Reads Like English" width="280">
@@ -862,10 +805,10 @@ Forge is **v0.11.0**. The bytecode VM is the default engine (including for `@ser
 
 | Metric                   |                            Value |
 | ------------------------ | -------------------------------: |
-| Lines of Rust            |                             60k+ |
+| Lines of Rust            |                            120k+ |
 | Standard library modules |                               22 |
 | Stdlib functions         |                             200+ |
-| Tests passing            | 2,200+ (1,600+ Rust, 600+ Forge) |
+| Tests passing            | 5,500+ (4,700+ Rust, 870+ Forge) |
 | Interactive lessons      |                               30 |
 | Example programs         |                              20+ |
 
@@ -885,7 +828,7 @@ Forge is **v0.11.0**. The bytecode VM is the default engine (including for `@ser
 
 | Version         | Focus                                                                                 |
 | --------------- | ------------------------------------------------------------------------------------- |
-| **v0.3** ✅     | Type system (thing/power/give/craft/has), GenZ debug kit, NPC module                  |
+| **v0.3** ✅     | Type system (thing/power/give/craft/has), NPC module                                  |
 | **v0.4** ✅     | JWT auth, MySQL, parameterized SQL (all DBs), CORS, PG TLS                            |
 | **v0.5–0.7** ✅ | Packages + registry, LSP/DAP, VM as default engine, native/AOT builds                 |
 | **v0.8** ✅     | `os`/`path` modules, `--allow-run`, SSRF guard, optional JIT/DB cargo features        |
@@ -948,7 +891,7 @@ Embedding Forge in a Rust host (for AI agents and automation) starts from deny-a
 let out = forge_lang::Sandbox::new()
     .allow_read(["./data"])
     .max_time(std::time::Duration::from_secs(5))
-    .run_source(r#"say "hi""#)?;
+    .run_source(r#"println("hi")"#)?;
 assert_eq!(out.stdout, "hi\n");
 ```
 

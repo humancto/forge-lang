@@ -26,7 +26,7 @@ If the receiver is an object and has a field named `method` whose value is calla
 let obj = {
     greet: fn(name) { "hello, {name}" }
 }
-say obj.greet("world")      // "hello, world"
+println(obj.greet("world"))      // "hello, world"
 ```
 
 ### 2. Static Method Lookup
@@ -59,7 +59,7 @@ give Circle {
 }
 
 let c = Circle { radius: 5.0 }
-say c.area()    // 78.53975
+println(c.area())    // 78.53975
 ```
 
 ### 4. Embedded Field Delegation
@@ -78,7 +78,7 @@ thing Pet {
 }
 
 let p = Pet { animal: Animal { name: "Rex" }, owner: "Alice" }
-say p.speak()   // "Rex speaks" (delegated to Animal.speak)
+println(p.speak())   // "Rex speaks" (delegated to Animal.speak)
 ```
 
 ### 5. Built-in String Methods
@@ -94,9 +94,9 @@ Strings have a small set of built-in methods that are resolved directly without 
 | `.chars()` | `array`     | Array of single-character strings |
 
 ```forge
-say "hello".upper()     // "HELLO"
-say "  hi  ".trim()     // "hi"
-say "abc".chars()       // ["a", "b", "c"]
+println("hello".upper())     // "HELLO"
+println("  hi  ".trim())     // "hi"
+println("abc".chars())       // ["a", "b", "c"]
 ```
 
 ### 6. Known Built-in Methods
@@ -107,13 +107,13 @@ This allows calling built-in functions with method syntax:
 
 ```forge
 let nums = [3, 1, 2]
-say nums.sort()             // [1, 2, 3]
-say nums.map(fn(x) { x * 2 })  // [6, 2, 4]
-say nums.filter(fn(x) { x > 1 })   // [3, 2]
+println(nums.sort())             // [1, 2, 3]
+println(nums.map(fn(x) { x * 2 }))  // [6, 2, 4]
+println(nums.filter(fn(x) { x > 1 }))   // [3, 2]
 
 let text = "hello world"
-say text.split(" ")        // ["hello", "world"]
-say text.starts_with("hello")  // true
+println(text.split(" "))        // ["hello", "world"]
+println(text.starts_with("hello"))  // true
 ```
 
 The full list of known built-in methods includes: `map`, `filter`, `reduce`, `sort`, `reverse`, `push`, `pop`, `len`, `contains`, `keys`, `values`, `enumerate`, `split`, `join`, `replace`, `find`, `flat_map`, `has_key`, `get`, `pick`, `omit`, `merge`, `entries`, `from_entries`, `starts_with`, `ends_with`, `upper`, `lower`, `trim`, `substring`, `index_of`, `last_index_of`, `pad_start`, `pad_end`, `capitalize`, `title`, `repeat_str`, `count`, `sum`, `min_of`, `max_of`, `any`, `all`, `unique`, `zip`, `flatten`, `group_by`, `chunk`, `slice`, `slugify`, `snake_case`, `camel_case`, `sample`, `shuffle`, `partition`, `diff`.
@@ -153,5 +153,5 @@ If method resolution exhausts all steps without finding a match, a runtime error
 
 ```forge
 let x = 42
-say x.nonexistent()     // runtime error: unknown method 'nonexistent'
+println(x.nonexistent())     // runtime error: unknown method 'nonexistent'
 ```

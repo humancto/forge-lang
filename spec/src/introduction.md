@@ -10,7 +10,7 @@ Forge is guided by three core principles:
 
 1. **Internet-native.** The operations developers perform most frequently — HTTP requests, database queries, JSON parsing, cryptographic hashing — are built into the language and its standard library. A REST API server is four lines. A database query is two.
 
-2. **Dual syntax.** Every construct in Forge has two spellings: a _classic syntax_ familiar to developers who have written JavaScript, Python, Rust, or Go; and a _natural-language syntax_ that reads like English prose. Both forms compile to identical internal representations and may be mixed freely within the same source file.
+2. **One syntax, checked.** Edition 2027, the default, has one spelling for each construct (the _classic syntax_ familiar from JavaScript, Python, Rust, or Go), enforces declared types, and never converts a value to text implicitly. Edition 2026 remains supported and additionally accepts a _natural-language syntax_ (`set x to 5`, `say`, `define`, `otherwise`); pages and examples that use it say so, and Part IV is its reference. A program selects its edition with `edition = "..."` in `forge.toml` or `forge --edition`.
 
 3. **Batteries included.** Forge ships 16 standard library modules with over 230 functions, 30 interactive tutorials, a built-in test runner, a formatter, an LSP server, and a project scaffolding tool. A single `cargo install` provides a complete development environment.
 

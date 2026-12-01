@@ -19,7 +19,7 @@ Executes a SQL SELECT query and returns an array of objects. Each object maps co
 ```forge
 let users = pg.query("SELECT id, name, email FROM users")
 for user in users {
-    say user.name
+    println(user.name)
 }
 ```
 
@@ -29,7 +29,7 @@ Executes a SQL statement that does not return rows. Returns the number of rows a
 
 ```forge
 let count = pg.execute("UPDATE users SET active = true WHERE last_login > now() - interval '30 days'")
-say count  // number of rows updated
+println(count)  // number of rows updated
 ```
 
 ### pg.close() -> null
@@ -56,7 +56,7 @@ pg.execute("INSERT INTO products (name, price) VALUES ('Gadget', 24.99)")
 
 let products = pg.query("SELECT * FROM products ORDER BY price")
 for p in products {
-    say p.name + " - $" + str(p.price)
+    println(p.name + " - $" + str(p.price))
 }
 
 pg.close()

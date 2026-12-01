@@ -43,8 +43,8 @@ Verifies the token signature and expiration, then returns the decoded claims as 
 
 ```forge
 let claims = jwt.verify(token, "my-secret")
-say claims.user_id  // 123
-say claims.role     // "admin"
+println(claims.user_id)  // 123
+println(claims.role)     // "admin"
 ```
 
 ### jwt.decode(token) -> object
@@ -53,9 +53,9 @@ Decodes the token **without** verifying the signature. Useful for debugging or i
 
 ```forge
 let decoded = jwt.decode(token)
-say decoded.header.alg      // "HS256"
-say decoded.header.typ      // "JWT"
-say decoded.payload.user_id // 123
+println(decoded.header.alg)      // "HS256"
+println(decoded.header.typ)      // "JWT"
+println(decoded.payload.user_id) // 123
 ```
 
 ### jwt.valid(token, secret) -> bool
@@ -64,9 +64,9 @@ Convenience function that returns `true` if the token is valid, `false` otherwis
 
 ```forge
 if jwt.valid(token, "secret") {
-    say "Token is valid"
+    println("Token is valid")
 } else {
-    say "Token is invalid or expired"
+    println("Token is invalid or expired")
 }
 ```
 
@@ -85,20 +85,20 @@ let token = jwt.sign({
     issuer: "forge-app"
 })
 
-say "Token: " + token
+println("Token: " + token)
 
 // Verify and extract claims
 let claims = jwt.verify(token, secret)
-say "User: " + claims.name    // Alice
-say "Role: " + claims.role    // admin
+println("User: " + claims.name)    // Alice
+println("Role: " + claims.role)    // admin
 
 // Decode without verification (for debugging)
 let decoded = jwt.decode(token)
-say "Algorithm: " + decoded.header.alg  // HS256
+println("Algorithm: " + decoded.header.alg)  // HS256
 
 // Quick validity check
-say jwt.valid(token, secret)         // true
-say jwt.valid(token, "wrong-key")    // false
+println(jwt.valid(token, secret))         // true
+println(jwt.valid(token, "wrong-key"))    // false
 ```
 
 ## Supported Algorithms

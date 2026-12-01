@@ -11,8 +11,8 @@ Mathematical operations and constants. All trigonometric functions use radians.
 | `math.inf` | `float` | Infinity          |
 
 ```forge
-say math.pi    // 3.141592653589793
-say math.e     // 2.718281828459045
+println(math.pi)    // 3.141592653589793
+println(math.e)     // 2.718281828459045
 ```
 
 ## Functions

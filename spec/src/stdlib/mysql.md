@@ -31,7 +31,7 @@ let users = mysql.query(conn, "SELECT * FROM users")
 // Parameterized query (prevents SQL injection)
 let users = mysql.query(conn, "SELECT * FROM users WHERE age > ? AND city = ?", [21, "Portland"])
 for user in users {
-    say user.name + " (age " + str(user.age) + ")"
+    println(user.name + " (age " + str(user.age) + ")")
 }
 ```
 
@@ -43,7 +43,7 @@ Executes a SQL statement that does not return rows (INSERT, UPDATE, DELETE, CREA
 mysql.execute(conn, "INSERT INTO users (name, age) VALUES (?, ?)", ["Alice", 30])
 
 let affected = mysql.execute(conn, "UPDATE users SET age = ? WHERE name = ?", [31, "Alice"])
-say affected  // 1
+println(affected)  // 1
 
 mysql.execute(conn, "DELETE FROM users WHERE id = ?", [5])
 ```
@@ -78,14 +78,14 @@ mysql.execute(conn, "INSERT INTO products (name, price) VALUES (?, ?)", ["Gizmo"
 // Query with parameters
 let cheap = mysql.query(conn, "SELECT * FROM products WHERE price < ? ORDER BY price", [20.0])
 for p in cheap {
-    say p.name + " - $" + str(p.price)
+    println(p.name + " - $" + str(p.price))
 }
 // Widget - $9.99
 // Gizmo - $14.50
 
 // Update
 let updated = mysql.execute(conn, "UPDATE products SET price = ? WHERE name = ?", [12.99, "Widget"])
-say "Updated " + str(updated) + " row(s)"
+println("Updated " + str(updated) + " row(s)")
 
 // Clean up
 mysql.execute(conn, "DROP TABLE products")

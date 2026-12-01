@@ -1,5 +1,7 @@
 # GenZ Debug Kit
 
+> **Edition 2026 only.** These builtins exist in edition 2026. Edition 2027, the default since Forge 0.12, removed them (`assert`, `assert_eq`, `eprintln` cover the same ground); run this page's examples with `forge --edition 2026`, and see [`docs/editions/2027.md`](https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md) for the replacements (`forge fix --edition 2027` rewrites old code).
+
 A set of debugging and assertion functions with personality. These are fully functional tools with expressive error messages -- not just jokes.
 
 ## sus(value) -> value

@@ -9,6 +9,8 @@ publisher: "Self-Published"
 cover_description: "A glowing anvil in a digital forge, sparks flying as molten code streams pour from it, forming HTTP requests, database queries, and terminal UI elements — all set against a dark navy background with subtle circuit-board patterns. The anvil sits on a workbench made of keyboard keys. The sparks form recognizable code symbols: curly braces, arrows, pipes. Color palette: deep navy (#0a192f), forge orange (#ff6b35), electric blue (#64ffda), white spark highlights."
 ---
 
+> **Edition note.** This book was written for edition 2026 and uses its natural syntax (`say`, `set x to`, `define`, `otherwise`, ...) and GenZ builtins throughout. Edition 2027 is the default since Forge 0.12: run the book's examples with `forge --edition 2026`, or see `docs/editions/2027.md` for the current forms (`forge fix --edition 2027` rewrites old code).
+
 # Programming Forge
 
 **The Internet-Native Language That Reads Like English**

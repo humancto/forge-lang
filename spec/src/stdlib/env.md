@@ -10,10 +10,10 @@ Returns the value of the environment variable `key`. Returns `null` if the varia
 
 ```forge
 let home = env.get("HOME")
-say home  // "/Users/alice"
+println(home)  // "/Users/alice"
 
 let port = env.get("PORT", "8080")
-say port  // "8080" if PORT is not set
+println(port)  // "8080" if PORT is not set
 ```
 
 ### env.set(key, value) -> null
@@ -30,7 +30,7 @@ Returns `true` if the environment variable `key` is set.
 
 ```forge
 if env.has("DATABASE_URL") {
-    say "Database configured"
+    println("Database configured")
 }
 ```
 
@@ -40,5 +40,5 @@ Returns an array of all environment variable names.
 
 ```forge
 let all_keys = env.keys()
-say len(all_keys)
+println(len(all_keys))
 ```

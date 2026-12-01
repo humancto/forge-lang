@@ -276,7 +276,7 @@ mod tests {
 
     #[test]
     fn test_my_feature() {
-        let output = run("say \"hello\"");
+        let output = run("println(\"hello\")");
         assert!(output.contains("hello"));
     }
 }
@@ -286,7 +286,7 @@ For Forge-level tests, create `.fg` files in `tests/` with `@test` functions:
 
 ```
 @test
-define my_test() {
+fn my_test() {
     assert(1 + 1 == 2)
     assert_eq(len("forge"), 5)
 }

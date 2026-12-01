@@ -96,7 +96,7 @@ Curly braces within a string literal delimit an _interpolation expression_. The 
 ```forge
 let name = "Forge"
 let version = 3
-say "Welcome to {name} v{version}!"
+println("Welcome to {name} v{version}!")
 // Output: Welcome to Forge v3!
 ```
 
@@ -104,9 +104,9 @@ Interpolation supports arbitrary expressions, not just variable names:
 
 ```forge
 let x = 7
-say "Seven squared is {x * x}"
-say "Length: {len("hello")}"
-say "Upper: {name}"
+println("Seven squared is {x * x}")
+println("Length: {len("hello")}")
+println("Upper: {name}")
 ```
 
 To include a literal `{` or `}` in a string without triggering interpolation, escape it: `"\{name\}"` is the seven characters `{name}`. A `{` that cannot start an interpolation (followed by a quote, or not closed on the line) and `{}` are also literal.
@@ -146,7 +146,7 @@ The `null` literal represents the absence of a value. It produces a value of typ
 
 ```forge
 let nothing = null
-say typeof(nothing)  // Null
+println(typeof(nothing))  // Null
 ```
 
 ## Array Literals

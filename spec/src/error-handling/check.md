@@ -1,5 +1,7 @@
 # Check
 
+> **Edition 2026 only.** The `check` statement is an edition 2026 form. Edition 2027, the default since Forge 0.12, removed it (`assert(condition, message)`); run this page's examples with `forge --edition 2026`, and see [`docs/editions/2027.md`](https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md) for the replacements (`forge fix --edition 2027` rewrites old code).
+
 The `check` statement provides declarative validation with clear error messages. It evaluates a condition and raises a runtime error if the check fails.
 
 ## Syntax

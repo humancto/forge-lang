@@ -127,7 +127,7 @@ give Dog the power Speakable {
 
 give Dog the power Trainable {
     define train(it, command) {
-        say it.name + " is learning " + command
+        println(it.name + " is learning " + command)
     }
 
     define obey(it, command) {

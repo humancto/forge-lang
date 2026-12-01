@@ -1,5 +1,7 @@
 # Safe and Must
 
+> **Edition 2026 only.** `safe` and `must` are edition 2026 forms. Edition 2027, the default since Forge 0.12, removed them (`try { } catch e { }` and `unwrap(expr)`); run this page's examples with `forge --edition 2026`, and see [`docs/editions/2027.md`](https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md) for the replacements (`forge fix --edition 2027` rewrites old code).
+
 `safe` and `must` provide two ends of the error handling spectrum: `safe` suppresses errors silently, while `must` crashes on error with a clear message.
 
 ## Safe Blocks

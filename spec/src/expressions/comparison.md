@@ -18,12 +18,12 @@ Comparison operators produce boolean values by comparing two operands. Logical o
 The `==` operator tests structural equality. Two values are equal if they have the same type and the same content.
 
 ```forge
-say 1 == 1              // true
-say "abc" == "abc"      // true
-say [1, 2] == [1, 2]   // true
-say null == null        // true
-say 1 == 1.0            // true (numeric promotion)
-say 1 == "1"            // false (different types)
+println(1 == 1)              // true
+println("abc" == "abc")      // true
+println([1, 2] == [1, 2])   // true
+println(null == null)        // true
+println(1 == 1.0)            // true (numeric promotion)
+println(1 == "1")            // false (different types)
 ```
 
 ### Numeric Comparison
@@ -31,11 +31,11 @@ say 1 == "1"            // false (different types)
 Integers and floats can be compared directly. When comparing an `int` with a `float`, the integer is promoted to float.
 
 ```forge
-say 3 < 5           // true
-say 3.14 > 2.71     // true
-say 10 >= 10        // true
-say 5 <= 3          // false
-say 1 < 2.5         // true (int promoted to float)
+println(3 < 5)           // true
+println(3.14 > 2.71)     // true
+println(10 >= 10)        // true
+println(5 <= 3)          // false
+println(1 < 2.5)         // true (int promoted to float)
 ```
 
 ### String Comparison
@@ -43,9 +43,9 @@ say 1 < 2.5         // true (int promoted to float)
 Strings are compared lexicographically (by Unicode code points).
 
 ```forge
-say "apple" < "banana"      // true
-say "abc" == "abc"          // true
-say "a" < "b"               // true
+println("apple" < "banana")      // true
+println("abc" == "abc")          // true
+println("a" < "b")               // true
 ```
 
 ### Null Comparison
@@ -53,10 +53,10 @@ say "a" < "b"               // true
 Only `null` is equal to `null`. Comparing `null` with any other value using `==` yields `false`.
 
 ```forge
-say null == null        // true
-say null == 0           // false
-say null == ""          // false
-say null == false       // false
+println(null == null)        // true
+println(null == 0)           // false
+println(null == "")          // false
+println(null == false)       // false
 ```
 
 ## Logical Operators
@@ -74,9 +74,9 @@ Forge supports two syntactic forms for each logical operator. Both forms are equ
 Returns `true` if both operands are truthy. Uses short-circuit evaluation: if the left operand is falsy, the right operand is not evaluated.
 
 ```forge
-say true and true       // true
-say true and false      // false
-say false and true      // false (right side not evaluated)
+println(true and true)       // true
+println(true and false)      // false
+println(false and true)      // false (right side not evaluated)
 ```
 
 ### Logical OR
@@ -84,9 +84,9 @@ say false and true      // false (right side not evaluated)
 Returns `true` if either operand is truthy. Uses short-circuit evaluation: if the left operand is truthy, the right operand is not evaluated.
 
 ```forge
-say false or true       // true
-say true or false       // true (right side not evaluated)
-say false or false      // false
+println(false or true)       // true
+println(true or false)       // true (right side not evaluated)
+println(false or false)      // false
 ```
 
 ### Logical NOT
@@ -94,10 +94,10 @@ say false or false      // false
 Returns the boolean negation of the operand. Applies truthiness rules.
 
 ```forge
-say not true        // false
-say not false       // true
-say !null           // true
-say not 0           // false (0 is truthy in Forge)
+println(not true)        // false
+println(not false)       // true
+println(!null)           // true
+println(not 0)           // false (0 is truthy in Forge)
 ```
 
 ## Short-Circuit Evaluation
@@ -139,17 +139,17 @@ Notably, the following values are **truthy** (unlike some other languages):
 
 ```forge
 if 0 {
-    say "zero is truthy"    // this executes
+    println("zero is truthy")    // this executes
 }
 
 if "" {
-    say "empty string is truthy"    // this executes
+    println("empty string is truthy")    // this executes
 }
 
 if null {
-    say "unreachable"
+    println("unreachable")
 } otherwise {
-    say "null is falsy"     // this executes
+    println("null is falsy")     // this executes
 }
 ```
 
@@ -164,8 +164,8 @@ From highest to lowest precedence:
 5. `or` / `||`
 
 ```forge
-say true or false and false     // true (and binds tighter than or)
-say not false and true          // true (not binds tightest)
+println(true or false and false)     // true (and binds tighter than or)
+println(not false and true)          // true (not binds tightest)
 ```
 
 See the [Operator Precedence](../appendix/precedence.md) appendix for the full table.

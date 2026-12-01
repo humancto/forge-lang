@@ -14,9 +14,9 @@ Unquoted fields that are exactly an integer (`42`, `-7`), a decimal (`3.25`) or 
 
 ```forge
 let data = csv.parse("name,age,active\nAlice,30,true\nBob,25,false")
-say data[0].name    // "Alice"
-say data[0].age     // 30
-say data[1].active  // false
+println(data[0].name)    // "Alice"
+println(data[0].age)     // 30
+println(data[1].active)  // false
 ```
 
 ### csv.stringify(rows) -> string
@@ -29,7 +29,7 @@ let rows = [
     { name: "Bob", age: 25 }
 ]
 let output = csv.stringify(rows)
-say output
+println(output)
 // name,age
 // Alice,30
 // Bob,25
@@ -44,7 +44,7 @@ Reads a CSV file from disk and parses it into an array of objects. Equivalent to
 ```forge
 let users = csv.read("users.csv")
 for user in users {
-    say user.name + ": " + str(user.email)
+    println(user.name + ": " + str(user.email))
 }
 ```
 

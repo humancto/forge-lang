@@ -43,7 +43,7 @@ thing Widget {
 change counter to 10
 
 let w = Widget {}
-say w.id    // 0, not 10 — default was captured at definition time
+println(w.id)    // 0, not 10 — default was captured at definition time
 ```
 
 The default value is the result of evaluating the expression at the point where the struct is defined. Subsequent changes to variables referenced in the default expression do not affect the stored default.
@@ -89,7 +89,7 @@ thing Greeter {
 }
 
 let g = Greeter {}
-say g.greeting    // "Hello, World!"
+println(g.greeting)    // "Hello, World!"
 ```
 
 Function calls, arithmetic, string concatenation, and other expressions are all valid defaults.

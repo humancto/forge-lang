@@ -23,15 +23,15 @@ Elements are accessed by zero-based integer index using bracket notation:
 
 ```forge
 let fruits = ["apple", "banana", "cherry"]
-say fruits[0]   // apple
-say fruits[1]   // banana
-say fruits[2]   // cherry
+println(fruits[0])   // apple
+println(fruits[1])   // banana
+println(fruits[2])   // cherry
 ```
 
 Negative indices count from the end of the array:
 
 ```forge
-say fruits[-1]  // cherry
+println(fruits[-1])  // cherry
 ```
 
 Accessing an out-of-bounds index produces a runtime error.
@@ -43,7 +43,7 @@ Arrays are mutable. Elements can be replaced by index assignment:
 ```forge
 let mut items = [1, 2, 3]
 items[0] = 10
-say items  // [10, 2, 3]
+println(items)  // [10, 2, 3]
 ```
 
 The `push()` built-in returns a new array with an element appended; assign
@@ -53,7 +53,7 @@ it back to append. The `.push()` method appends in place:
 let mut items = [1, 2]
 items = push(items, 3)
 items.push(4)
-say items  // [1, 2, 3, 4]
+println(items)  // [1, 2, 3, 4]
 ```
 
 In edition 2026 a statement `push(items, 3)` on a mutable variable also
@@ -67,8 +67,8 @@ The `pop()` built-in removes and returns the last element:
 ```forge
 let mut items = [1, 2, 3]
 let last = pop(items)
-say last   // 3
-say items  // [1, 2]
+println(last)   // 3
+println(items)  // [1, 2]
 ```
 
 ### Length
@@ -76,8 +76,8 @@ say items  // [1, 2]
 The `len()` built-in returns the number of elements:
 
 ```forge
-say len([1, 2, 3])  // 3
-say len([])          // 0
+println(len([1, 2, 3]))  // 3
+println(len([]))          // 0
 ```
 
 ### Spread
@@ -87,7 +87,7 @@ The spread operator `...` expands an array within another array literal:
 ```forge
 let a = [1, 2, 3]
 let b = [...a, 4, 5]
-say b  // [1, 2, 3, 4, 5]
+println(b)  // [1, 2, 3, 4, 5]
 ```
 
 ### Iteration
@@ -96,7 +96,7 @@ Arrays are iterable with `for`/`in`:
 
 ```forge
 for item in [10, 20, 30] {
-    say item
+    println(item)
 }
 ```
 
@@ -104,7 +104,7 @@ With `enumerate()` for index-value pairs:
 
 ```forge
 for i, item in enumerate(["a", "b", "c"]) {
-    say "{i}: {item}"
+    println("{i}: {item}")
 }
 ```
 
@@ -149,15 +149,15 @@ Fields are accessed with dot notation or bracket notation:
 
 ```forge
 let user = { name: "Alice", age: 30 }
-say user.name       // Alice
-say user["age"]     // 30
+println(user.name)       // Alice
+println(user["age"])     // 30
 ```
 
 Dot notation requires the field name to be a valid identifier. Bracket notation accepts any string expression, making it suitable for dynamic keys:
 
 ```forge
 let key = "name"
-say user[key]  // Alice
+println(user[key])  // Alice
 ```
 
 ### Mutation
@@ -168,7 +168,7 @@ Objects are mutable. Fields can be added, updated, or accessed dynamically:
 let mut obj = { x: 1 }
 obj.y = 2
 obj.x = 10
-say obj  // { x: 10, y: 2 }
+println(obj)  // { x: 10, y: 2 }
 ```
 
 ### Key Operations
@@ -191,7 +191,7 @@ The spread operator expands an object within another object literal:
 ```forge
 let base = { x: 1, y: 2 }
 let ext = { ...base, z: 3 }
-say ext  // { x: 1, y: 2, z: 3 }
+println(ext)  // { x: 1, y: 2, z: 3 }
 ```
 
 When keys conflict, later values overwrite earlier ones:
@@ -199,7 +199,7 @@ When keys conflict, later values overwrite earlier ones:
 ```forge
 let a = { x: 1, y: 2 }
 let b = { ...a, x: 10 }
-say b  // { x: 10, y: 2 }
+println(b)  // { x: 10, y: 2 }
 ```
 
 ### Iteration
@@ -209,7 +209,7 @@ Objects are iterable. A `for`/`in` loop over an object yields `[key, value]` pai
 ```forge
 let user = { name: "Alice", age: 30 }
 for key, value in user {
-    say "{key}: {value}"
+    println("{key}: {value}")
 }
 ```
 

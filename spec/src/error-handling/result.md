@@ -59,8 +59,8 @@ typeof(Err("x"))  // "Result"
 Results are displayed as `Ok(value)` or `Err(value)`:
 
 ```forge
-say Ok(42)              // Ok(42)
-say Err("not found")    // Err(not found)
+println(Ok(42))              // Ok(42)
+println(Err("not found"))    // Err(not found)
 ```
 
 In JSON serialization, Results produce `{ "Ok": value }` or `{ "Err": value }`.
@@ -129,8 +129,8 @@ Results can be matched in `match` expressions using `Ok` and `Err` patterns:
 let result = Ok(42)
 
 match result {
-    Ok(value) -> say "Got: " + str(value),
-    Err(msg) -> say "Error: " + msg
+    Ok(value) -> println("Got: " + str(value),)
+    Err(msg) -> println("Error: " + msg)
 }
 ```
 
@@ -148,7 +148,7 @@ fn divide(a, b) {
 
 let result = divide(10, 0)
 if is_err(result) {
-    say "Cannot divide: " + unwrap(Err("division by zero"))
+    println("Cannot divide: " + unwrap(Err("division by zero")))
 }
 ```
 

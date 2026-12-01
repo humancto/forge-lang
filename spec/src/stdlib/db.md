@@ -37,7 +37,7 @@ let users = db.query("SELECT * FROM users")
 
 // Parameterized query
 let result = db.query("SELECT * FROM users WHERE id = ?", [1])
-say result[0].name  // "Alice"
+println(result[0].name)  // "Alice"
 ```
 
 ### db.close() -> null
@@ -68,10 +68,10 @@ db.execute("INSERT INTO tasks (title) VALUES (?)", ["Deploy v2"])
 
 // Read
 let all_tasks = db.query("SELECT * FROM tasks")
-say all_tasks
+println(all_tasks)
 
 let pending = db.query("SELECT * FROM tasks WHERE done = ?", [0])
-say len(pending)  // 3
+println(len(pending))  // 3
 
 // Update
 db.execute("UPDATE tasks SET done = ? WHERE id = ?", [1, 1])
@@ -81,7 +81,7 @@ db.execute("DELETE FROM tasks WHERE id = ?", [3])
 
 // Verify
 let remaining = db.query("SELECT * FROM tasks")
-say remaining
+println(remaining)
 
 // Close
 db.close()

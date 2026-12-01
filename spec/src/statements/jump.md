@@ -12,7 +12,7 @@ The `return` statement exits the current function and optionally provides a retu
 fn square(x) {
     return x * x
 }
-say square(5)   // 25
+println(square(5))   // 25
 ```
 
 ### Return without a Value
@@ -24,7 +24,7 @@ fn maybe_log(x) {
     if x <= 0 {
         return          // returns null
     }
-    say "value: {x}"
+    println("value: {x}")
 }
 ```
 
@@ -36,7 +36,7 @@ The last expression in a function body is automatically used as the return value
 fn double(x) {
     x * 2           // implicit return
 }
-say double(5)   // 10
+println(double(5))   // 10
 ```
 
 When using `if`-`else` as the last statement, the last expression in the executed branch becomes the return value:
@@ -49,7 +49,7 @@ fn abs(x) {
         x
     }
 }
-say abs(-3)     // 3
+println(abs(-3))     // 3
 ```
 
 ### Return in Nested Blocks
@@ -65,7 +65,7 @@ fn find_first_negative(items) {
     }
     null
 }
-say find_first_negative([1, 2, -3, 4])  // -3
+println(find_first_negative([1, 2, -3, 4]))  // -3
 ```
 
 ### Return from Closures
@@ -82,7 +82,7 @@ fn process(items) {
     })
     results
 }
-say process([1, -2, 3])    // [2, 0, 6]
+println(process([1, -2, 3]))    // [2, 0, 6]
 ```
 
 ## Break
@@ -96,10 +96,10 @@ for i in range(0, 100) {
     if i >= 5 {
         break
     }
-    say i
+    println(i)
 }
 // Output: 0, 1, 2, 3, 4
-say "done"
+println("done")
 ```
 
 ### Break in While Loops
@@ -110,7 +110,7 @@ while true {
     if n >= 3 {
         break
     }
-    say n
+    println(n)
     n += 1
 }
 // Output: 0, 1, 2
@@ -128,7 +128,7 @@ loop {
         break
     }
 }
-say count   // 6
+println(count)   // 6
 ```
 
 ### Break in Nested Loops
@@ -141,7 +141,7 @@ for i in range(0, 3) {
         if j >= 2 {
             break       // exits inner loop only
         }
-        say "{i},{j}"
+        println("{i},{j}")
     }
     // continues with next i
 }
@@ -162,7 +162,7 @@ for i in range(0, 5) {
     if i == 2 {
         continue        // skip i == 2
     }
-    say i
+    println(i)
 }
 // Output: 0, 1, 3, 4
 ```
@@ -176,7 +176,7 @@ while i < 5 {
     if i % 2 == 0 {
         continue        // skip even numbers
     }
-    say i
+    println(i)
 }
 // Output: 1, 3, 5
 ```
@@ -191,7 +191,7 @@ for i in range(0, 3) {
         if j == 1 {
             continue    // skips j == 1 in inner loop
         }
-        say "{i},{j}"
+        println("{i},{j}")
     }
 }
 // Output: 0,0  0,2  1,0  1,2  2,0  2,2

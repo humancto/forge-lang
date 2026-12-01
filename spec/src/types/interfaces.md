@@ -57,7 +57,7 @@ The `satisfies()` built-in function checks whether a value's type satisfies a gi
 
 ```forge
 set alice to craft Person { name: "Alice", age: 30 }
-say satisfies(alice, Describable)   // true
+println(satisfies(alice, Describable))   // true
 ```
 
 If a type has not implemented the interface, `satisfies()` returns `false`:
@@ -68,7 +68,7 @@ thing Robot {
 }
 
 set r to craft Robot { id: 1 }
-say satisfies(r, Describable)   // false
+println(satisfies(r, Describable))   // false
 ```
 
 ## Multiple Interfaces

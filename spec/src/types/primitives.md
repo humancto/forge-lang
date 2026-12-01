@@ -10,14 +10,14 @@ The `Int` type represents a **64-bit signed integer**. Its range is -9,223,372,0
 let x = 42
 let y = -7
 let z = 0
-say typeof(x)  // Int
+println(typeof(x))  // Int
 ```
 
 Integer arithmetic follows standard rules. Division between two integers produces an integer result (truncating toward zero):
 
 ```forge
-say 7 / 2    // 3
-say -7 / 2   // -3
+println(7 / 2)    // 3
+println(-7 / 2)   // -3
 ```
 
 Integer overflow behavior is implementation-defined. The interpreter wraps on overflow (Rust's default for `i64` in release mode).
@@ -30,14 +30,14 @@ The `Float` type represents a **64-bit IEEE 754 double-precision floating-point 
 let pi = 3.14159
 let temp = -0.5
 let one = 1.0
-say typeof(pi)  // Float
+println(typeof(pi))  // Float
 ```
 
 When an arithmetic operation involves both an `Int` and a `Float`, the integer is implicitly promoted to a float, and the result is a `Float`:
 
 ```forge
-say 5 + 2.0    // 7.0
-say 10 / 3.0   // 3.3333333333333335
+println(5 + 2.0)    // 7.0
+println(10 / 3.0)   // 3.3333333333333335
 ```
 
 Special float values (`NaN`, `Infinity`, `-Infinity`) may arise from operations like division by zero on floats, but there is no literal syntax for these values.
@@ -51,7 +51,7 @@ let greeting = "Hello, World!"
 let empty = ""
 let multiline = """This is
 a raw string."""
-say typeof(greeting)  // String
+println(typeof(greeting))  // String
 ```
 
 ### Key Properties
@@ -64,8 +64,8 @@ say typeof(greeting)  // String
 ```forge
 let name = "Forge"
 let version = 3
-say "Welcome to {name} v{version}!"  // Welcome to Forge v3!
-say "Hello" + ", " + "World!"         // Hello, World!
+println("Welcome to {name} v{version}!")  // Welcome to Forge v3!
+println("Hello" + ", " + "World!")         // Hello, World!
 ```
 
 ### String Comparison
@@ -73,8 +73,8 @@ say "Hello" + ", " + "World!"         // Hello, World!
 Strings are compared lexicographically (byte-by-byte) using the standard comparison operators:
 
 ```forge
-say "apple" < "banana"   // true
-say "hello" == "hello"   // true
+println("apple" < "banana")   // true
+println("hello" == "hello")   // true
 ```
 
 ## Bool
@@ -84,7 +84,7 @@ The `Bool` type has exactly two values: `true` and `false`.
 ```forge
 let active = true
 let deleted = false
-say typeof(active)  // Bool
+println(typeof(active))  // Bool
 ```
 
 Boolean values result from comparison operators (`==`, `!=`, `<`, `>`, `<=`, `>=`) and logical operators (`&&`, `||`, `!`). They are the natural type for `if` conditions, `while` conditions, and other control flow predicates.
@@ -106,7 +106,7 @@ The `Null` type has exactly one value: `null`. It represents the absence of a me
 
 ```forge
 let nothing = null
-say typeof(nothing)  // Null
+println(typeof(nothing))  // Null
 ```
 
 `null` is returned by functions that have no explicit `return` statement. It is falsy in boolean contexts.

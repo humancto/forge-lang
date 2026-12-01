@@ -23,7 +23,7 @@ let label = when age {
     < 65 -> "adult",
     else -> "senior"
 }
-say label
+println(label)
 ```
 
 The scrutinee `age` is evaluated once. Each arm's operator and value are applied to the scrutinee in order. The first arm whose comparison returns `true` provides the result.
@@ -65,7 +65,7 @@ let status = when code {
 `when` produces a value and can be used anywhere an expression is expected:
 
 ```forge
-say when score {
+println(when score {)
     >= 90 -> "A",
     >= 80 -> "B",
     >= 70 -> "C",
@@ -86,9 +86,9 @@ let discount = when items {
 
 ```forge
 when temperature {
-    > 100 -> say "boiling",
-    < 0 -> say "freezing",
-    else -> say "normal"
+    > 100 -> println("boiling",)
+    < 0 -> println("freezing",)
+    else -> println("normal")
 }
 ```
 

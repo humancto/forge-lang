@@ -16,7 +16,7 @@ Each module is a first-class object. You can assign it to a variable:
 
 ```forge
 let m = math
-say m.pi    // 3.141592653589793
+println(m.pi)    // 3.141592653589793
 ```
 
 ## Module Index
