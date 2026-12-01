@@ -4,13 +4,13 @@
 
 import native "libhello_c" as c
 
-say c.mul(6, 7)
-say c.shout("hello from c")
-say c.count()
-say c.count(1, "two", [3])
-say c.checked_div(10, 3)
+println(c.mul(6, 7))
+println(c.shout("hello from c"))
+println(c.count())
+println(c.count(1, "two", [3]))
+println(c.checked_div(10, 3))
 try {
     c.checked_div(1, 0)
 } catch e {
-    say "caught: {e.message}"
+    println("caught: {e.message}")
 }

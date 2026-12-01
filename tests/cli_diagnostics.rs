@@ -32,7 +32,7 @@ fn error_snippets_name_the_file_relative_to_cwd() {
     let dir = scratch("snippet");
     std::fs::create_dir_all(dir.join("src")).unwrap();
     std::fs::write(dir.join("src/bad.fg"), "let x = 1\nsay x +\n").unwrap();
-    std::fs::write(dir.join("src/boom.fg"), "let a = [1]\nsay a[5]\n").unwrap();
+    std::fs::write(dir.join("src/boom.fg"), "let a = [1]\nprintln(a[5])\n").unwrap();
 
     for engine in [&["--interp"][..], &[][..]] {
         for (file, line) in [("src/bad.fg", 2), ("src/boom.fg", 2)] {
@@ -63,12 +63,12 @@ fn piped_cli_output_has_no_color() {
     std::fs::create_dir_all(dir.join("tests")).unwrap();
     std::fs::write(
         dir.join("tests/a_test.fg"),
-        "@test\ndefine passes() {\n    assert_eq(1, 1)\n}\n",
+        "@test\nfn passes() {\n    assert_eq(1, 1)\n}\n",
     )
     .unwrap();
     std::fs::write(
         dir.join("log.fg"),
-        "log.info(\"hello\")\nsay term.red(\"r\")\n",
+        "log.info(\"hello\")\nprintln(term.red(\"r\"))\n",
     )
     .unwrap();
 
@@ -98,7 +98,7 @@ fn block_comments_run_on_both_engines() {
     let dir = scratch("comments");
     std::fs::write(
         dir.join("c.fg"),
-        "/* header\n   spans lines */\nlet x = /* inline */ 41\nlet y = x + 1 /* a\n b */ say y\n/* unterminated? no */\n",
+        "/* header\n   spans lines */\nlet x = /* inline */ 41\nlet y = x + 1 /* a\n b */ println(y)\n/* unterminated? no */\n",
     )
     .unwrap();
     for engine in [&["--interp"][..], &[][..]] {
@@ -108,7 +108,7 @@ fn block_comments_run_on_both_engines() {
         assert!(out.status.success(), "{:?}", out);
         assert_eq!(String::from_utf8_lossy(&out.stdout), "42\n");
     }
-    std::fs::write(dir.join("u.fg"), "say 1\n/* never closed\nsay 2\n").unwrap();
+    std::fs::write(dir.join("u.fg"), "println(1)\n/* never closed\nsay 2\n").unwrap();
     let out = forge_in(&dir, &["run", "u.fg"], &[]);
     let stderr = String::from_utf8_lossy(&out.stderr);
     assert!(!out.status.success());

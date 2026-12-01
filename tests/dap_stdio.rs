@@ -122,7 +122,7 @@ fn dap_breakpoint_session_over_stdio() {
 #[test]
 fn dap_breakpoints_match_by_file_path() {
     let program = write_program("paths.fg", "let a = 1\nlet b = 2\nlet c = 3\n");
-    let other = write_program("other.fg", "say 1\nsay 2\n");
+    let other = write_program("other.fg", "println(1)\nprintln(2)\n");
     let mut dap = Dap::start();
     initialize(&mut dap);
     dap.request("launch", json!({"program": program, "stopOnEntry": false}));

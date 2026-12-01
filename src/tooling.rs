@@ -85,7 +85,7 @@ mod tests {
 
     #[test]
     fn clean_source_has_no_diagnostics() {
-        assert!(check_source("let x = 1\nsay x\n").is_empty());
+        assert!(check_source("let x = 1\nprintln(x)\n").is_empty());
     }
 
     #[test]

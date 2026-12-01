@@ -8,15 +8,16 @@
 // ===========================================================================
 
 @test
-define test_push_does_not_mutate_original() {
+fn test_push_does_not_mutate_original() {
     let arr = [1, 2, 3]
-    push(arr, 4)
-    // push does NOT mutate arr in the interpreter
+    let longer = push(arr, 4)
+    // push returns a new array and never changes its argument
     assert_eq(len(arr), 3)
+    assert_eq(len(longer), 4)
 }
 
 @test
-define test_pop_returns_last_element() {
+fn test_pop_returns_last_element() {
     // FIXED: pop() now returns the removed element (last item)
     let arr    = [10, 20, 30, 40]
     let popped = pop(arr)
@@ -26,14 +27,14 @@ define test_pop_returns_last_element() {
 }
 
 @test
-define test_pop_on_single_element() {
+fn test_pop_on_single_element() {
     let arr    = [42]
     let popped = pop(arr)
     assert_eq(popped, 42)
 }
 
 @test
-define test_array_built_with_map() {
+fn test_array_built_with_map() {
     // Functional way to grow an array - map is the reliable path
     let base = range(5)
     let doubled = map(base, fn(x) { return x * 2 })
@@ -43,7 +44,7 @@ define test_array_built_with_map() {
 }
 
 @test
-define test_array_built_with_filter() {
+fn test_array_built_with_filter() {
     let numbers = range(1, 11)
     let evens = filter(numbers, fn(x) { return x % 2 == 0 })
     assert_eq(len(evens), 5)
@@ -56,7 +57,7 @@ define test_array_built_with_filter() {
 // ===========================================================================
 
 @test
-define test_channel_is_free_function_api() {
+fn test_channel_is_free_function_api() {
     // send(ch, val) and receive(ch) - NOT ch.send() / ch.receive()
     let ch = channel(10)
     send(ch, "hello")
@@ -68,7 +69,7 @@ define test_channel_is_free_function_api() {
 }
 
 @test
-define test_channel_passes_any_type() {
+fn test_channel_passes_any_type() {
     let ch = channel(5)
     send(ch, 42)
     send(ch, "text")
@@ -82,7 +83,7 @@ define test_channel_passes_any_type() {
 }
 
 @test
-define test_channel_with_spawn() {
+fn test_channel_with_spawn() {
     let ch = channel(10)
     spawn {
         send(ch, 100)
@@ -100,7 +101,7 @@ define test_channel_with_spawn() {
 // ===========================================================================
 
 @test
-define test_enumerate_index_value_fields() {
+fn test_enumerate_index_value_fields() {
     let items = ["a", "b", "c", "d"]
     let indexed = enumerate(items)
     assert_eq(len(indexed), 4)
@@ -111,7 +112,7 @@ define test_enumerate_index_value_fields() {
 }
 
 @test
-define test_enumerate_iteration() {
+fn test_enumerate_iteration() {
     let names = ["Alice", "Bob", "Charlie"]
     let indexed = enumerate(names)
     // Use map to extract fields from enumerate results
@@ -128,7 +129,7 @@ define test_enumerate_iteration() {
 // ===========================================================================
 
 @test
-define test_string_method_upper_is_method() {
+fn test_string_method_upper_is_method() {
     // upper()/lower()/trim() are STRING METHODS, not global builtins
     let s = "hello world"
     assert_eq(s.upper(), "HELLO WORLD")
@@ -137,20 +138,20 @@ define test_string_method_upper_is_method() {
 }
 
 @test
-define test_string_method_chaining() {
+fn test_string_method_chaining() {
     let s = "  Hello World  "
     assert_eq(s.trim().lower(), "hello world")
 }
 
 @test
-define test_string_method_on_literal() {
+fn test_string_method_on_literal() {
     assert_eq("forge".upper(), "FORGE")
     assert_eq("FORGE".lower(), "forge")
 }
 
 // Global string functions that ARE available:
 @test
-define test_global_string_functions() {
+fn test_global_string_functions() {
     assert_eq(len("hello"),           5)
     assert_eq(split("a,b,c", ",")[0], "a")
     assert_eq(join(["a","b","c"], "-"), "a-b-c")
@@ -173,7 +174,7 @@ define test_global_string_functions() {
 // ===========================================================================
 
 @test
-define test_regex_test_not_match() {
+fn test_regex_test_not_match() {
     // regex.test() - boolean, NOT regex.match()
     assert(regex.test("hello123", "[a-z]+[0-9]+"))
     assert(!regex.test("HELLO", "[a-z]+"))
@@ -181,14 +182,14 @@ define test_regex_test_not_match() {
 }
 
 @test
-define test_regex_find_returns_first_match() {
+fn test_regex_find_returns_first_match() {
     // regex.find() returns the first matching substring
     let m = regex.find("foo bar baz", "[a-z]+")
     assert_eq(m, "foo")
 }
 
 @test
-define test_regex_find_all_returns_all() {
+fn test_regex_find_all_returns_all() {
     let matches = regex.find_all("one two three", "[a-z]+")
     assert_eq(len(matches), 3)
     assert_eq(matches[0], "one")
@@ -196,13 +197,13 @@ define test_regex_find_all_returns_all() {
 }
 
 @test
-define test_regex_replace_basic() {
+fn test_regex_replace_basic() {
     assert_eq(regex.replace("hello world", "world", "forge"), "hello forge")
     assert_eq(regex.replace("aabbaabb", "aa", "xx"), "xxbbxxbb")
 }
 
 @test
-define test_regex_split() {
+fn test_regex_split() {
     let parts = regex.split("one:two::three", ":+")
     assert_eq(len(parts), 3)
     assert_eq(parts[0], "one")
@@ -214,7 +215,7 @@ define test_regex_split() {
 // ===========================================================================
 
 @test
-define test_crypto_sha256_and_sha512() {
+fn test_crypto_sha256_and_sha512() {
     let h256 = crypto.sha256("abc")
     let h512 = crypto.sha512("abc")
     assert_eq(len(h256), 64)   // 256 bits = 64 hex chars
@@ -224,14 +225,14 @@ define test_crypto_sha256_and_sha512() {
 }
 
 @test
-define test_crypto_md5() {
+fn test_crypto_md5() {
     let h = crypto.md5("abc")
     assert_eq(len(h), 32)  // 128 bits = 32 hex chars
     assert_eq(crypto.md5("abc"), h)  // deterministic
 }
 
 @test
-define test_crypto_hmac_sha256() {
+fn test_crypto_hmac_sha256() {
     let sig1 = crypto.hmac_sha256("secret-key", "message")
     let sig2 = crypto.hmac_sha256("secret-key", "message")
     let sig3 = crypto.hmac_sha256("other-key",  "message")
@@ -241,7 +242,7 @@ define test_crypto_hmac_sha256() {
 }
 
 @test
-define test_crypto_base64_roundtrip() {
+fn test_crypto_base64_roundtrip() {
     let original = "Hello, Forge!"
     let encoded  = crypto.base64_encode(original)
     let decoded  = crypto.base64_decode(encoded)
@@ -250,7 +251,7 @@ define test_crypto_base64_roundtrip() {
 }
 
 @test
-define test_crypto_hex_roundtrip() {
+fn test_crypto_hex_roundtrip() {
     let original = "hello"
     let encoded  = crypto.hex_encode(original)
     let decoded  = crypto.hex_decode(encoded)
@@ -259,7 +260,7 @@ define test_crypto_hex_roundtrip() {
 }
 
 @test
-define test_crypto_random_bytes() {
+fn test_crypto_random_bytes() {
     let rb = crypto.random_bytes(16)
     assert_eq(len(rb), 32)  // 16 bytes = 32 hex chars
 }
@@ -269,7 +270,7 @@ define test_crypto_random_bytes() {
 // ===========================================================================
 
 @test
-define test_math_abs_various() {
+fn test_math_abs_various() {
     assert_eq(math.abs(0),    0)
     assert_eq(math.abs(5),    5)
     assert_eq(math.abs(-5),   5)
@@ -277,7 +278,7 @@ define test_math_abs_various() {
 }
 
 @test
-define test_math_floor_ceil_round() {
+fn test_math_floor_ceil_round() {
     assert_eq(math.floor(1.9),   1)
     assert_eq(math.floor(-1.1), -2)
     assert_eq(math.ceil(1.1),    2)
@@ -292,7 +293,7 @@ define test_math_floor_ceil_round() {
 }
 
 @test
-define test_math_max_min() {
+fn test_math_max_min() {
     assert_eq(math.max(3, 7),    7)
     assert_eq(math.max(-5, -1), -1)
     assert_eq(math.min(3, 7),    3)
@@ -301,7 +302,7 @@ define test_math_max_min() {
 }
 
 @test
-define test_math_pow_sqrt() {
+fn test_math_pow_sqrt() {
     assert_eq(math.pow(2, 0),   1.0)
     assert_eq(math.pow(2, 1),   2.0)
     assert_eq(math.pow(2, 8),   256.0)
@@ -314,7 +315,7 @@ define test_math_pow_sqrt() {
 }
 
 @test
-define test_math_trig_basic() {
+fn test_math_trig_basic() {
     assert(math.sin(0) == 0.0)
     assert(math.cos(0) == 1.0)
     assert(math.tan(0) == 0.0)
@@ -325,7 +326,7 @@ define test_math_trig_basic() {
 }
 
 @test
-define test_math_log_exp() {
+fn test_math_log_exp() {
     // log base e
     assert(math.log(1) == 0.0)
     assert(math.log(math.e) > 0.999)
@@ -337,7 +338,7 @@ define test_math_log_exp() {
 // ===========================================================================
 
 @test
-define test_json_null_value() {
+fn test_json_null_value() {
     let obj = { name: "Alice", middle: null }
     let s = json.stringify(obj)
     let p = json.parse(s)
@@ -345,7 +346,7 @@ define test_json_null_value() {
 }
 
 @test
-define test_json_nested_arrays() {
+fn test_json_nested_arrays() {
     let data = { matrix: [[1, 2], [3, 4], [5, 6]] }
     let s = json.stringify(data)
     let p = json.parse(s)
@@ -354,7 +355,7 @@ define test_json_nested_arrays() {
 }
 
 @test
-define test_json_numbers() {
+fn test_json_numbers() {
     let obj = { int_val: 42, float_val: 3.14, neg: -7 }
     let s = json.stringify(obj)
     let p = json.parse(s)
@@ -363,7 +364,7 @@ define test_json_numbers() {
 }
 
 @test
-define test_json_boolean_values() {
+fn test_json_boolean_values() {
     let obj = { yes: true, no: false }
     let s = json.stringify(obj)
     let p = json.parse(s)
@@ -376,7 +377,7 @@ define test_json_boolean_values() {
 // ===========================================================================
 
 @test
-define test_variable_not_visible_outside_block() {
+fn test_variable_not_visible_outside_block() {
     let mut caught = false
     try {
         let result = {
@@ -393,7 +394,7 @@ define test_variable_not_visible_outside_block() {
 }
 
 @test
-define test_function_params_are_local() {
+fn test_function_params_are_local() {
     fn f(x) { return x * 2 }
     fn g(x) { return x + 10 }
     assert_eq(f(5),  10)
@@ -405,7 +406,7 @@ define test_function_params_are_local() {
 }
 
 @test
-define test_nested_function_scope() {
+fn test_nested_function_scope() {
     fn outer(n) {
         fn inner(m) {
             return m + n   // inner captures n from outer
@@ -421,7 +422,7 @@ define test_nested_function_scope() {
 // ===========================================================================
 
 @test
-define test_error_type_field() {
+fn test_error_type_field() {
     try {
         let _ = 1 / 0
     } catch e {
@@ -433,7 +434,7 @@ define test_error_type_field() {
 }
 
 @test
-define test_error_on_wrong_arg_type() {
+fn test_error_on_wrong_arg_type() {
     let mut caught = false
     try {
         let _ = len(42)   // len() on a non-collection
@@ -444,7 +445,7 @@ define test_error_on_wrong_arg_type() {
 }
 
 @test
-define test_error_custom_message() {
+fn test_error_custom_message() {
     fn validate(age) {
         if age < 0   { return Err("age cannot be negative: {age}") }
         if age > 150 { return Err("unrealistic age: {age}") }
@@ -472,7 +473,7 @@ define test_error_custom_message() {
 // ===========================================================================
 
 @test
-define test_function_composition() {
+fn test_function_composition() {
     fn compose(f, g) {
         return fn(x) { return f(g(x)) }
     }
@@ -487,7 +488,7 @@ define test_function_composition() {
 }
 
 @test
-define test_partial_application_pattern() {
+fn test_partial_application_pattern() {
     fn multiply_by(n) {
         return fn(x) { return x * n }
     }
@@ -505,7 +506,7 @@ define test_partial_application_pattern() {
 }
 
 @test
-define test_memoize_pattern() {
+fn test_memoize_pattern() {
     // Manual memoization via object cache
     fn make_memoized_fib() {
         let cache = {}
@@ -526,7 +527,7 @@ define test_memoize_pattern() {
 }
 
 @test
-define test_reduce_sum_product_max() {
+fn test_reduce_sum_product_max() {
     let nums = [3, 1, 4, 1, 5, 9, 2, 6]
     let sum = reduce(nums, 0, fn(acc, x) { return acc + x })
     assert_eq(sum, 31)
@@ -541,7 +542,7 @@ define test_reduce_sum_product_max() {
 }
 
 @test
-define test_group_by_pattern() {
+fn test_group_by_pattern() {
     let people = [
         { name: "Alice", dept: "eng" },
         { name: "Bob",   dept: "sales" },
@@ -564,7 +565,7 @@ define test_group_by_pattern() {
 // ===========================================================================
 
 @test
-define test_adt_unit_and_tuple_mixed() {
+fn test_adt_unit_and_tuple_mixed() {
     type Expr = Num(Int) | Add(Int, Int) | Neg(Int) | Zero
     fn eval_expr(e) {
         match e {
@@ -581,7 +582,7 @@ define test_adt_unit_and_tuple_mixed() {
 }
 
 @test
-define test_adt_in_collection() {
+fn test_adt_in_collection() {
     type Status = Active | Inactive | Pending(String)
     let items = [Active, Inactive, Pending("review"), Active]
     let mut active_count = 0
@@ -596,7 +597,7 @@ define test_adt_in_collection() {
 }
 
 @test
-define test_adt_nested_match_arms() {
+fn test_adt_nested_match_arms() {
     type Tree = Leaf(Int) | Branch(Int, Int)
     fn sum_tree(t) {
         match t {
@@ -614,7 +615,7 @@ define test_adt_nested_match_arms() {
 // ===========================================================================
 
 @test
-define test_return_from_nested_loops() {
+fn test_return_from_nested_loops() {
     fn find_first_even(arr) {
         for x in arr {
             if x % 2 == 0 { return x }
@@ -627,7 +628,7 @@ define test_return_from_nested_loops() {
 }
 
 @test
-define test_break_with_result_variable() {
+fn test_break_with_result_variable() {
     let mut found = -1
     for i in range(20) {
         if i * i > 50 {
@@ -639,7 +640,7 @@ define test_break_with_result_variable() {
 }
 
 @test
-define test_continue_with_accumulator() {
+fn test_continue_with_accumulator() {
     let mut sum = 0
     for i in range(1, 21) {
         if i % 3 != 0 { continue }
@@ -650,7 +651,7 @@ define test_continue_with_accumulator() {
 }
 
 @test
-define test_while_until_convergence() {
+fn test_while_until_convergence() {
     // Newton's method sqrt approximation
     fn approx_sqrt(n) {
         let mut x = float(n) / 2.0
@@ -674,7 +675,7 @@ define test_while_until_convergence() {
 // ===========================================================================
 
 @test
-define test_object_deep_clone_via_json() {
+fn test_object_deep_clone_via_json() {
     // JSON roundtrip is a reliable deep clone
     let orig = { name: "Alice", scores: [95, 87, 92] }
     let clone = json.parse(json.stringify(orig))
@@ -683,7 +684,7 @@ define test_object_deep_clone_via_json() {
 }
 
 @test
-define test_object_transform_with_map() {
+fn test_object_transform_with_map() {
     let users = [
         { name: "Alice", age: 30 },
         { name: "Bob",   age: 25 }
@@ -697,7 +698,7 @@ define test_object_transform_with_map() {
 }
 
 @test
-define test_object_default_values() {
+fn test_object_default_values() {
     // get(obj, key, default) pattern for optional fields
     let config = { host: "localhost" }
     assert_eq(get(config, "host",    "unknown"),  "localhost")
@@ -711,7 +712,7 @@ define test_object_default_values() {
 // ===========================================================================
 
 @test
-define test_spawn_multiple_tasks() {
+fn test_spawn_multiple_tasks() {
     let t1 = spawn { 1 + 1 }
     let t2 = spawn { 2 + 2 }
     let t3 = spawn { 3 + 3 }
@@ -721,7 +722,7 @@ define test_spawn_multiple_tasks() {
 }
 
 @test
-define test_spawn_with_channel_fanout() {
+fn test_spawn_with_channel_fanout() {
     let ch = channel(20)
     spawn { send(ch, 10) }
     spawn { send(ch, 20) }
@@ -738,7 +739,7 @@ define test_spawn_with_channel_fanout() {
 // ===========================================================================
 
 @test
-define test_int_conversions_all_types() {
+fn test_int_conversions_all_types() {
     assert_eq(int("0"),     0)
     assert_eq(int("-100"), -100)
     assert_eq(int(3.99),    3)   // float truncates toward zero
@@ -750,14 +751,14 @@ define test_int_conversions_all_types() {
 }
 
 @test
-define test_float_conversions() {
+fn test_float_conversions() {
     assert_eq(float("3.14") > 3.13, true)
     assert_eq(float(42),   42.0)
     assert_eq(float(-5),  -5.0)
 }
 
 @test
-define test_str_all_types() {
+fn test_str_all_types() {
     assert_eq(str(0),     "0")
     assert_eq(str(-42),   "-42")
     assert_eq(str(3.14),  "3.14")
@@ -767,7 +768,7 @@ define test_str_all_types() {
 }
 
 @test
-define test_bool_conversion() {
+fn test_bool_conversion() {
     // Truthy/falsy values in conditions
     assert(int("1") == 1)
     assert(int("0") == 0)
@@ -778,7 +779,7 @@ define test_bool_conversion() {
 // ===========================================================================
 
 @test
-define test_string_split_edge_cases() {
+fn test_string_split_edge_cases() {
     // Split on not-present delimiter
     let parts = split("hello", ",")
     assert_eq(len(parts), 1)
@@ -789,21 +790,21 @@ define test_string_split_edge_cases() {
 }
 
 @test
-define test_string_replace_all_occurrences() {
+fn test_string_replace_all_occurrences() {
     let s = "aababc"
     let r = replace(s, "a", "x")
     assert_eq(r, "xxbxbc")
 }
 
 @test
-define test_string_index_of_not_found() {
+fn test_string_index_of_not_found() {
     assert_eq(index_of("hello", "xyz"), -1)
     assert_eq(index_of("", "a"),        -1)
     assert_eq(index_of("abc", ""),       0)  // empty string found at 0
 }
 
 @test
-define test_string_starts_with_ends_with_edge() {
+fn test_string_starts_with_ends_with_edge() {
     assert(starts_with("", ""))
     assert(ends_with("", ""))
     assert(starts_with("hello", ""))
@@ -812,7 +813,7 @@ define test_string_starts_with_ends_with_edge() {
 }
 
 @test
-define test_string_slice_boundaries() {
+fn test_string_slice_boundaries() {
     let s = "hello"
     assert_eq(slice(s, 0, 5), "hello")
     assert_eq(slice(s, 0, 0), "")
@@ -821,7 +822,7 @@ define test_string_slice_boundaries() {
 }
 
 @test
-define test_string_count_edge_cases() {
+fn test_string_count_edge_cases() {
     assert_eq(count("aaa", "a"),   3)
     assert_eq(count("aaa", "aa"),  1)  // non-overlapping
     assert_eq(count("", "a"),      0)
@@ -833,7 +834,7 @@ define test_string_count_edge_cases() {
 // ===========================================================================
 
 @test
-define test_db_schema_inspection() {
+fn test_db_schema_inspection() {
     db.open(":memory:")
     db.execute("CREATE TABLE events (id INTEGER PRIMARY KEY, name TEXT, ts INTEGER)")
     db.execute("INSERT INTO events VALUES (1, 'login', 1000)")
@@ -855,7 +856,7 @@ define test_db_schema_inspection() {
 }
 
 @test
-define test_db_null_handling() {
+fn test_db_null_handling() {
     db.open(":memory:")
     db.execute("CREATE TABLE t (id INTEGER, note TEXT)")
     db.execute("INSERT INTO t VALUES (1, NULL)")
@@ -870,13 +871,13 @@ define test_db_null_handling() {
 // ===========================================================================
 
 @test
-define test_deeply_nested_objects() {
+fn test_deeply_nested_objects() {
     let deep = { a: { b: { c: { d: { e: 42 } } } } }
     assert_eq(deep.a.b.c.d.e, 42)
 }
 
 @test
-define test_large_number_arithmetic() {
+fn test_large_number_arithmetic() {
     let big = 1000000000
     assert_eq(big * 2, 2000000000)
     assert_eq(big + big, 2000000000)
@@ -884,17 +885,17 @@ define test_large_number_arithmetic() {
 }
 
 @test
-define test_array_of_100_elements() {
+fn test_array_of_100_elements() {
     let arr = range(100)
     let sum = reduce(arr, 0, fn(acc, x) { return acc + x })
     assert_eq(sum, 4950)  // 0+1+...+99 = 99*100/2 = 4950
 }
 
 @test
-define test_string_of_repeated_chars() {
+fn test_string_of_repeated_chars() {
     let s = "a"
     let mut built = ""
-    repeat 10 times {
+    for _ in range(10) {
         built = built + s
     }
     assert_eq(len(built), 10)
@@ -902,7 +903,7 @@ define test_string_of_repeated_chars() {
 }
 
 @test
-define test_deep_recursion_100_levels() {
+fn test_deep_recursion_100_levels() {
     fn sum_down(n) {
         if n <= 0 { return 0 }
         return n + sum_down(n - 1)
@@ -911,7 +912,7 @@ define test_deep_recursion_100_levels() {
 }
 
 @test
-define test_many_objects_in_array() {
+fn test_many_objects_in_array() {
     let people = map(range(50), fn(i) {
         return { id: i, name: "person{i}", age: 20 + i }
     })
@@ -927,16 +928,16 @@ define test_many_objects_in_array() {
 // ===========================================================================
 
 @test
-define test_safe_recovers_from_multiple_error_types() {
-    safe { let _ = 1 / 0 }
-    safe { let _ = [1, 2][999] }
-    safe { let _ = int("not-a-number") }
-    safe { let _ = undefined_var }
+fn test_safe_recovers_from_multiple_error_types() {
+    try { let _ = 1 / 0 } catch _ { }
+    try { let _ = [1, 2][999] } catch _ { }
+    try { let _ = int("not-a-number") } catch _ { }
+    try { let _ = undefined_var } catch _ { }
     assert(true)
 }
 
 @test
-define test_retry_counts_correctly() {
+fn test_retry_counts_correctly() {
     let mut attempts = 0
     retry 5 times {
         attempts += 1
@@ -946,7 +947,7 @@ define test_retry_counts_correctly() {
 }
 
 @test
-define test_try_catch_reraise() {
+fn test_try_catch_reraise() {
     fn risky(n) {
         if n < 0 { let _ = 1 / 0 }
         return n * 2

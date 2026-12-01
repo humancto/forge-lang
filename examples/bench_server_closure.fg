@@ -28,7 +28,7 @@ let config = { multiplier: 200 }
 fn make_compute() {
     return fn(n) {
         let mut total = 0
-        repeat n * config.multiplier times {
+        for _ in range(n * config.multiplier) {
             total = total + 1
         }
         return total
@@ -48,4 +48,4 @@ fn cpu() -> Json {
     return { ok: true, work: result }
 }
 
-say "Closure-handler benchmark server ready on :9091"
+println("Closure-handler benchmark server ready on :9091")

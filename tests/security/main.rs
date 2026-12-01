@@ -154,7 +154,7 @@ fn sqlite_cannot_open_files_outside_the_grant() {
             &l.data,
             engine,
             &flags,
-            "db.open(\"app.db\")\ndb.execute(\"CREATE TABLE IF NOT EXISTS t(a)\")\nsay \"ok\"",
+            "db.open(\"app.db\")\ndb.execute(\"CREATE TABLE IF NOT EXISTS t(a)\")\nprintln(\"ok\")",
         );
         assert_eq!(text(&o).0, "ok\n", "{:?}", text(&o));
     }
@@ -164,7 +164,7 @@ fn sqlite_cannot_open_files_outside_the_grant() {
         &[],
         &[],
         &format!(
-            "db.open(\":memory:\")\ndb.execute(\"ATTACH DATABASE '{}' AS x\")\nsay \"ok\"",
+            "db.open(\":memory:\")\ndb.execute(\"ATTACH DATABASE '{}' AS x\")\nprintln(\"ok\")",
             lit(&l.data.join("other.db"))
         ),
     );
@@ -217,7 +217,7 @@ fn sandboxed_scripts_cannot_rewrite_forge_host_configuration() {
             &l.data,
             engine,
             &["--sandbox", "--allow-env"],
-            "env.set(\"MY_APP_MODE\", \"x\")\nsay env.get(\"MY_APP_MODE\")",
+            "env.set(\"MY_APP_MODE\", \"x\")\nprintln(env.get(\"MY_APP_MODE\"))",
         );
         assert_eq!(text(&o).0, "x\n", "{:?}", text(&o));
     }
@@ -310,14 +310,19 @@ fn oversized_allocations_are_errors_not_aborts() {
                 &l.data,
                 engine,
                 &["--sandbox"],
-                &format!("{}\nsay \"ESCAPED\"", src),
+                &format!("{}\nprintln(\"ESCAPED\")", src),
             );
             let (out, err) = text(&o);
             assert!(!out.contains("ESCAPED"), "{src}: {out}");
             assert_eq!(o.status.code(), Some(1), "{src}: aborted?\n{err}");
         }
         // A negative pad length pads nothing (it used to abort).
-        let o = run_cli(&l.data, engine, &["--sandbox"], "say pad_start(\"ab\", -5)");
+        let o = run_cli(
+            &l.data,
+            engine,
+            &["--sandbox"],
+            "println(pad_start(\"ab\", -5))",
+        );
         assert_eq!(text(&o).0, "ab\n", "{:?}", text(&o));
     }
 }
@@ -360,11 +365,11 @@ fn timeout_blocks_stop_everything_inside_them() {
         "let mut i = 0\nwhile true { i = i + 1 }\n",
     )
     .expect("write module");
-    let spin = |body: &str| format!("timeout 1 seconds {{\n{body}\n}}\nsay \"after\"");
+    let spin = |body: &str| format!("timeout 1 seconds {{\n{body}\n}}\nprintln(\"after\")");
     let squad_task =
         spin("squad {\n  spawn {\n    let mut i = 0\n    while true { i = i + 1 }\n  }\n}");
     let receive = spin("let ch = channel()\nreceive(ch)");
-    let channel_loop = spin("let ch = channel()\nfor v in ch { say v }");
+    let channel_loop = spin("let ch = channel()\nfor v in ch { println(v) }");
     let await_task =
         spin("let h = spawn {\n  let mut i = 0\n  while true { i = i + 1 }\n}\nawait h");
     let both = [
@@ -412,11 +417,11 @@ fn timeout_cancels_the_tasks_it_started() {
                      spawn { while true { send(ch, 1)\nwait(0.01) } }\n\
                    }\n\
                  }\n\
-               } catch e { say \"timed out\" }\n\
+               } catch e { println(\"timed out\") }\n\
                wait(0.3)\n\
                while !is_none(try_receive(ch)) { }\n\
                wait(0.5)\n\
-               say is_none(try_receive(ch))";
+               println(is_none(try_receive(ch)))";
     for engine in ENGINES {
         let o = run_cli_capped(&l.data, engine, src, Duration::from_secs(20))
             .unwrap_or_else(|| panic!("{engine:?} hung"));
@@ -435,14 +440,14 @@ fn deeply_nested_values_are_errors_not_stack_overflows() {
     let src = "let mut a = []\n\
                let mut i = 0\n\
                while i < 3000000 {\n  a = [a]\n  i = i + 1\n}\n\
-               try { json.stringify(a) } catch e { say e.message }\n\
-               try { json.pretty(a) } catch e { say e.message }\n\
+               try { json.stringify(a) } catch e { println(e.message) }\n\
+               try { json.pretty(a) } catch e { println(e.message) }\n\
                let mut b = []\n\
                let mut j = 0\n\
                while j < 3000000 {\n  b = [b]\n  j = j + 1\n}\n\
-               say a == b\n\
-               say len(str(a)) > 0\n\
-               say \"alive\"";
+               println(a == b)\n\
+               println(len(str(a)) > 0)\n\
+               println(\"alive\")";
     // The interpreter copies on every `a = [a]` (quadratic), so it never
     // gets this deep within a test's time; the VM builds it in a second.
     let o = run_cli_capped(&l.data, &[], src, Duration::from_secs(120))
@@ -615,7 +620,7 @@ fn blocking_waits_honour_the_deadline_on(engine: Engine) {
     // `squad`, which joins its tasks).
     let cases = [
         "let ch = channel()\nreceive(ch)",
-        "let ch = channel()\nfor x in ch { say x }",
+        "let ch = channel()\nfor x in ch { println(x) }",
         "let ch = channel()\nlet h = spawn { return receive(ch) }\nawait h",
         "let ch = channel()\nsquad { spawn { receive(ch) } }",
         "let ch = channel()\nlet h = spawn { receive(ch) }\nawait_all([h])",
@@ -646,7 +651,7 @@ fn output_cap_bounds_memory_between_polls_on(engine: Engine) {
         .engine(engine)
         .max_output(1000)
         .max_time(Duration::from_secs(20))
-        .run_source("let big = repeat_str(\"x\", 1000000)\nwhile true { say big }");
+        .run_source("let big = repeat_str(\"x\", 1000000)\nwhile true { println(big) }");
     match r {
         Err(SandboxError::OutputLimit { stdout, .. }) => assert!(stdout.len() <= 1000),
         other => panic!("{other:?}"),
@@ -665,7 +670,7 @@ fn host_stdin_and_argv_are_not_readable_without_process() {
 fn host_stdin_and_argv_are_not_readable_without_process_on(engine: Engine) {
     let out = Sandbox::new().engine(engine)
         .run_source(
-            "say term.confirm(\"ok?\")\nsay term.menu([\"a\", \"b\"])\nsay io.args()\nsay io.args_has(\"--x\")",
+            "println(term.confirm(\"ok?\"))\nprintln(term.menu([\"a\", \"b\"]))\nprintln(io.args())\nprintln(io.args_has(\"--x\"))",
         )
         .expect("not errors");
     assert_eq!(out.stdout, "false\nnull\n[]\nfalse\n");
@@ -674,14 +679,14 @@ fn host_stdin_and_argv_are_not_readable_without_process_on(engine: Engine) {
     let out = Sandbox::new()
         .engine(engine)
         .allow(Capability::Process)
-        .run_source("say io.args()")
+        .run_source("println(io.args())")
         .expect("runs");
     assert_eq!(out.stdout, "[]\n");
     let out = Sandbox::new()
         .engine(engine)
         .args(["tool.fg", "--top", "3"])
         .run_source(
-            "say io.args()\nsay io.args_get(\"--top\")\nlet t = spawn { io.args() }\nsay await t",
+            "println(io.args())\nprintln(io.args_get(\"--top\"))\nlet t = spawn { io.args() }\nprintln(await t)",
         )
         .expect("runs");
     assert_eq!(out.stdout, "[tool.fg, --top, 3]\n3\n[tool.fg, --top, 3]\n");

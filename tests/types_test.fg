@@ -1,7 +1,7 @@
 // types_test.fg — Type system, Option, Result, and type conversion tests
 
 @test
-define test_option_construction() {
+fn test_option_construction() {
     let s = Some(42)
     let n = None
     assert(is_some(s))
@@ -11,7 +11,7 @@ define test_option_construction() {
 }
 
 @test
-define test_option_unwrap() {
+fn test_option_unwrap() {
     assert_eq(unwrap(Some(42)), 42)
     assert_eq(unwrap(Some("hello")), "hello")
     assert_eq(unwrap(Some(true)), true)
@@ -19,7 +19,7 @@ define test_option_unwrap() {
 }
 
 @test
-define test_option_unwrap_or() {
+fn test_option_unwrap_or() {
     assert_eq(unwrap_or(Some(42), 99), 42)
     assert_eq(unwrap_or(None, 99), 99)
     assert_eq(unwrap_or(Some("a"), "b"), "a")
@@ -27,7 +27,7 @@ define test_option_unwrap_or() {
 }
 
 @test
-define test_option_equality() {
+fn test_option_equality() {
     assert(Some(1) == Some(1))
     assert(Some(1) != Some(2))
     assert(None == None)
@@ -38,7 +38,7 @@ define test_option_equality() {
 }
 
 @test
-define test_option_truthiness() {
+fn test_option_truthiness() {
     assert(Some(0))
     assert(Some(false))
     assert(Some(""))
@@ -46,7 +46,7 @@ define test_option_truthiness() {
 }
 
 @test
-define test_option_nested() {
+fn test_option_nested() {
     let x = Some(Some(42))
     assert(is_some(x))
     let inner = unwrap(x)
@@ -55,7 +55,7 @@ define test_option_nested() {
 }
 
 @test
-define test_option_in_collections() {
+fn test_option_in_collections() {
     let arr = [Some(1), None, Some(3)]
     assert(is_some(arr[0]))
     assert(is_none(arr[1]))
@@ -64,7 +64,7 @@ define test_option_in_collections() {
 }
 
 @test
-define test_option_pattern_match() {
+fn test_option_pattern_match() {
     let x = Some(42)
     let mut result = 0
     match x {
@@ -83,7 +83,7 @@ define test_option_pattern_match() {
 }
 
 @test
-define test_option_as_return_value() {
+fn test_option_as_return_value() {
     fn find_item(items, target) {
         for item in items {
             if item == target { return Some(item) }
@@ -95,7 +95,7 @@ define test_option_as_return_value() {
 }
 
 @test
-define test_option_display() {
+fn test_option_display() {
     assert_eq(str(Some(42)), "Some(42)")
     assert_eq(str(None), "None")
     assert_eq(typeof(Some(1)), "Option")
@@ -103,7 +103,7 @@ define test_option_display() {
 }
 
 @test
-define test_result_construction() {
+fn test_result_construction() {
     let ok = Ok(42)
     let err = Err("oops")
     assert(is_ok(ok))
@@ -113,7 +113,7 @@ define test_result_construction() {
 }
 
 @test
-define test_result_unwrap() {
+fn test_result_unwrap() {
     assert_eq(unwrap(Ok(42)), 42)
     assert_eq(unwrap(Ok("hello")), "hello")
     assert_eq(unwrap_or(Ok(42), 99), 42)
@@ -121,7 +121,7 @@ define test_result_unwrap() {
 }
 
 @test
-define test_result_try_operator() {
+fn test_result_try_operator() {
     fn safe_div(a, b) {
         if b == 0 { return Err("division by zero") }
         return Ok(a / b)
@@ -136,7 +136,7 @@ define test_result_try_operator() {
 }
 
 @test
-define test_type_conversions() {
+fn test_type_conversions() {
     assert_eq(int(3.14), 3)
     assert_eq(int("42"), 42)
     assert_eq(float(42), 42.0)
@@ -147,7 +147,7 @@ define test_type_conversions() {
 }
 
 @test
-define test_typeof_all_types() {
+fn test_typeof_all_types() {
     assert_eq(typeof(42), "Int")
     assert_eq(typeof(3.14), "Float")
     assert_eq(typeof("hello"), "String")

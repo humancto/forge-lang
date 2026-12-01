@@ -19,18 +19,27 @@ fn run_vm(source: &str) -> Result<crate::vm::value::Value, crate::vm::machine::V
 
 #[test]
 fn vm_must_unwraps_ok() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = run_vm("let x = must Ok(42)\nprintln(x)");
     assert!(result.is_ok());
 }
 
 #[test]
 fn vm_must_passes_through_plain_value() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = run_vm("let x = must 99\nprintln(x)");
     assert!(result.is_ok());
 }
 
 #[test]
 fn vm_must_crashes_on_err() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = run_vm("let x = must Err(\"boom\")");
     assert!(result.is_err());
     let err = result.unwrap_err();
@@ -43,6 +52,9 @@ fn vm_must_crashes_on_err() {
 
 #[test]
 fn vm_must_crashes_on_null() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = run_vm("let x = must null");
     assert!(result.is_err());
     let err = result.unwrap_err();

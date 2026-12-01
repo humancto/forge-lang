@@ -123,6 +123,10 @@ jobs:
         run: ./bin/forge --allow-run test tests/ --engine ${{ matrix.engine }}
       - name: Run the edition 2027 tests on the ${{ matrix.engine }} engine
         run: ./bin/forge --edition 2027 --allow-run test tests/edition2027 --engine ${{ matrix.engine }}
+      - name: Run the edition 2026 tests on the ${{ matrix.engine }} engine
+        # Edition 2026 stays supported: natural syntax, implicit `+`
+        # conversion, mutating push, the GenZ builtins.
+        run: ./bin/forge --edition 2026 --allow-run test tests/edition2026 --engine ${{ matrix.engine }}
 
   eval-tasks:
     name: Eval tasks (references on both engines, both editions)

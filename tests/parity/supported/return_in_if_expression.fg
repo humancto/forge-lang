@@ -6,17 +6,17 @@ fn classify(x) {
     let y = if x > 0 { return "pos" } else { "neg" }
     return "after " + y
 }
-say classify(1)
-say classify(-1)
+println(classify(1))
+println(classify(-1))
 
 fn guarded() {
     try {
         let v = if true { return 1 } else { 2 }
-        say "unreachable {v}"
+        println("unreachable {v}")
     } catch e {
         return -1
     }
     return 0
 }
-say guarded()
+println(guarded())
 [classify(1), classify(-1), guarded()]

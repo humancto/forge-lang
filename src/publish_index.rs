@@ -517,7 +517,7 @@ mod tests {
             ),
         )
         .unwrap();
-        std::fs::write(dir.join("main.fg"), "say \"hi\"\n").unwrap();
+        std::fs::write(dir.join("main.fg"), "println(\"hi\")\n").unwrap();
         std::fs::write(dir.join("src").join("lib.fg"), "fn f() { 1 }\n").unwrap();
     }
 
@@ -547,7 +547,7 @@ mod tests {
         let files = crate::publish::collect_files(&p);
         let a = build_archive(&p, "kv", "0.1.0", &files).unwrap();
         std::thread::sleep(std::time::Duration::from_millis(1100));
-        std::fs::write(p.join("main.fg"), "say \"hi\"\n").unwrap(); // new mtime
+        std::fs::write(p.join("main.fg"), "println(\"hi\")\n").unwrap(); // new mtime
         let b = build_archive(&p, "kv", "0.1.0", &files).unwrap();
         assert_eq!(sha256_hex(&a), sha256_hex(&b));
         std::fs::remove_dir_all(&root).unwrap();

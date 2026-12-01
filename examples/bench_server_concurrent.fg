@@ -35,7 +35,7 @@ fn ping() -> Json {
 @get("/cpu")
 fn cpu() -> Json {
     let mut total = 0
-    repeat 200000 times {
+    for _ in range(200000) {
         total = total + 1
     }
     return { ok: true, work: total }
@@ -53,4 +53,4 @@ fn fib_route() -> Json {
     return { ok: true, fib: fib(25) }
 }
 
-say "Concurrent benchmark server ready on :9090"
+println("Concurrent benchmark server ready on :9090")

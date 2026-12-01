@@ -100,7 +100,7 @@ fn removed_forms_are_syntax_errors_in_2027_and_run_in_2026() {
     for (source, replacement) in REMOVED_FORMS {
         for engine in ENGINES {
             let mut old: Vec<&str> = engine.to_vec();
-            old.push("run");
+            old.extend(["--edition", "2026", "run"]);
             let out = run(source, &old);
             let stdout = String::from_utf8_lossy(&out.stdout).to_lowercase();
             if !out.status.success() || stdout.trim() != "ok" {
@@ -180,7 +180,7 @@ fn removed_builtins_are_unknown_in_2027() {
             }
             // Edition 2026 keeps them (bruh fails on purpose).
             let mut args: Vec<&str> = engine.to_vec();
-            args.push("run");
+            args.extend(["--edition", "2026", "run"]);
             let out = run(call, &args);
             if out.status.success() == name.starts_with("bruh") {
                 failures.push(format!("2026 {:?} {}: {:?}", engine, call, out));
@@ -204,7 +204,7 @@ fn removed_builtins_are_unknown_in_2027() {
         if !warned {
             failures.push(format!("check 2027 {}: no T0006 with hint: {}", call, text));
         }
-        let out = run(call, &["check"]);
+        let out = run(call, &["--edition", "2026", "check"]);
         if String::from_utf8_lossy(&out.stdout).contains("T0006")
             || String::from_utf8_lossy(&out.stderr).contains("T0006")
         {
@@ -242,7 +242,7 @@ fn soft_keyword_constructs_still_work() {
     let source = "let xs = [{ n: 1 }, { n: 5 }]\nlet big = xs where n > 2\nprintln(len(big))\nretry 2 times { println(\"r\") }\nsafe {\n    println(\"s\")\n}\nlet v = must Ok(7)\nlet label = when v { < 5 -> \"low\", otherwise -> \"high\" }\nif v > 9 { println(\"no\") } otherwise { println(label) }\nset w to v\ncheck w > 0\nrepeat 1 times { say w }\nunpack {n} from xs[1]\nsay n";
     for engine in ENGINES {
         let mut args: Vec<&str> = engine.to_vec();
-        args.push("run");
+        args.extend(["--edition", "2026", "run"]);
         let out = run(source, &args);
         assert_eq!(
             String::from_utf8_lossy(&out.stdout),

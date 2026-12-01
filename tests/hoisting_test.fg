@@ -61,44 +61,44 @@ fn late_reader() { return late }
 fn twice(x) { return x * 2 }
 
 @test
-define test_call_before_definition() {
+fn test_call_before_definition() {
     assert_eq(avg, 4)
 }
 
 @test
-define test_mutual_recursion_across_order() {
+fn test_mutual_recursion_across_order() {
     assert(ten_is_even)
     assert(seven_is_odd)
 }
 
 @test
-define test_hoisted_function_reads_earlier_let() {
+fn test_hoisted_function_reads_earlier_let() {
     assert_eq(charged, 15)
 }
 
 @test
-define test_reading_a_later_let_is_undefined_until_it_runs() {
+fn test_reading_a_later_let_is_undefined_until_it_runs() {
     assert(contains(early_error, "late_reader"))
     assert_eq(late_value, "ready")
 }
 
 @test
-define test_decorated_function_is_hoisted_too() {
+fn test_decorated_function_is_hoisted_too() {
     return "decorated"
 }
 
 @test
-define test_decorated_value() {
+fn test_decorated_value() {
     assert_eq(decorated_value, "decorated")
 }
 
 @test
-define test_redefinition_is_unchanged() {
+fn test_redefinition_is_unchanged() {
     assert_eq(first_version, 1)
     assert_eq(second_version, 2)
 }
 
 @test
-define test_closure_calls_later_function() {
+fn test_closure_calls_later_function() {
     assert_eq(quadrupled, 12)
 }

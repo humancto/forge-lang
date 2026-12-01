@@ -1,2 +1,2 @@
 let n = 42
-say n[0]
+println(n[0])

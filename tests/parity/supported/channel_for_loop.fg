@@ -6,7 +6,7 @@ send(ch, 1)
 send(ch, 2)
 close(ch)
 for m in ch {
-    say m
+    println(m)
 }
 
 let ch2 = channel()
@@ -15,10 +15,10 @@ send(ch2, "b")
 send(ch2, "c")
 close(ch2)
 for m in ch2 {
-    say "first {m}"
+    println("first {m}")
     break
 }
-say receive(ch2)
+println(receive(ch2))
 
 let producer = channel()
 let h = spawn {
@@ -31,6 +31,6 @@ let mut total = 0
 for v in producer {
     total = total + v
 }
-say total
-say await h
+println(total)
+println(await h)
 3

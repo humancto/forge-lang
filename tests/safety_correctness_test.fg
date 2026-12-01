@@ -7,7 +7,7 @@
 // ===========================================================
 
 @test
-define test_try_catch_catches_runtime_error() {
+fn test_try_catch_catches_runtime_error() {
     let mut caught = false
     try {
         let _ = 1 / 0
@@ -20,7 +20,7 @@ define test_try_catch_catches_runtime_error() {
 }
 
 @test
-define test_try_catch_catches_index_error() {
+fn test_try_catch_catches_index_error() {
     let mut caught = false
     try {
         let _ = [1, 2, 3][99]
@@ -32,7 +32,7 @@ define test_try_catch_catches_index_error() {
 }
 
 @test
-define test_try_catch_catches_reference_error() {
+fn test_try_catch_catches_reference_error() {
     let mut caught = false
     try {
         let _ = undefined_variable_xyz
@@ -44,7 +44,7 @@ define test_try_catch_catches_reference_error() {
 }
 
 @test
-define test_try_catch_body_signals_propagate() {
+fn test_try_catch_body_signals_propagate() {
     // Return signal from catch body should bubble up correctly
     fn test_fn() {
         try {
@@ -58,7 +58,7 @@ define test_try_catch_body_signals_propagate() {
 }
 
 @test
-define test_try_catch_no_error_skips_catch() {
+fn test_try_catch_no_error_skips_catch() {
     let mut in_catch = false
     try {
         let _ = 1 + 1
@@ -69,7 +69,7 @@ define test_try_catch_no_error_skips_catch() {
 }
 
 @test
-define test_try_catch_nested() {
+fn test_try_catch_nested() {
     let mut outer_caught = false
     let mut inner_caught = false
     try {
@@ -93,7 +93,7 @@ define test_try_catch_nested() {
 // ===========================================================
 
 @test
-define test_negative_index_last_element() {
+fn test_negative_index_last_element() {
     let arr = [10, 20, 30, 40, 50]
     assert_eq(arr[-1], 50)  // last
     assert_eq(arr[-2], 40)  // second to last
@@ -101,7 +101,7 @@ define test_negative_index_last_element() {
 }
 
 @test
-define test_negative_index_out_of_bounds_caught() {
+fn test_negative_index_out_of_bounds_caught() {
     let mut caught = false
     try {
         let _ = [1, 2, 3][-99]
@@ -113,7 +113,7 @@ define test_negative_index_out_of_bounds_caught() {
 }
 
 @test
-define test_negative_index_on_single_element() {
+fn test_negative_index_on_single_element() {
     let arr = [42]
     assert_eq(arr[-1], 42)
     assert_eq(arr[0], 42)
@@ -124,7 +124,7 @@ define test_negative_index_on_single_element() {
 // ===========================================================
 
 @test
-define test_float_div_by_zero_gives_inf() {
+fn test_float_div_by_zero_gives_inf() {
     // 1.0 / 0.0 gives Float Infinity in Forge (IEEE 754)
     let inf = 1.0 / 0.0
     assert_eq(typeof(inf), "Float")
@@ -133,7 +133,7 @@ define test_float_div_by_zero_gives_inf() {
 }
 
 @test
-define test_int_div_by_zero_throws() {
+fn test_int_div_by_zero_throws() {
     let mut caught = false
     try {
         let _ = 1 / 0
@@ -145,7 +145,7 @@ define test_int_div_by_zero_throws() {
 }
 
 @test
-define test_int_div_truncates() {
+fn test_int_div_truncates() {
     assert_eq(7 / 2, 3)    // integer division truncates
     assert_eq(-7 / 2, -3)  // truncates toward zero
     assert_eq(7.0 / 2, 3.5) // float division
@@ -156,14 +156,14 @@ define test_int_div_truncates() {
 // ===========================================================
 
 @test
-define test_float_modulo() {
+fn test_float_modulo() {
     assert_eq(7.5 % 2.0, 1.5)
     assert_eq(10.0 % 3.0, 1.0)
     assert_eq(7 % 2.5, 2.0)   // int % float promotes
 }
 
 @test
-define test_modulo_by_zero_int_throws() {
+fn test_modulo_by_zero_int_throws() {
     let mut caught = false
     try {
         let _ = 5 % 0
@@ -178,7 +178,7 @@ define test_modulo_by_zero_int_throws() {
 // ===========================================================
 
 @test
-define test_call_non_function_caught() {
+fn test_call_non_function_caught() {
     let mut caught = false
     let not_a_fn = 42
     try {
@@ -191,7 +191,7 @@ define test_call_non_function_caught() {
 }
 
 @test
-define test_null_field_access_caught() {
+fn test_null_field_access_caught() {
     let mut caught = false
     try {
         let _ = null.something
@@ -203,7 +203,7 @@ define test_null_field_access_caught() {
 }
 
 @test
-define test_unary_minus_string_caught() {
+fn test_unary_minus_string_caught() {
     let mut caught = false
     try {
         let _ = -"hello"
@@ -218,7 +218,7 @@ define test_unary_minus_string_caught() {
 // ===========================================================
 
 @test
-define test_int_from_bool() {
+fn test_int_from_bool() {
     assert_eq(int(true), 1)
     assert_eq(int(false), 0)
 }
@@ -228,14 +228,14 @@ define test_int_from_bool() {
 // ===========================================================
 
 @test
-define test_unwrap_err() {
+fn test_unwrap_err() {
     let e = Err("something went wrong")
     let msg = unwrap_err(e)
     assert_eq(msg, "something went wrong")
 }
 
 @test
-define test_unwrap_err_on_ok_throws() {
+fn test_unwrap_err_on_ok_throws() {
     let mut caught = false
     try {
         let _ = unwrap_err(Ok(42))
@@ -250,7 +250,7 @@ define test_unwrap_err_on_ok_throws() {
 // ===========================================================
 
 @test
-define test_try_catch_return_value() {
+fn test_try_catch_return_value() {
     fn safe_div(a, b) {
         try {
             return Ok(a / b)
@@ -266,9 +266,9 @@ define test_try_catch_return_value() {
 }
 
 @test
-define test_safe_block_catches() {
+fn test_safe_block_catches() {
     // safe { } blocks should not crash the program
-    safe { let _ = 1 / 0 }
+    try { let _ = 1 / 0 } catch _ { }
     // execution continues here
     assert(true)
 }
@@ -278,7 +278,7 @@ define test_safe_block_catches() {
 // ===========================================================
 
 @test
-define test_split_empty_delimiter_gives_chars() {
+fn test_split_empty_delimiter_gives_chars() {
     // split with empty string => one element per character
     let chars = split("abc", "")
     assert_eq(len(chars), 3)
@@ -288,7 +288,7 @@ define test_split_empty_delimiter_gives_chars() {
 }
 
 @test
-define test_split_empty_delimiter_unicode() {
+fn test_split_empty_delimiter_unicode() {
     let chars = split("hi", "")
     assert_eq(len(chars), 2)
     assert_eq(chars[0], "h")
@@ -296,13 +296,13 @@ define test_split_empty_delimiter_unicode() {
 }
 
 @test
-define test_split_empty_string_with_empty_delimiter() {
+fn test_split_empty_string_with_empty_delimiter() {
     let chars = split("", "")
     assert_eq(len(chars), 0)
 }
 
 @test
-define test_split_normal_delimiter() {
+fn test_split_normal_delimiter() {
     let parts = split("a,b,c", ",")
     assert_eq(len(parts), 3)
     assert_eq(parts[0], "a")
@@ -310,7 +310,7 @@ define test_split_normal_delimiter() {
 }
 
 @test
-define test_split_multichar_delimiter() {
+fn test_split_multichar_delimiter() {
     let parts = split("one::two::three", "::")
     assert_eq(len(parts), 3)
     assert_eq(parts[0], "one")
@@ -319,7 +319,7 @@ define test_split_multichar_delimiter() {
 }
 
 @test
-define test_split_no_match_returns_whole() {
+fn test_split_no_match_returns_whole() {
     let parts = split("hello", ",")
     assert_eq(len(parts), 1)
     assert_eq(parts[0], "hello")

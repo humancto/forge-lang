@@ -57,7 +57,7 @@ fn spawned_tasks_wait_concurrently_on_both_engines() {
     let file = script(
         "spawn",
         "let mut tasks = []\n\
-         repeat 8 times {\n    tasks.push(spawn { wait(0.5)\n return 1 })\n}\n\
+         for _ in range(8) {\n    tasks.push(spawn { wait(0.5)\n return 1 })\n}\n\
          let mut n = 0\n\
          for t in tasks { n += await t }\n\
          println(n)\n",
@@ -115,7 +115,7 @@ fn wait_oversleeps_once_per_call_with_coarse_timers() {
     // late once. Counting 50 ms slices (each late) took about 3 s.
     let file = script(
         "slack",
-        "repeat 4 times { wait(0.25) }\nprintln(\"done\")\n",
+        "for _ in range(4) { wait(0.25) }\nprintln(\"done\")\n",
     );
     for engine in ENGINES {
         let mut cmd = forge(engine, &file);

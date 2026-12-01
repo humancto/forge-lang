@@ -1050,6 +1050,9 @@ mod tests {
 
     #[test]
     fn test_natural_keywords() {
+        // Tests an edition 2026 form.
+        let _edition =
+            crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
         assert_eq!(lex("set"), vec![Token::Set]);
         assert_eq!(lex("to"), vec![Token::To]);
         assert_eq!(lex("change"), vec![Token::Change]);
@@ -1063,6 +1066,9 @@ mod tests {
 
     #[test]
     fn test_innovation_keywords() {
+        // Tests an edition 2026 form.
+        let _edition =
+            crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
         assert_eq!(lex("when"), vec![Token::When]);
         assert_eq!(lex("must"), vec![Token::Must]);
         assert_eq!(lex("safe"), vec![Token::Safe]);
@@ -1075,6 +1081,9 @@ mod tests {
 
     #[test]
     fn test_forge_vocabulary() {
+        // Tests an edition 2026 form.
+        let _edition =
+            crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
         assert_eq!(lex("forge"), vec![Token::ForgeKw]);
         assert_eq!(lex("hold"), vec![Token::Hold]);
         assert_eq!(lex("emit"), vec![Token::Emit]);

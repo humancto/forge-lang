@@ -60,7 +60,7 @@ existed behave as they did. To measure tier v2:
 python3 eval/forge_eval.py validate --tier v2
 python3 eval/forge_eval.py generate --tier v2 --provider anthropic --lang forge --context llms \
     --out eval/runs/sonnet-v2
-python3 eval/forge_eval.py score eval/runs/sonnet-v2                  # VM, edition 2026
+python3 eval/forge_eval.py score eval/runs/sonnet-v2                  # VM, edition 2027 (the default)
 python3 eval/forge_eval.py score eval/runs/sonnet-v2 --edition 2027 --report-name report-2027
 python3 eval/forge_eval.py blind-pack --tier v2 --context llms --per-pack 10 --shuffle 1
 ```

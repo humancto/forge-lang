@@ -1,2 +1,2 @@
 let user = null
-say user.name
+println(user.name)

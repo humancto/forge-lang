@@ -8,7 +8,7 @@
 // ===========================================================================
 
 @test
-define test_typeof_primitives() {
+fn test_typeof_primitives() {
     assert_eq(typeof(42),        "Int")
     assert_eq(typeof(-7),        "Int")
     assert_eq(typeof(0),         "Int")
@@ -25,7 +25,7 @@ define test_typeof_primitives() {
 }
 
 @test
-define test_type_alias_same_as_typeof() {
+fn test_type_alias_same_as_typeof() {
     assert_eq(type(42),      "Int")
     assert_eq(type("hello"), "String")
     assert_eq(type(true),    "Bool")
@@ -34,7 +34,7 @@ define test_type_alias_same_as_typeof() {
 }
 
 @test
-define test_immutable_variable_cannot_reassign() {
+fn test_immutable_variable_cannot_reassign() {
     let mut caught = false
     try {
         let x = 10
@@ -46,7 +46,7 @@ define test_immutable_variable_cannot_reassign() {
 }
 
 @test
-define test_mutable_classic_syntax() {
+fn test_mutable_classic_syntax() {
     let mut counter = 0
     counter = counter + 1
     counter = counter + 1
@@ -54,43 +54,43 @@ define test_mutable_classic_syntax() {
 }
 
 @test
-define test_mutable_natural_syntax() {
-    set mut score to 0
-    change score to score + 10
-    change score to score + 10
+fn test_mutable_natural_syntax() {
+    let mut score = 0
+    score = score + 10
+    score = score + 10
     assert_eq(score, 20)
 }
 
 @test
-define test_compound_add_assign() {
+fn test_compound_add_assign() {
     let mut x = 10
     x += 5
     assert_eq(x, 15)
 }
 
 @test
-define test_compound_sub_assign() {
+fn test_compound_sub_assign() {
     let mut x = 10
     x -= 3
     assert_eq(x, 7)
 }
 
 @test
-define test_compound_mul_assign() {
+fn test_compound_mul_assign() {
     let mut x = 6
     x *= 7
     assert_eq(x, 42)
 }
 
 @test
-define test_compound_div_assign() {
+fn test_compound_div_assign() {
     let mut x = 24
     x /= 4
     assert_eq(x, 6)
 }
 
 @test
-define test_modulo_operator() {
+fn test_modulo_operator() {
     assert_eq(17 % 5, 2)
     assert_eq(10 % 3, 1)
     assert_eq(8 % 4,  0)
@@ -101,7 +101,7 @@ define test_modulo_operator() {
 }
 
 @test
-define test_percent_assign() {
+fn test_percent_assign() {
     // BUG-001 FIXED: %= compound assignment now works
     let mut x = 17
     x %= 5
@@ -112,7 +112,7 @@ define test_percent_assign() {
 }
 
 @test
-define test_type_annotation_string_int() {
+fn test_type_annotation_string_int() {
     let name: String = "Alice"
     let age: Int = 30
     assert_eq(name, "Alice")
@@ -122,7 +122,7 @@ define test_type_annotation_string_int() {
 }
 
 @test
-define test_truthiness_falsy_values() {
+fn test_truthiness_falsy_values() {
     fn truthy(v) {
         if v { return true } else { return false }
     }
@@ -135,7 +135,7 @@ define test_truthiness_falsy_values() {
 }
 
 @test
-define test_truthiness_truthy_values() {
+fn test_truthiness_truthy_values() {
     fn truthy(v) {
         if v { return true } else { return false }
     }
@@ -153,7 +153,7 @@ define test_truthiness_truthy_values() {
 // ===========================================================================
 
 @test
-define test_integer_division_truncates() {
+fn test_integer_division_truncates() {
     assert_eq(7 / 2,    3)
     assert_eq(10 / 3,   3)
     assert_eq(-7 / 2,  -3)
@@ -161,21 +161,21 @@ define test_integer_division_truncates() {
 }
 
 @test
-define test_float_division_promotes() {
+fn test_float_division_promotes() {
     assert_eq(7.0 / 2,   3.5)
     assert_eq(7 / 2.0,   3.5)
     assert_eq(10.0 / 4,  2.5)
 }
 
 @test
-define test_arithmetic_precedence() {
+fn test_arithmetic_precedence() {
     assert_eq(2 + 3 * 4,   14)
     assert_eq((2 + 3) * 4, 20)
     assert_eq(10 - 2 * 3,   4)
 }
 
 @test
-define test_string_comparison_all_operators() {
+fn test_string_comparison_all_operators() {
     // BUG-002 FIXED: string <, >, <=, >= now work in interpreter
     assert("apple" < "banana")
     assert("zebra" > "aardvark")
@@ -194,7 +194,7 @@ define test_string_comparison_all_operators() {
 }
 
 @test
-define test_logical_and_short_circuit() {
+fn test_logical_and_short_circuit() {
     let mut side = false
     fn mark() {
         side = true
@@ -206,7 +206,7 @@ define test_logical_and_short_circuit() {
 }
 
 @test
-define test_logical_or_short_circuit() {
+fn test_logical_or_short_circuit() {
     let mut side = false
     fn mark() {
         side = true
@@ -218,7 +218,7 @@ define test_logical_or_short_circuit() {
 }
 
 @test
-define test_negation_and_double_negation() {
+fn test_negation_and_double_negation() {
     assert(!false)
     assert(!!true)
     assert(!(1 == 2))
@@ -230,7 +230,7 @@ define test_negation_and_double_negation() {
 // ===========================================================================
 
 @test
-define test_if_else_basic() {
+fn test_if_else_basic() {
     let mut r = ""
     if true  { r = "yes" } else { r = "no" }
     assert_eq(r, "yes")
@@ -239,7 +239,7 @@ define test_if_else_basic() {
 }
 
 @test
-define test_if_as_expression() {
+fn test_if_as_expression() {
     let x = 85
     fn get_grade(score) {
         if score >= 90 { return "A" } else if score >= 80 { return "B" } else { return "C" }
@@ -251,9 +251,9 @@ define test_if_as_expression() {
 }
 
 @test
-define test_otherwise_alias_else() {
+fn test_otherwise_alias_else() {
     fn sign(n) {
-        if n > 0 { return "pos" } otherwise { return "non-pos" }
+        if n > 0 { return "pos" } else { return "non-pos" }
     }
     assert_eq(sign(5),  "pos")
     assert_eq(sign(-1), "non-pos")
@@ -261,16 +261,16 @@ define test_otherwise_alias_else() {
 }
 
 @test
-define test_nah_alias_else() {
+fn test_nah_alias_else() {
     fn done_msg(done) {
-        if done { return "done" } nah { return "working" }
+        if done { return "done" } else { return "working" }
     }
     assert_eq(done_msg(true),  "done")
     assert_eq(done_msg(false), "working")
 }
 
 @test
-define test_when_gt_comparisons() {
+fn test_when_gt_comparisons() {
     fn classify_temp(t) {
         let mut label = ""
         when t {
@@ -290,7 +290,7 @@ define test_when_gt_comparisons() {
 }
 
 @test
-define test_when_lte_comparisons() {
+fn test_when_lte_comparisons() {
     fn age_group(age) {
         let mut g = ""
         when age {
@@ -309,7 +309,7 @@ define test_when_lte_comparisons() {
 }
 
 @test
-define test_when_equality_arm() {
+fn test_when_equality_arm() {
     let mut result = ""
     let n = 3
     when n {
@@ -322,7 +322,7 @@ define test_when_equality_arm() {
 }
 
 @test
-define test_for_in_array() {
+fn test_for_in_array() {
     let mut sum = 0
     for x in [1, 2, 3, 4, 5] {
         sum += x
@@ -331,7 +331,7 @@ define test_for_in_array() {
 }
 
 @test
-define test_for_each_natural_syntax() {
+fn test_for_each_natural_syntax() {
     let mut total = 0
     for each n in [10, 20, 30] {
         total += n
@@ -340,7 +340,7 @@ define test_for_each_natural_syntax() {
 }
 
 @test
-define test_for_in_range_single_arg() {
+fn test_for_in_range_single_arg() {
     let items = range(5)
     assert_eq(len(items), 5)
     assert_eq(items[0], 0)
@@ -348,7 +348,7 @@ define test_for_in_range_single_arg() {
 }
 
 @test
-define test_for_in_range_two_args() {
+fn test_for_in_range_two_args() {
     // range(start, end) produces [start, start+1, ..., end-1]
     let r = range(1, 6)
     assert_eq(len(r), 5)
@@ -362,7 +362,7 @@ define test_for_in_range_two_args() {
 }
 
 @test
-define test_for_in_object_kv() {
+fn test_for_in_object_kv() {
     let obj = { a: 1, b: 2, c: 3 }
     let mut total = 0
     for key, val in obj {
@@ -372,7 +372,7 @@ define test_for_in_object_kv() {
 }
 
 @test
-define test_while_loop_accumulate() {
+fn test_while_loop_accumulate() {
     let mut sum = 0
     let mut i = 0
     while i < 10 {
@@ -383,7 +383,7 @@ define test_while_loop_accumulate() {
 }
 
 @test
-define test_while_with_break() {
+fn test_while_with_break() {
     let mut i = 0
     while true {
         i += 1
@@ -393,7 +393,7 @@ define test_while_with_break() {
 }
 
 @test
-define test_while_with_continue() {
+fn test_while_with_continue() {
     let mut sum = 0
     let mut i = 0
     while i < 10 {
@@ -405,25 +405,25 @@ define test_while_with_continue() {
 }
 
 @test
-define test_repeat_times_loop() {
+fn test_repeat_times_loop() {
     let mut count = 0
-    repeat 5 times {
+    for _ in range(5) {
         count += 1
     }
     assert_eq(count, 5)
 }
 
 @test
-define test_repeat_zero_times() {
+fn test_repeat_zero_times() {
     let mut count = 0
-    repeat 0 times {
+    for _ in range(0) {
         count += 1
     }
     assert_eq(count, 0)
 }
 
 @test
-define test_loop_break() {
+fn test_loop_break() {
     let mut i = 0
     loop {
         i += 1
@@ -433,7 +433,7 @@ define test_loop_break() {
 }
 
 @test
-define test_loop_continue() {
+fn test_loop_continue() {
     let mut odds = 0
     let mut i = 0
     loop {
@@ -446,7 +446,7 @@ define test_loop_continue() {
 }
 
 @test
-define test_nested_break_innermost_only() {
+fn test_nested_break_innermost_only() {
     let mut outer = 0
     for _ in range(3) {
         outer += 1
@@ -460,7 +460,7 @@ define test_nested_break_innermost_only() {
 }
 
 @test
-define test_for_with_break_early() {
+fn test_for_with_break_early() {
     let mut last = -1
     for i in range(100) {
         last = i
@@ -474,7 +474,7 @@ define test_for_with_break_early() {
 // ===========================================================================
 
 @test
-define test_match_literal_int() {
+fn test_match_literal_int() {
     fn describe(x) {
         match x {
             1 => return "one"
@@ -489,7 +489,7 @@ define test_match_literal_int() {
 }
 
 @test
-define test_match_string_patterns() {
+fn test_match_string_patterns() {
     fn greet(lang) {
         match lang {
             "en" => return "Hello"
@@ -505,7 +505,7 @@ define test_match_string_patterns() {
 }
 
 @test
-define test_match_result_ok_err() {
+fn test_match_result_ok_err() {
     fn safe_div(a, b) {
         if b == 0 { return Err("division by zero") }
         return Ok(a / b)
@@ -521,7 +521,7 @@ define test_match_result_ok_err() {
 }
 
 @test
-define test_match_option_some_none() {
+fn test_match_option_some_none() {
     fn safe_head(arr) {
         if len(arr) == 0 { return None }
         return Some(arr[0])
@@ -537,7 +537,7 @@ define test_match_option_some_none() {
 }
 
 @test
-define test_match_adt_unit_variants() {
+fn test_match_adt_unit_variants() {
     type Color = Red | Green | Blue
     fn name(c) {
         match c {
@@ -552,7 +552,7 @@ define test_match_adt_unit_variants() {
 }
 
 @test
-define test_match_adt_constructor_fields() {
+fn test_match_adt_constructor_fields() {
     type Shape = Circle(Float) | Rect(Float, Float)
     fn area(s) {
         match s {
@@ -566,7 +566,7 @@ define test_match_adt_constructor_fields() {
 }
 
 @test
-define test_match_binding_captures_value() {
+fn test_match_binding_captures_value() {
     let val = Ok(99)
     let mut captured = 0
     match val {
@@ -577,7 +577,7 @@ define test_match_binding_captures_value() {
 }
 
 @test
-define test_match_three_adt_variants_with_fields() {
+fn test_match_three_adt_variants_with_fields() {
     type Shape = Circle(Float) | Rect(Float, Float) | Triangle(Float, Float, Float)
     fn area(s) {
         match s {
@@ -601,7 +601,7 @@ define test_match_three_adt_variants_with_fields() {
 // ===========================================================================
 
 @test
-define test_implicit_return_last_expr() {
+fn test_implicit_return_last_expr() {
     fn square(x) { x * x }
     fn add_one(x) { x + 1 }
     fn hello() { "hello" }
@@ -611,7 +611,7 @@ define test_implicit_return_last_expr() {
 }
 
 @test
-define test_explicit_return() {
+fn test_explicit_return() {
     fn early(n) {
         if n < 0 { return -1 }
         return n * 2
@@ -621,7 +621,7 @@ define test_explicit_return() {
 }
 
 @test
-define test_closure_captures_enclosing_scope() {
+fn test_closure_captures_enclosing_scope() {
     fn make_adder(n) {
         return fn(x) { return x + n }
     }
@@ -633,7 +633,7 @@ define test_closure_captures_enclosing_scope() {
 }
 
 @test
-define test_closure_captures_scope_by_value() {
+fn test_closure_captures_scope_by_value() {
     // Forge closures capture the CURRENT value of outer variables (copy semantics).
     // The counter pattern works when the mutable variable is LOCAL to the closure.
     fn make_adder(base) {
@@ -647,7 +647,7 @@ define test_closure_captures_scope_by_value() {
 }
 
 @test
-define test_closure_independence() {
+fn test_closure_independence() {
     // Closures with same factory have independent captured values
     fn make_adder(n) {
         return fn(x) { return x + n }
@@ -660,7 +660,7 @@ define test_closure_independence() {
 }
 
 @test
-define test_higher_order_function_apply() {
+fn test_higher_order_function_apply() {
     fn apply(f, v) { return f(v) }
     fn triple(x) { return x * 3 }
     fn negate(x) { return -x }
@@ -669,7 +669,7 @@ define test_higher_order_function_apply() {
 }
 
 @test
-define test_anonymous_lambda() {
+fn test_anonymous_lambda() {
     let double = fn(x) { return x * 2 }
     let greet  = fn(name) { return "Hi {name}" }
     assert_eq(double(21),     42)
@@ -677,15 +677,15 @@ define test_anonymous_lambda() {
 }
 
 @test
-define test_define_keyword_same_as_fn() {
-    define double(x) { return x * 2 }
+fn test_define_keyword_same_as_fn() {
+    fn double(x) { return x * 2 }
     fn triple(x) { return x * 3 }
     assert_eq(double(5), 10)
     assert_eq(triple(5), 15)
 }
 
 @test
-define test_function_type_annotations() {
+fn test_function_type_annotations() {
     fn multiply(a: Int, b: Int) -> Int { return a * b }
     fn greet(name: String) -> String { return "Hello, {name}!" }
     assert_eq(multiply(6, 7), 42)
@@ -693,7 +693,7 @@ define test_function_type_annotations() {
 }
 
 @test
-define test_recursion_factorial() {
+fn test_recursion_factorial() {
     fn factorial(n) {
         if n <= 1 { return 1 }
         return n * factorial(n - 1)
@@ -705,7 +705,7 @@ define test_recursion_factorial() {
 }
 
 @test
-define test_recursion_fibonacci() {
+fn test_recursion_fibonacci() {
     fn fib(n) {
         if n <= 1 { return n }
         return fib(n - 1) + fib(n - 2)
@@ -718,7 +718,7 @@ define test_recursion_fibonacci() {
 }
 
 @test
-define test_scope_shadowing_no_mutation() {
+fn test_scope_shadowing_no_mutation() {
     let x = 10
     let result = {
         let x = 20
@@ -733,7 +733,7 @@ define test_scope_shadowing_no_mutation() {
 // ===========================================================================
 
 @test
-define test_ok_err_construction() {
+fn test_ok_err_construction() {
     let ok  = Ok(42)
     let err = Err("bad")
     assert(is_ok(ok))
@@ -743,7 +743,7 @@ define test_ok_err_construction() {
 }
 
 @test
-define test_some_none_construction() {
+fn test_some_none_construction() {
     let s = Some(42)
     let n = None
     assert(is_some(s))
@@ -753,26 +753,26 @@ define test_some_none_construction() {
 }
 
 @test
-define test_unwrap_ok_and_some() {
+fn test_unwrap_ok_and_some() {
     assert_eq(unwrap(Ok(42)),    42)
     assert_eq(unwrap(Some(99)), 99)
     assert_eq(unwrap(Ok("hi")), "hi")
 }
 
 @test
-define test_unwrap_or_result() {
+fn test_unwrap_or_result() {
     assert_eq(unwrap_or(Ok(100),    0), 100)
     assert_eq(unwrap_or(Err("x"),   0),   0)
 }
 
 @test
-define test_unwrap_or_option() {
+fn test_unwrap_or_option() {
     assert_eq(unwrap_or(Some("hello"), "default"), "hello")
     assert_eq(unwrap_or(None,          "default"), "default")
 }
 
 @test
-define test_try_operator_propagates_err() {
+fn test_try_operator_propagates_err() {
     fn parse_age(s) {
         let n = int(s)
         if n < 0 { return Err("negative") }
@@ -788,7 +788,7 @@ define test_try_operator_propagates_err() {
 }
 
 @test
-define test_try_operator_chain() {
+fn test_try_operator_chain() {
     fn step1(x) {
         if x < 0 { return Err("negative") }
         return Ok(x * 2)
@@ -808,15 +808,15 @@ define test_try_operator_chain() {
 }
 
 @test
-define test_must_on_ok() {
-    let x = must Ok(42)
+fn test_must_on_ok() {
+    let x = unwrap(Ok(42))
     assert_eq(x, 42)
-    let s = must Ok("hello")
+    let s = unwrap(Ok("hello"))
     assert_eq(s, "hello")
 }
 
 @test
-define test_result_inside_option() {
+fn test_result_inside_option() {
     let wrapped = Some(Ok(42))
     assert(is_some(wrapped))
     let inner = unwrap(wrapped)
@@ -825,7 +825,7 @@ define test_result_inside_option() {
 }
 
 @test
-define test_option_inside_result() {
+fn test_option_inside_result() {
     let val = Ok(Some(99))
     assert(is_ok(val))
     let opt = unwrap(val)
@@ -838,20 +838,20 @@ define test_option_inside_result() {
 // ===========================================================================
 
 @test
-define test_string_length() {
+fn test_string_length() {
     assert_eq(len("hello"), 5)
     assert_eq(len(""),      0)
     assert_eq(len("a"),     1)
 }
 
 @test
-define test_string_concat() {
+fn test_string_concat() {
     assert_eq("hello" + " " + "world", "hello world")
     assert_eq("" + "x", "x")
 }
 
 @test
-define test_string_interpolation_expressions() {
+fn test_string_interpolation_expressions() {
     let x = 7
     assert_eq("{x * x}", "49")
     assert_eq("{math.abs(-5)}", "5")
@@ -859,7 +859,7 @@ define test_string_interpolation_expressions() {
 }
 
 @test
-define test_string_upper_lower_trim() {
+fn test_string_upper_lower_trim() {
     // String transform methods are called on string values
     assert_eq("hello".upper(), "HELLO")
     assert_eq("WORLD".lower(), "world")
@@ -869,14 +869,14 @@ define test_string_upper_lower_trim() {
 }
 
 @test
-define test_string_trim_method() {
+fn test_string_trim_method() {
     assert_eq("  hello  ".trim(), "hello")
     assert_eq("clean".trim(),     "clean")
     assert_eq("".trim(),          "")
 }
 
 @test
-define test_string_starts_with_ends_with() {
+fn test_string_starts_with_ends_with() {
     assert(starts_with("hello", "hel"))
     assert(!starts_with("hello", "ell"))
     assert(ends_with("hello", "llo"))
@@ -884,20 +884,20 @@ define test_string_starts_with_ends_with() {
 }
 
 @test
-define test_string_contains() {
+fn test_string_contains() {
     assert(contains("hello world", "world"))
     assert(!contains("hello world", "xyz"))
     assert(contains("", ""))
 }
 
 @test
-define test_string_replace() {
+fn test_string_replace() {
     assert_eq(replace("hello world", "world", "forge"), "hello forge")
     assert_eq(replace("aaa", "a", "b"),                 "bbb")
 }
 
 @test
-define test_string_split_and_join() {
+fn test_string_split_and_join() {
     let parts = split("a,b,c", ",")
     assert_eq(len(parts), 3)
     assert_eq(parts[0],   "a")
@@ -906,14 +906,14 @@ define test_string_split_and_join() {
 }
 
 @test
-define test_string_index_of() {
+fn test_string_index_of() {
     assert_eq(index_of("hello world", "world"),  6)
     assert_eq(index_of("hello world", "hello"),  0)
     assert_eq(index_of("hello world", "xyz"),   -1)
 }
 
 @test
-define test_string_slice() {
+fn test_string_slice() {
     let s = "hello world"
     assert_eq(slice(s, 0, 5),  "hello")
     assert_eq(slice(s, 6, 11), "world")
@@ -921,21 +921,21 @@ define test_string_slice() {
 }
 
 @test
-define test_string_reverse() {
+fn test_string_reverse() {
     assert_eq(reverse("hello"), "olleh")
     assert_eq(reverse(""),      "")
     assert_eq(reverse("a"),     "a")
 }
 
 @test
-define test_string_count_occurrences() {
+fn test_string_count_occurrences() {
     assert_eq(count("banana", "a"),  3)
     assert_eq(count("banana", "an"), 2)
     assert_eq(count("banana", "z"),  0)
 }
 
 @test
-define test_string_to_int_and_float() {
+fn test_string_to_int_and_float() {
     assert_eq(int("42"),     42)
     assert_eq(int("0"),       0)
     assert_eq(int("-7"),     -7)
@@ -944,7 +944,7 @@ define test_string_to_int_and_float() {
 }
 
 @test
-define test_str_conversion() {
+fn test_str_conversion() {
     assert_eq(str(42),    "42")
     assert_eq(str(true),  "true")
     assert_eq(str(false), "false")
@@ -952,13 +952,13 @@ define test_str_conversion() {
 }
 
 @test
-define test_int_from_float_truncates() {
+fn test_int_from_float_truncates() {
     assert_eq(int(3.99), 3)
     assert_eq(int(3.01), 3)
 }
 
 @test
-define test_triple_quoted_strings() {
+fn test_triple_quoted_strings() {
     // Triple-quoted strings are RAW - {expr} inside is NOT evaluated
     let lang = "Forge"
     let s = """Hello from {lang}"""
@@ -979,7 +979,7 @@ define test_triple_quoted_strings() {
 // ===========================================================================
 
 @test
-define test_array_push_copy_semantics() {
+fn test_array_push_copy_semantics() {
     // FIXED: pop(arr) now returns the last element (not the remaining array)
     let arr    = [10, 20, 30]
     let popped = pop(arr)       // returns 30
@@ -992,28 +992,28 @@ define test_array_push_copy_semantics() {
 }
 
 @test
-define test_array_contains() {
+fn test_array_contains() {
     let items = [10, 20, 30]
     assert(contains(items,  20))
     assert(!contains(items, 99))
 }
 
 @test
-define test_array_sort_numbers() {
+fn test_array_sort_numbers() {
     let nums = sort([5, 3, 1, 4, 2])
     assert_eq(nums[0], 1)
     assert_eq(nums[4], 5)
 }
 
 @test
-define test_array_sort_strings() {
+fn test_array_sort_strings() {
     let words = sort(["banana", "apple", "cherry"])
     assert_eq(words[0], "apple")
     assert_eq(words[2], "cherry")
 }
 
 @test
-define test_array_sort_basic() {
+fn test_array_sort_basic() {
     let words = ["banana", "apple", "cherry", "date"]
     let alpha = sort(words)
     assert_eq(alpha[0], "apple")
@@ -1025,21 +1025,21 @@ define test_array_sort_basic() {
 }
 
 @test
-define test_array_reverse() {
+fn test_array_reverse() {
     let rev = reverse([1, 2, 3, 4, 5])
     assert_eq(rev[0], 5)
     assert_eq(rev[4], 1)
 }
 
 @test
-define test_array_map() {
+fn test_array_map() {
     let doubled = map([1, 2, 3, 4, 5], fn(x) { return x * 2 })
     assert_eq(doubled[0], 2)
     assert_eq(doubled[4], 10)
 }
 
 @test
-define test_array_filter() {
+fn test_array_filter() {
     let evens = filter([1, 2, 3, 4, 5, 6], fn(x) { return x % 2 == 0 })
     assert_eq(len(evens), 3)
     assert_eq(evens[0],   2)
@@ -1047,13 +1047,13 @@ define test_array_filter() {
 }
 
 @test
-define test_array_reduce() {
+fn test_array_reduce() {
     let sum = reduce([1, 2, 3, 4, 5], 0, fn(acc, x) { return acc + x })
     assert_eq(sum, 15)
 }
 
 @test
-define test_map_filter_reduce_pipeline() {
+fn test_map_filter_reduce_pipeline() {
     let numbers = range(1, 11)
     let result = reduce(
         map(
@@ -1067,7 +1067,7 @@ define test_map_filter_reduce_pipeline() {
 }
 
 @test
-define test_array_find() {
+fn test_array_find() {
     let nums = [1, 3, 5, 8, 10]
     let first_even = find(nums, fn(x) { return x % 2 == 0 })
     assert_eq(first_even, 8)
@@ -1076,7 +1076,7 @@ define test_array_find() {
 }
 
 @test
-define test_array_zip() {
+fn test_array_zip() {
     let names  = ["Alice", "Bob", "Charlie"]
     let scores = [95, 87, 92]
     let pairs  = zip(names, scores)
@@ -1087,7 +1087,7 @@ define test_array_zip() {
 }
 
 @test
-define test_array_flat_map() {
+fn test_array_flat_map() {
     let nested = [[1, 2], [3, 4], [5, 6]]
     let flat = flat_map(nested, fn(xs) { return xs })
     assert_eq(len(flat), 6)
@@ -1096,7 +1096,7 @@ define test_array_flat_map() {
 }
 
 @test
-define test_array_take_n_and_skip() {
+fn test_array_take_n_and_skip() {
     let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     let first3 = take_n(arr, 3)
     assert_eq(len(first3), 3)
@@ -1109,7 +1109,7 @@ define test_array_take_n_and_skip() {
 }
 
 @test
-define test_array_unique() {
+fn test_array_unique() {
     let u = unique([1, 2, 2, 3, 3, 3, 4])
     assert_eq(len(u), 4)
     assert(contains(u, 1))
@@ -1117,7 +1117,7 @@ define test_array_unique() {
 }
 
 @test
-define test_array_frequencies() {
+fn test_array_frequencies() {
     let freq = frequencies(["a", "b", "a", "c", "a", "b"])
     assert_eq(freq.a, 3)
     assert_eq(freq.b, 2)
@@ -1125,7 +1125,7 @@ define test_array_frequencies() {
 }
 
 @test
-define test_array_enumerate() {
+fn test_array_enumerate() {
     // enumerate returns objects with .index and .value fields
     let colors = ["red", "green", "blue"]
     let indexed = enumerate(colors)
@@ -1137,7 +1137,7 @@ define test_array_enumerate() {
 }
 
 @test
-define test_array_for_each_builtin() {
+fn test_array_for_each_builtin() {
     // for_each calls fn for each element; closures get a copy of outer state
     // Use a direct accumulation via reduce instead for side-effect-free counting
     let result = reduce([1, 2, 3, 4, 5], 0, fn(acc, x) { return acc + x })
@@ -1150,7 +1150,7 @@ define test_array_for_each_builtin() {
 }
 
 @test
-define test_array_element_mutation() {
+fn test_array_element_mutation() {
     let mut arr = [1, 2, 3, 4, 5]
     arr[2] = 99
     assert_eq(arr[2], 99)
@@ -1158,7 +1158,7 @@ define test_array_element_mutation() {
 }
 
 @test
-define test_empty_array_operations() {
+fn test_empty_array_operations() {
     let arr = []
     assert_eq(len(arr), 0)
     let mapped   = map(arr, fn(x) { return x * 2 })
@@ -1168,7 +1168,7 @@ define test_empty_array_operations() {
 }
 
 @test
-define test_large_array_range() {
+fn test_large_array_range() {
     let arr = range(1000)
     assert_eq(len(arr),  1000)
     assert_eq(arr[0],    0)
@@ -1182,7 +1182,7 @@ define test_large_array_range() {
 // ===========================================================================
 
 @test
-define test_object_keys_values_len() {
+fn test_object_keys_values_len() {
     let obj = { a: 1, b: 2, c: 3 }
     let k = keys(obj)
     let v = values(obj)
@@ -1194,21 +1194,21 @@ define test_object_keys_values_len() {
 }
 
 @test
-define test_object_has_key() {
+fn test_object_has_key() {
     let obj = { name: "Alice", age: 30 }
     assert(has_key(obj,  "name"))
     assert(!has_key(obj, "email"))
 }
 
 @test
-define test_object_get_with_default() {
+fn test_object_get_with_default() {
     let obj = { name: "Alice" }
     assert_eq(get(obj, "name",  "unknown"), "Alice")
     assert_eq(get(obj, "email", "none"),    "none")
 }
 
 @test
-define test_object_merge() {
+fn test_object_merge() {
     let a = { x: 1, y: 2 }
     let b = { y: 10, z: 3 }
     let m = merge(a, b)
@@ -1218,7 +1218,7 @@ define test_object_merge() {
 }
 
 @test
-define test_object_pick_and_omit() {
+fn test_object_pick_and_omit() {
     let user = { name: "Bob", age: 25, role: "admin", active: true }
     let subset = pick(user, ["name", "role"])
     assert(has_key(subset,  "name"))
@@ -1230,7 +1230,7 @@ define test_object_pick_and_omit() {
 }
 
 @test
-define test_object_entries_roundtrip() {
+fn test_object_entries_roundtrip() {
     let orig = { x: 1, y: 2, z: 3 }
     let ents = entries(orig)
     let obj2 = from_entries(ents)
@@ -1240,7 +1240,7 @@ define test_object_entries_roundtrip() {
 }
 
 @test
-define test_object_from_entries() {
+fn test_object_from_entries() {
     let pairs = [["name", "Alice"], ["age", 30]]
     let obj = from_entries(pairs)
     assert_eq(obj.name, "Alice")
@@ -1248,14 +1248,14 @@ define test_object_from_entries() {
 }
 
 @test
-define test_object_field_mutation() {
+fn test_object_field_mutation() {
     let mut user = { name: "Alice", age: 30 }
     user.age = 31
     assert_eq(user.age, 31)
 }
 
 @test
-define test_nested_object_deep_access() {
+fn test_nested_object_deep_access() {
     let config = {
         server: { host: "localhost", port: 8080 },
         db: { url: "sqlite::memory:" }
@@ -1268,7 +1268,7 @@ define test_nested_object_deep_access() {
 }
 
 @test
-define test_nested_object_rebuilt() {
+fn test_nested_object_rebuilt() {
     // Deep mutation: rebuild the config with updated values
     let orig = { server: { port: 8080 } }
     let updated = merge(orig, { server: { port: 9090 } })
@@ -1276,13 +1276,13 @@ define test_nested_object_rebuilt() {
 }
 
 @test
-define test_object_as_function_arg() {
+fn test_object_as_function_arg() {
     fn greet(person) { return "Hello, {person.name}!" }
     assert_eq(greet({ name: "Alice" }), "Hello, Alice!")
 }
 
 @test
-define test_empty_object_operations() {
+fn test_empty_object_operations() {
     let obj = {}
     assert_eq(len(keys(obj)),   0)
     assert_eq(len(values(obj)), 0)
@@ -1294,7 +1294,7 @@ define test_empty_object_operations() {
 // ===========================================================================
 
 @test
-define test_math_constants() {
+fn test_math_constants() {
     assert(math.pi > 3.14)
     assert(math.pi < 3.15)
     assert(math.e  > 2.71)
@@ -1302,7 +1302,7 @@ define test_math_constants() {
 }
 
 @test
-define test_math_basic_functions() {
+fn test_math_basic_functions() {
     assert_eq(math.abs(-5),    5)
     assert_eq(math.abs(5),     5)
     assert_eq(math.floor(3.9), 3)
@@ -1314,7 +1314,7 @@ define test_math_basic_functions() {
 }
 
 @test
-define test_math_pow_and_sqrt() {
+fn test_math_pow_and_sqrt() {
     assert_eq(math.pow(2, 10),   1024.0)
     assert_eq(math.sqrt(144),    12.0)
     assert_eq(math.sqrt(4),      2.0)
@@ -1322,14 +1322,14 @@ define test_math_pow_and_sqrt() {
 }
 
 @test
-define test_math_trig() {
+fn test_math_trig() {
     assert(math.sin(0) == 0.0)
     assert(math.cos(0) == 1.0)
     assert(math.sin(math.pi) < 0.001)
 }
 
 @test
-define test_math_log() {
+fn test_math_log() {
     assert(math.log(math.e) > 0.99)
     assert(math.log(math.e) < 1.01)
     assert(math.log(1) == 0.0)
@@ -1340,7 +1340,7 @@ define test_math_log() {
 // ===========================================================================
 
 @test
-define test_crypto_hashing() {
+fn test_crypto_hashing() {
     // crypto module: sha256, md5, base64_encode, hmac_sha256, sha512
     let hash = crypto.sha256("hello")
     assert_eq(len(hash), 64)
@@ -1348,14 +1348,14 @@ define test_crypto_hashing() {
 }
 
 @test
-define test_crypto_md5() {
+fn test_crypto_md5() {
     let md5 = crypto.md5("hello")
     assert_eq(len(md5), 32)
     assert(starts_with(md5, "5d41402a"))
 }
 
 @test
-define test_crypto_base64() {
+fn test_crypto_base64() {
     let encoded = crypto.base64_encode("hello")
     let decoded = crypto.base64_decode(encoded)
     assert_eq(decoded, "hello")
@@ -1363,7 +1363,7 @@ define test_crypto_base64() {
 }
 
 @test
-define test_crypto_hmac() {
+fn test_crypto_hmac() {
     let sig = crypto.hmac_sha256("key", "message")
     assert_eq(len(sig), 64)
     // Same inputs always produce same HMAC
@@ -1372,7 +1372,7 @@ define test_crypto_hmac() {
 }
 
 @test
-define test_crypto_sha512() {
+fn test_crypto_sha512() {
     let h = crypto.sha512("hello")
     assert_eq(len(h), 128)  // 512 bits = 128 hex chars
 }
@@ -1382,7 +1382,7 @@ define test_crypto_sha512() {
 // ===========================================================================
 
 @test
-define test_json_stringify_and_parse() {
+fn test_json_stringify_and_parse() {
     let obj = { name: "Alice", age: 30, active: true }
     let s = json.stringify(obj)
     assert(contains(s, "Alice"))
@@ -1393,7 +1393,7 @@ define test_json_stringify_and_parse() {
 }
 
 @test
-define test_json_parse_array() {
+fn test_json_parse_array() {
     let arr = json.parse("[1, 2, 3, 4, 5]")
     assert_eq(len(arr), 5)
     assert_eq(arr[0],   1)
@@ -1401,7 +1401,7 @@ define test_json_parse_array() {
 }
 
 @test
-define test_json_nested_roundtrip() {
+fn test_json_nested_roundtrip() {
     let nested = { user: { name: "Bob", scores: [95, 87, 92] } }
     let s = json.stringify(nested)
     assert(contains(s, "Bob"))
@@ -1415,7 +1415,7 @@ define test_json_nested_roundtrip() {
 // ===========================================================================
 
 @test
-define test_regex_test_method() {
+fn test_regex_test_method() {
     // regex module: test() for boolean match check
     assert(regex.test("hello123", "[a-z]+[0-9]+"))
     assert(!regex.test("HELLO", "[a-z]+"))
@@ -1425,13 +1425,13 @@ define test_regex_test_method() {
 }
 
 @test
-define test_regex_replace() {
+fn test_regex_replace() {
     let replaced = regex.replace("Hello World", "World", "Forge")
     assert_eq(replaced, "Hello Forge")
 }
 
 @test
-define test_regex_find_all() {
+fn test_regex_find_all() {
     let matches = regex.find_all("cat bat rat", "[a-z]at")
     assert_eq(len(matches), 3)
     assert(contains(matches, "cat"))
@@ -1444,7 +1444,7 @@ define test_regex_find_all() {
 // ===========================================================================
 
 @test
-define test_db_basic_crud() {
+fn test_db_basic_crud() {
     db.open(":memory:")
     db.execute("CREATE TABLE users (id INTEGER, name TEXT, age INTEGER)")
     db.execute("INSERT INTO users VALUES (1, 'Alice', 30)")
@@ -1464,7 +1464,7 @@ define test_db_basic_crud() {
 }
 
 @test
-define test_db_parameterized_queries() {
+fn test_db_parameterized_queries() {
     db.open(":memory:")
     db.execute("CREATE TABLE items (id INTEGER, name TEXT)")
     db.execute("INSERT INTO items VALUES (?, ?)", [1, "apple"])
@@ -1479,7 +1479,7 @@ define test_db_parameterized_queries() {
 }
 
 @test
-define test_db_transaction() {
+fn test_db_transaction() {
     db.open(":memory:")
     db.execute("CREATE TABLE t (n INTEGER)")
     db.execute("BEGIN")
@@ -1492,7 +1492,7 @@ define test_db_transaction() {
 }
 
 @test
-define test_db_csv_interop() {
+fn test_db_csv_interop() {
     db.open(":memory:")
     db.execute("CREATE TABLE products (name TEXT, price REAL)")
     db.execute("INSERT INTO products VALUES ('Apple', 1.50)")
@@ -1509,35 +1509,35 @@ define test_db_csv_interop() {
 // ===========================================================================
 
 @test
-define test_division_by_zero_caught() {
+fn test_division_by_zero_caught() {
     let mut caught = false
     try { let _ = 1 / 0 } catch e { caught = true }
     assert(caught)
 }
 
 @test
-define test_array_out_of_bounds() {
+fn test_array_out_of_bounds() {
     let mut caught = false
     try { let _ = [1, 2, 3][99] } catch e { caught = true }
     assert(caught)
 }
 
 @test
-define test_undefined_variable_caught() {
+fn test_undefined_variable_caught() {
     let mut caught = false
     try { let _ = completely_undefined_var_xyz } catch e { caught = true }
     assert(caught)
 }
 
 @test
-define test_safe_block_swallows_errors() {
-    safe { let _ = 1 / 0 }
-    safe { let _ = [1][999] }
+fn test_safe_block_swallows_errors() {
+    try { let _ = 1 / 0 } catch _ { }
+    try { let _ = [1][999] } catch _ { }
     assert(true)
 }
 
 @test
-define test_try_catch_error_fields() {
+fn test_try_catch_error_fields() {
     try {
         let _ = 1 / 0
     } catch e {
@@ -1548,7 +1548,7 @@ define test_try_catch_error_fields() {
 }
 
 @test
-define test_retry_block_recovers() {
+fn test_retry_block_recovers() {
     let mut count = 0
     retry 3 times {
         count += 1
@@ -1562,7 +1562,7 @@ define test_retry_block_recovers() {
 // ===========================================================================
 
 @test
-define test_channel_send_receive_fn() {
+fn test_channel_send_receive_fn() {
     // Channel API: send(ch, value) and receive(ch) are free functions
     let ch = channel(10)
     send(ch, 42)
@@ -1571,7 +1571,7 @@ define test_channel_send_receive_fn() {
 }
 
 @test
-define test_channel_multiple_values() {
+fn test_channel_multiple_values() {
     let ch = channel(10)
     send(ch, 1)
     send(ch, 2)
@@ -1582,7 +1582,7 @@ define test_channel_multiple_values() {
 }
 
 @test
-define test_spawn_and_await_result() {
+fn test_spawn_and_await_result() {
     let task = spawn {
         let x = 1 + 1
         x
@@ -1592,7 +1592,7 @@ define test_spawn_and_await_result() {
 }
 
 @test
-define test_timeout_no_error() {
+fn test_timeout_no_error() {
     // timeout block: body runs if it completes within the time limit
     // Just verify the body executes and completes without panicking
     let mut done = false
@@ -1609,7 +1609,7 @@ define test_timeout_no_error() {
 // ===========================================================================
 
 @test
-define test_zero_and_negative_numbers() {
+fn test_zero_and_negative_numbers() {
     assert_eq(0 + 0,     0)
     assert_eq(-1 + 1,    0)
     assert_eq(-5 * -3,   15)
@@ -1618,14 +1618,14 @@ define test_zero_and_negative_numbers() {
 }
 
 @test
-define test_float_arithmetic_bounds() {
+fn test_float_arithmetic_bounds() {
     assert(0.1 + 0.2 > 0.29)
     assert(0.1 + 0.2 < 0.31)
     assert(1.0 / 3.0 * 3.0 > 0.99)
 }
 
 @test
-define test_nested_function_calls() {
+fn test_nested_function_calls() {
     fn add(a, b) { return a + b }
     fn mul(a, b) { return a * b }
     assert_eq(add(mul(2, 3), mul(4, 5)), 26)
@@ -1636,26 +1636,26 @@ define test_nested_function_calls() {
 // ===========================================================================
 
 @test
-define test_natural_syntax_full() {
-    set x to 42
+fn test_natural_syntax_full() {
+    let x = 42
     assert_eq(x, 42)
 
-    set mut counter to 0
-    change counter to counter + 1
-    change counter to counter + 1
+    let mut counter = 0
+    counter = counter + 1
+    counter = counter + 1
     assert_eq(counter, 2)
 
-    define square(n) { return n * n }
+    fn square(n) { return n * n }
     assert_eq(square(7), 49)
 }
 
 @test
-define test_otherwise_and_nah_both_work() {
+fn test_otherwise_and_nah_both_work() {
     fn f(n) {
-        if n > 0 { return "pos" } otherwise { return "neg" }
+        if n > 0 { return "pos" } else { return "neg" }
     }
     fn g(n) {
-        if n > 0 { return "pos" } nah { return "neg" }
+        if n > 0 { return "pos" } else { return "neg" }
     }
     assert_eq(f(1),  "pos")
     assert_eq(f(-1), "neg")
@@ -1668,13 +1668,13 @@ define test_otherwise_and_nah_both_work() {
 // ===========================================================================
 
 @test
-define test_shell_echo() {
+fn test_shell_echo() {
     let output = sh("echo hello")
     assert(contains(output, "hello"))
 }
 
 @test
-define test_io_print_no_crash() {
+fn test_io_print_no_crash() {
     io.print("test\n")
     assert(true)
 }
@@ -1684,7 +1684,7 @@ define test_io_print_no_crash() {
 // ===========================================================================
 
 @test
-define test_csv_parse_and_stringify() {
+fn test_csv_parse_and_stringify() {
     let data = [
         { name: "Alice", age: "30" },
         { name: "Bob",   age: "25" }

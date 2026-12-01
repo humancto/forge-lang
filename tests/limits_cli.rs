@@ -57,7 +57,8 @@ fn assert_fails_with(o: &Output, needle: &str) {
     assert!(stderr(o).contains(needle), "stderr: {}", stderr(o));
 }
 
-const COUNTER: &str = "let mut i = 0\nwhile true {\n  i = i + 1\n  if i % 100 == 0 { say i }\n}\n";
+const COUNTER: &str =
+    "let mut i = 0\nwhile true {\n  i = i + 1\n  if i % 100 == 0 { println(i) }\n}\n";
 
 #[test]
 fn max_fuel_stops_runaway_loops_deterministically() {
@@ -72,7 +73,7 @@ fn max_fuel_stops_runaway_loops_deterministically() {
 
 #[test]
 fn max_fuel_is_not_catchable() {
-    let src = "try { while true { } } catch e { say \"caught\" }\nsay \"after\"\n";
+    let src = "try { while true { } } catch e { println(\"caught\") }\nprintln(\"after\")\n";
     for engine in ENGINES {
         let o = run("fuelcatch", engine, &["--max-fuel", "5000"], src);
         assert_fails_with(&o, "fuel exhausted");
@@ -82,7 +83,7 @@ fn max_fuel_is_not_catchable() {
 
 #[test]
 fn max_fuel_applies_with_the_jit() {
-    let src = "fn spin(n) {\n  let mut i = 0\n  while i < n { i = i + 1 }\n  return i\n}\nsay spin(100000000000)\n";
+    let src = "fn spin(n) {\n  let mut i = 0\n  while i < n { i = i + 1 }\n  return i\n}\nprintln(spin(100000000000))\n";
     let o = run("fueljit", &["--jit"], &["--max-fuel", "100000"], src);
     assert_fails_with(&o, "fuel exhausted");
 }
@@ -106,7 +107,7 @@ fn max_memory_stops_growth_and_normal_programs_pass() {
             "memok",
             engine,
             &["--max-memory", "64MB", "--max-fuel", "10000000"],
-            "let xs = map(range(0, 1000), fn(x) { return x * 2 })\nsay len(xs)\nsay xs[999]\n",
+            "let xs = map(range(0, 1000), fn(x) { return x * 2 })\nprintln(len(xs))\nprintln(xs[999])\n",
         );
         assert!(o.status.success(), "{engine:?}: {}", stderr(&o));
         assert_eq!(stdout(&o), "1000\n1998\n");
@@ -115,9 +116,9 @@ fn max_memory_stops_growth_and_normal_programs_pass() {
 
 #[test]
 fn bad_limit_flags_are_usage_errors() {
-    let o = run("bad", &[], &["--max-memory", "lots"], "say 1\n");
+    let o = run("bad", &[], &["--max-memory", "lots"], "println(1)\n");
     assert_eq!(o.status.code(), Some(2), "{}", stderr(&o));
     assert!(stderr(&o).contains("--max-memory"), "{}", stderr(&o));
-    let o = run("bad0", &[], &["--max-fuel", "0"], "say 1\n");
+    let o = run("bad0", &[], &["--max-fuel", "0"], "println(1)\n");
     assert_eq!(o.status.code(), Some(2), "{}", stderr(&o));
 }

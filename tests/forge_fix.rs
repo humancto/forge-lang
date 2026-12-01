@@ -176,20 +176,10 @@ fn unrewritable_forms_are_reported_and_kept() {
 /// Files that use a 2027 *semantic* change `forge fix` does not rewrite
 /// (it migrates syntax only): they are syntactically 2027 after fixing but
 /// fail the 2027 type check on purpose.
-const NOT_2027_CODE: &[(&str, &str)] = &[
-    (
-        "tests/parity/supported/string_ordering.fg",
-        "`\"n\" + 1`: strict `+` (E0034) is a semantic change",
-    ),
-    (
-        "tests/safety_test.fg",
-        "`1 + \"x\"` inside `safe`: strict `+` (E0034) is a semantic change",
-    ),
-    (
-        "tests/string_concat_2026_test.fg",
-        "pins edition 2026 string + value conversion",
-    ),
-];
+const NOT_2027_CODE: &[(&str, &str)] = &[(
+    "tests/edition2026/string_concat_2026_test.fg",
+    "pins edition 2026 string + value conversion",
+)];
 
 const KNOWN_DIFFERENCES: &[(&str, &str)] = &[
     (
@@ -197,7 +187,7 @@ const KNOWN_DIFFERENCES: &[(&str, &str)] = &[
         "`must null` and `unwrap(null)` fail with different messages",
     ),
     (
-        "tests/parity/supported/must_passes_through.fg",
+        "tests/edition2026/must_test.fg",
         "`must` passes a plain value through; `unwrap` requires a Result or Option",
     ),
 ];
@@ -324,13 +314,17 @@ fn fixed_corpus_parses_under_2027_and_behaves_the_same() {
         "tests/parity/supported",
         "tests/parity/modules",
         "tests",
+        // The corpora above are edition 2027 code (fixing them is a no-op);
+        // these two hold the edition 2026 programs the fixer must migrate.
+        "tests/edition2026",
+        "examples/edition2026",
     ] {
         fs::create_dir_all(work.join(dir)).expect("mkdir");
         for file in fg_files(&root.join(dir)) {
             let name = file.file_name().unwrap().to_string_lossy().to_string();
             let rel = format!("{}/{}", dir, name);
             let source = fs::read_to_string(&file).expect("read");
-            let (original, copy) = if dir == "tests" {
+            let (original, copy) = if dir == "tests" || dir == "tests/edition2026" {
                 // Test suites run through a PASS/FAIL driver.
                 let original = drivers.join(&name);
                 fs::write(&original, test_driver(&source)).expect("write driver");

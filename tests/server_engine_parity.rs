@@ -127,12 +127,12 @@ fn nothing() {
 
 @get("/must")
 fn fail() {
-    return must Err("boom")
+    return unwrap(Err("boom"))
 }
 
 @get("/panic")
 fn panic_route() {
-    bruh("handler gave up")
+    assert(false, "handler gave up")
 }
 
 @get("/undefined")
@@ -143,7 +143,7 @@ fn undefined_call() {
 @get("/caught")
 fn caught() {
     try {
-        must Err("inner")
+        unwrap(Err("inner"))
     } catch e {
         return { caught: true }
     }
@@ -488,7 +488,7 @@ fn plain_object() {
 
 @get("/raises")
 fn raises() {
-    return must Err("boom")
+    return unwrap(Err("boom"))
 }
 
 @post("/webhook")

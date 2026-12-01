@@ -1809,7 +1809,7 @@ mod tests {
              {{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{{{meta}}}}}\n\
              {{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/list\",\"params\":{{\"_meta\":{{\"io.modelcontextprotocol/protocolVersion\":\"2099-01-01\"}}}}}}\n\
              {{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/list\",\"params\":{{\"_meta\":{{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\"}}}}}}\n\
-             {{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{{\"name\":\"run_forge\",\"arguments\":{{\"code\":\"say 6 * 7\"}},{meta}}}}}\n"
+             {{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{{\"name\":\"run_forge\",\"arguments\":{{\"code\":\"println(6 * 7)\"}},{meta}}}}}\n"
         );
         let msgs = session(&input, deny_all(engine));
         let discover = by_id(&msgs, 1)["result"].clone();
@@ -1859,16 +1859,19 @@ mod tests {
         let mut config = deny_all(engine);
         config.max_response_bytes = 20;
         let input = [
-            call(1, r#"{"code":"say \"hi\""}"#),
+            call(1, r#"{"code":"println(\"hi\")"}"#),
             call(
                 2,
-                r#"{"code":"say \"before\"\nfs.read(\"/etc/hostname\")"}"#,
+                r#"{"code":"println(\"before\")\nfs.read(\"/etc/hostname\")"}"#,
             ),
             call(3, r#"{"code":"let x = 1 / 0"}"#),
             call(4, r#"{"code":"let = ="}"#),
-            call(5, r#"{"code":"for i in range(0, 50) { say \"line\" }"}"#),
+            call(
+                5,
+                r#"{"code":"for i in range(0, 50) { println(\"line\") }"}"#,
+            ),
             call(6, r#"{}"#),
-            call(7, r#"{"code":"say 1","timeout_secs":-1}"#),
+            call(7, r#"{"code":"println(1)","timeout_secs":-1}"#),
             call(8, r#"{"code":""}"#),
         ]
         .concat();
@@ -1930,9 +1933,9 @@ mod tests {
             )
         };
         let input = [
-            call(1, r#"{"code":"say io.args()","args":["--top","3"]}"#),
-            call(2, r#"{"code":"say io.args()"}"#),
-            call(3, r#"{"code":"say 1","args":"--top"}"#),
+            call(1, r#"{"code":"println(io.args())","args":["--top","3"]}"#),
+            call(2, r#"{"code":"println(io.args())"}"#),
+            call(3, r#"{"code":"println(1)","args":"--top"}"#),
         ]
         .concat();
         let msgs = session(&input, deny_all(engine));
@@ -1961,7 +1964,7 @@ mod tests {
         let input = [
             call(
                 1,
-                r#"{"code":"say \"hi\"\neprintln(\"oops\")\nlog.warn(\"low\", 3)"}"#,
+                r#"{"code":"println(\"hi\")\neprintln(\"oops\")\nlog.warn(\"low\", 3)"}"#,
             ),
             call(2, r#"{"code":"eprintln(\"only err\")"}"#),
             call(3, r#"{"code":"eprintln(\"before\")\nlet x = 1 / 0"}"#),
@@ -2009,7 +2012,7 @@ mod tests {
     fn check_forge_and_reference_on(engine: Engine) {
         let msgs = session(
             "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"check_forge\",\"arguments\":{\"code\":\"let x = 1\\nlet y = (\"}}}\n\
-             {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"check_forge\",\"arguments\":{\"code\":\"say 1\"}}}\n\
+             {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"check_forge\",\"arguments\":{\"code\":\"println(1)\"}}}\n\
              {\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"forge_reference\"}}\n\
              {\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"rm_rf\"}}\n",
             deny_all(engine),
@@ -2046,8 +2049,8 @@ mod tests {
         config.max_time = Duration::from_millis(500);
         let msgs = session(
             "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"run_forge\",\"arguments\":{\"code\":\"while true { }\"}}}\n\
-             {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"run_forge\",\"arguments\":{\"code\":\"say 1\"}}}\n\
-             {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"run_forge\",\"arguments\":{\"code\":\"say 1\"}}}\n",
+             {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"run_forge\",\"arguments\":{\"code\":\"println(1)\"}}}\n\
+             {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"run_forge\",\"arguments\":{\"code\":\"println(1)\"}}}\n",
             config,
         );
         assert_eq!(
@@ -2199,7 +2202,7 @@ mod tests {
             .get("session_id")
             .is_none());
         let msgs = session(
-            "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"run_forge\",\"arguments\":{\"code\":\"say 1\",\"session_id\":\"a\"}}}\n\
+            "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"run_forge\",\"arguments\":{\"code\":\"println(1)\",\"session_id\":\"a\"}}}\n\
              {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"reset_session\",\"arguments\":{\"session_id\":\"a\"}}}\n",
             config,
         );
@@ -2233,7 +2236,7 @@ mod tests {
         assert_eq!(names(&tool_definitions(&config)), ["hello"]);
         let msgs = session(
             "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"hello\",\"arguments\":{\"name\":\"Ada\"}}}\n\
-             {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"run_forge\",\"arguments\":{\"code\":\"say 1\"}}}\n\
+             {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"run_forge\",\"arguments\":{\"code\":\"println(1)\"}}}\n\
              {\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"resources/read\",\"params\":{\"uri\":\"forge://n\"}}\n\
              {\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"resources/read\",\"params\":{\"uri\":\"forge://zzz\"}}\n\
              {\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\"}}\n\
@@ -2285,9 +2288,9 @@ mod tests {
                 r#"{"code":"let mut k = []\nwhile true { k.push(repeat_str(\"x\", 1000) + str(len(k))) }"}"#,
             ),
             call(4, r#"{"code":"let s = repeat_str(\"x\", 1000000000000)"}"#),
-            call(5, r#"{"code":"say 1","max_fuel":0}"#),
+            call(5, r#"{"code":"println(1)","max_fuel":0}"#),
             // The server is still healthy afterwards.
-            call(6, r#"{"code":"say 6 * 7"}"#),
+            call(6, r#"{"code":"println(6 * 7)"}"#),
         ]
         .concat();
         let msgs = session(&input, config);

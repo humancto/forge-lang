@@ -1,21 +1,21 @@
 // safety_test.fg — Safety, correctness, and edge case tests from audit
 
 @test
-define test_short_circuit_and() {
+fn test_short_circuit_and() {
     // false && (1/0) must NOT crash — right side should not be evaluated
     let result = false && (1/0)
     assert_eq(result, false)
 }
 
 @test
-define test_short_circuit_or() {
+fn test_short_circuit_or() {
     // true || (1/0) must NOT crash — right side should not be evaluated
     let result = true || (1/0)
     assert_eq(result, true)
 }
 
 @test
-define test_channel_roundtrip() {
+fn test_channel_roundtrip() {
     let ch = channel()
     assert_eq(typeof(ch), "Channel")
     spawn { send(ch, 99) }
@@ -24,14 +24,14 @@ define test_channel_roundtrip() {
 }
 
 @test
-define test_channel_type() {
+fn test_channel_type() {
     let ch = channel()
     assert_eq(typeof(ch), "Channel")
     assert_eq(str(ch), "<channel>")
 }
 
 @test
-define test_spawn_inside_spawn() {
+fn test_spawn_inside_spawn() {
     let h = spawn {
         let inner = spawn { return 42 }
         return await inner
@@ -41,19 +41,19 @@ define test_spawn_inside_spawn() {
 }
 
 @test
-define test_safe_wraps_type_error() {
-    safe { let x = 1 + "x" }
+fn test_safe_wraps_type_error() {
+    try { let x = 1 - "x" } catch _ { }
     assert(true)
 }
 
 @test
-define test_safe_wraps_division_by_zero() {
-    safe { let x = 1 / 0 }
+fn test_safe_wraps_division_by_zero() {
+    try { let x = 1 / 0 } catch _ { }
     assert(true)
 }
 
 @test
-define test_retry_with_real_failures() {
+fn test_retry_with_real_failures() {
     let mut attempt = 0
     retry 5 times {
         attempt += 1
@@ -65,7 +65,7 @@ define test_retry_with_real_failures() {
 }
 
 @test
-define test_deep_recursion() {
+fn test_deep_recursion() {
     fn factorial(n) {
         if n <= 1 { return 1 }
         return n * factorial(n - 1)
@@ -74,7 +74,7 @@ define test_deep_recursion() {
 }
 
 @test
-define test_large_array_operations() {
+fn test_large_array_operations() {
     let arr = range(5000)
     let doubled = map(arr, fn(x) { return x * 2 })
     let evens = filter(doubled, fn(x) { return x % 4 == 0 })
@@ -84,7 +84,7 @@ define test_large_array_operations() {
 }
 
 @test
-define test_nested_option_result() {
+fn test_nested_option_result() {
     let val = Some(Ok(42))
     assert(is_some(val))
     let inner = unwrap(val)
@@ -93,7 +93,7 @@ define test_nested_option_result() {
 }
 
 @test
-define test_result_error_handling() {
+fn test_result_error_handling() {
     let ok_val = Ok(100)
     let err_val = Err("oops")
     assert(is_ok(ok_val))
@@ -103,7 +103,7 @@ define test_result_error_handling() {
 }
 
 @test
-define test_option_none_handling() {
+fn test_option_none_handling() {
     let n = None
     assert(is_none(n))
     assert(!is_some(n))
@@ -113,7 +113,7 @@ define test_option_none_handling() {
 }
 
 @test
-define test_chained_functional_ops() {
+fn test_chained_functional_ops() {
     let arr = [1, 2, 3, 4, 5]
     let filtered = filter(arr, fn(x) { return x > 2 })
     let result = map(filtered, fn(x) { return x * 10 })
@@ -124,7 +124,7 @@ define test_chained_functional_ops() {
 }
 
 @test
-define test_freeze_object_prevents_mutation() {
+fn test_freeze_object_prevents_mutation() {
     let obj = freeze { a: 1, b: 2 }
     // Reading should work
     assert_eq(obj.a, 1)
@@ -132,7 +132,7 @@ define test_freeze_object_prevents_mutation() {
 }
 
 @test
-define test_freeze_array_read_works() {
+fn test_freeze_array_read_works() {
     let arr = freeze [10, 20, 30]
     assert_eq(arr[0], 10)
     assert_eq(arr[2], 30)

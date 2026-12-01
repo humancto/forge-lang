@@ -1,7 +1,7 @@
 // control_flow_test.fg — Loops, conditionals, pattern matching, error handling
 
 @test
-define test_if_else_basic() {
+fn test_if_else_basic() {
     let mut result = ""
     if true { result = "yes" } else { result = "no" }
     assert_eq(result, "yes")
@@ -11,11 +11,11 @@ define test_if_else_basic() {
 }
 
 @test
-define test_if_else_chaining() {
+fn test_if_else_chaining() {
     fn classify(n) {
         if n < 0 { return "negative" }
-        otherwise if n == 0 { return "zero" }
-        otherwise { return "positive" }
+        else if n == 0 { return "zero" }
+        else { return "positive" }
     }
     assert_eq(classify(-5), "negative")
     assert_eq(classify(0), "zero")
@@ -23,7 +23,7 @@ define test_if_else_chaining() {
 }
 
 @test
-define test_while_loop() {
+fn test_while_loop() {
     let mut sum = 0
     let mut i = 0
     while i < 10 {
@@ -34,7 +34,7 @@ define test_while_loop() {
 }
 
 @test
-define test_while_break() {
+fn test_while_break() {
     let mut i = 0
     while true {
         i += 1
@@ -44,7 +44,7 @@ define test_while_break() {
 }
 
 @test
-define test_while_continue() {
+fn test_while_continue() {
     let mut sum = 0
     let mut i = 0
     while i < 10 {
@@ -56,7 +56,7 @@ define test_while_continue() {
 }
 
 @test
-define test_for_in_array() {
+fn test_for_in_array() {
     let mut sum = 0
     for x in [1, 2, 3, 4, 5] {
         sum += x
@@ -65,7 +65,7 @@ define test_for_in_array() {
 }
 
 @test
-define test_for_in_range() {
+fn test_for_in_range() {
     let mut sum = 0
     for i in range(1, 6) {
         sum += i
@@ -74,7 +74,7 @@ define test_for_in_range() {
 }
 
 @test
-define test_for_in_object() {
+fn test_for_in_object() {
     let obj = { a: 1, b: 2, c: 3 }
     let mut total = 0
     for key, val in obj {
@@ -84,7 +84,7 @@ define test_for_in_object() {
 }
 
 @test
-define test_for_with_break() {
+fn test_for_with_break() {
     let mut last = 0
     for i in range(100) {
         last = i
@@ -94,7 +94,7 @@ define test_for_with_break() {
 }
 
 @test
-define test_nested_loops() {
+fn test_nested_loops() {
     let mut sum = 0
     for i in range(3) {
         for j in range(3) {
@@ -105,7 +105,7 @@ define test_nested_loops() {
 }
 
 @test
-define test_match_literal_patterns() {
+fn test_match_literal_patterns() {
     fn describe(x) {
         match x {
             1 => return "one"
@@ -120,7 +120,7 @@ define test_match_literal_patterns() {
 }
 
 @test
-define test_match_adt_types() {
+fn test_match_adt_types() {
     type Color = Red | Green | Blue
     fn name(c) {
         match c {
@@ -134,7 +134,7 @@ define test_match_adt_types() {
 }
 
 @test
-define test_match_constructor_with_fields() {
+fn test_match_constructor_with_fields() {
     type Shape = Circle(Float) | Rect(Float, Float)
     fn area(s) {
         match s {
@@ -146,7 +146,7 @@ define test_match_constructor_with_fields() {
 }
 
 @test
-define test_try_catch() {
+fn test_try_catch() {
     let mut caught = ""
     try {
         let x = 1 / 0
@@ -157,7 +157,7 @@ define test_try_catch() {
 }
 
 @test
-define test_try_catch_no_error() {
+fn test_try_catch_no_error() {
     let mut caught = "none"
     try {
         let x = 42
@@ -168,7 +168,7 @@ define test_try_catch_no_error() {
 }
 
 @test
-define test_when_guards() {
+fn test_when_guards() {
     let mut label = ""
     let age = 5
     when age {
@@ -196,19 +196,19 @@ define test_when_guards() {
 }
 
 @test
-define test_safe_block() {
-    safe { let x = 1 / 0 }
+fn test_safe_block() {
+    try { let x = 1 / 0 } catch _ { }
     assert(true)
 }
 
 @test
-define test_must_on_ok() {
-    let x = must Ok(42)
+fn test_must_on_ok() {
+    let x = unwrap(Ok(42))
     assert_eq(x, 42)
 }
 
 @test
-define test_retry_block() {
+fn test_retry_block() {
     let mut count = 0
     retry 3 times {
         count += 1
@@ -220,7 +220,7 @@ define test_retry_block() {
 }
 
 @test
-define test_boolean_operators() {
+fn test_boolean_operators() {
     assert(true && true)
     assert(!(true && false))
     assert(true || false)
@@ -230,7 +230,7 @@ define test_boolean_operators() {
 }
 
 @test
-define test_comparison_operators() {
+fn test_comparison_operators() {
     assert(1 < 2)
     assert(2 > 1)
     assert(5 <= 5)
@@ -243,7 +243,7 @@ define test_comparison_operators() {
 }
 
 @test
-define test_return_from_nested_scope() {
+fn test_return_from_nested_scope() {
     fn find_first_even(arr) {
         for x in arr {
             if x % 2 == 0 {

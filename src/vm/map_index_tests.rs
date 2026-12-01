@@ -108,11 +108,11 @@ fn map_updates_in_place_are_invisible_to_aliases() {
         m = m.set("d", 4)
         let b = m.set("e", 5)
         m = m.set("a", 0)
-        say a
-        say holder[0]
-        say b
-        say m
-        say f()
+        println(a)
+        println(holder[0])
+        println(b)
+        println(m)
+        println(f())
         "#,
         &[
             "Map(a => 1, b => 2)",
@@ -136,10 +136,10 @@ fn map_values_stored_in_place_keep_value_semantics() {
         m = m.set(k, "list key")
         k.push(10)
         let got = m.get("xs")
-        say got
-        say m.get([9])
-        say m.has([9, 10])
-        say m
+        println(got)
+        println(m.get([9]))
+        println(m.has([9, 10]))
+        println(m)
         "#,
         &[
             "[1]",
@@ -164,13 +164,13 @@ fn map_set_reads_its_receiver_before_the_arguments() {
             return 1
         }
         m = m.set("a", f())
-        say m
+        println(m)
         let g = fn() {
             m = map([("q", 1), ("r", 2)])
             return "q"
         }
         m = m.remove(g())
-        say m
+        println(m)
         "#,
         &["Map(x => 0, a => 1)", "Map(r => 2)"],
     );
@@ -184,19 +184,19 @@ fn map_keys_follow_set_equality_in_place() {
         let mut m = map()
         m = m.set(big + 1, "b1")
         m = m.set(big, "b0")
-        say m.get(9007199254740992.0)
+        println(m.get(9007199254740992.0))
         m = m.set(9007199254740992.0, "f")
-        say m
+        println(m)
         m = m.remove(9007199254740992.0)
-        say m
+        println(m)
         let nan = math.sqrt(-1.0)
         m = m.set(nan, 1)
         m = m.set(nan, 2)
         m = m.set(1, "int")
         m = m.set(1.0, "float")
         m = m.set(-0.0, "zero")
-        say m.get(0)
-        say m
+        println(m.get(0))
+        println(m)
         "#,
         &[
             "b1",
@@ -220,10 +220,10 @@ fn map_removal_then_reinsert_appends_and_iteration_skips_removed() {
         m = m.set(1, "again")
         let mut keys = []
         for k, v in m { keys.push(k) }
-        say keys
-        say m.len()
-        say m.get(27)
-        say m.to_array()[10]
+        println(keys)
+        println(m.len())
+        println(m.get(27))
+        println(m.to_array()[10])
         "#,
         &[
             "[0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 1]",
@@ -256,7 +256,7 @@ fn map_updates_on_other_receivers_keep_their_errors() {
         assert!(err.message.contains(message), "{}: {}", source, err.message);
     }
     assert_output(
-        "let mut s = set([1, 2])\ns = s.remove(1)\nsay s\nlet mut o = { get: fn(k) { return k * 2 } }\nsay o.get(21)",
+        "let mut s = set([1, 2])\ns = s.remove(1)\nprintln(s)\nlet mut o = { get: fn(k) { return k * 2 } }\nprintln(o.get(21))",
         &["set(2)", "42"],
     );
 }

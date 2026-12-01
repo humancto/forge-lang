@@ -2,7 +2,7 @@
 // arity checks on method calls. Runs on both engines (`--engine both`).
 
 @test
-define test_trailing_if_is_the_return_value() {
+fn test_trailing_if_is_the_return_value() {
     fn sign(x) { if x < 0 { -1 } else if x == 0 { 0 } else { 1 } }
     assert_eq(sign(-5), -1)
     assert_eq(sign(0), 0)
@@ -13,14 +13,14 @@ define test_trailing_if_is_the_return_value() {
 }
 
 @test
-define test_trailing_if_without_else_is_null_when_not_taken() {
+fn test_trailing_if_without_else_is_null_when_not_taken() {
     fn maybe(c) { if c { 1 } }
     assert_eq(maybe(true), 1)
     assert_eq(maybe(false), null)
 }
 
 @test
-define test_trailing_when_and_match_are_return_values() {
+fn test_trailing_when_and_match_are_return_values() {
     fn size(n) { when n { < 10 -> "small", else -> "big" } }
     assert_eq(size(3), "small")
     assert_eq(size(30), "big")
@@ -40,7 +40,7 @@ define test_trailing_when_and_match_are_return_values() {
 }
 
 @test
-define test_trailing_if_keeps_side_effects_and_explicit_return() {
+fn test_trailing_if_keeps_side_effects_and_explicit_return() {
     let mut log = []
     fn work(c) {
         if c {
@@ -60,7 +60,7 @@ define test_trailing_if_keeps_side_effects_and_explicit_return() {
 }
 
 @test
-define test_nested_index_assignment_has_value_semantics() {
+fn test_nested_index_assignment_has_value_semantics() {
     let mut grid = [[1, 2], [3, 4]]
     let snapshot = grid
     grid[0][1] = 9
@@ -70,7 +70,7 @@ define test_nested_index_assignment_has_value_semantics() {
 }
 
 @test
-define test_nested_field_and_mixed_assignment() {
+fn test_nested_field_and_mixed_assignment() {
     let mut o = { a: { b: 1 }, list: [1, 2] }
     o.a.b = 5
     o.list[1] = 7
@@ -83,7 +83,7 @@ define test_nested_field_and_mixed_assignment() {
 }
 
 @test
-define test_nested_assignment_out_of_bounds_fails() {
+fn test_nested_assignment_out_of_bounds_fails() {
     let mut grid = [[1]]
     let mut caught = false
     try {
@@ -101,7 +101,7 @@ impl Counter {
 }
 
 @test
-define test_method_calls_check_arity() {
+fn test_method_calls_check_arity() {
     let c = Counter { n: 2 }
     assert_eq(c.get(), 2)
     assert_eq(c.add(3), 5)
@@ -122,7 +122,7 @@ define test_method_calls_check_arity() {
 }
 
 @test
-define test_object_field_functions_check_arity() {
+fn test_object_field_functions_check_arity() {
     let api = { greet: fn(name) { "hi {name}" } }
     assert_eq(api.greet("bo"), "hi bo")
     let mut msg = ""

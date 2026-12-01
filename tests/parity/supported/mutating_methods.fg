@@ -4,7 +4,7 @@
 let mut a = []
 a.push(1)
 a.push(2)
-push(a, 3)
+a = push(a, 3)
 let popped = a.pop()
 let mut s = set([1])
 s.add(2)

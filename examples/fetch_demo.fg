@@ -2,8 +2,8 @@
 // Demonstrates the built-in fetch() function
 // Run: forge run examples/fetch_demo.fg
 
-say "Forge HTTP Client Demo"
-say "======================"
+println("Forge HTTP Client Demo")
+println("======================")
 
 // fetch() returns an object with: status, ok, url, body, json, headers
 let resp = fetch("http://httpbin.org/get")

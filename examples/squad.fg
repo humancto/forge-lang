@@ -8,16 +8,16 @@
 // IMPORTANT: Blocking builtins (HTTP, DB, FS) are NOT cancellable —
 // they run to completion on OS threads. Use await_timeout for those.
 
-say "=== Basic Squad ==="
+println("=== Basic Squad ===")
 
 let results = squad {
     spawn { 1 + 1 }
     spawn { 2 + 2 }
     spawn { 3 + 3 }
 }
-say results   // [2, 4, 6]
+println(results)   // [2, 4, 6]
 
-say "\n=== Squad with Setup ==="
+println("\n=== Squad with Setup ===")
 
 let results = squad {
     let base = 100
@@ -25,18 +25,18 @@ let results = squad {
     spawn { base + 2 }
     spawn { base + 3 }
 }
-say results   // [101, 102, 103]
+println(results)   // [101, 102, 103]
 
-say "\n=== Squad as Expression ==="
+println("\n=== Squad as Expression ===")
 
 let total = sum(squad {
     spawn { 10 }
     spawn { 20 }
     spawn { 30 }
 })
-say "Total: {total}"  // Total: 60
+println("Total: {total}")  // Total: 60
 
-say "\n=== Many Tasks ==="
+println("\n=== Many Tasks ===")
 
 let results = squad {
     spawn { 1 }
@@ -45,19 +45,19 @@ let results = squad {
     spawn { 4 }
     spawn { 5 }
 }
-say "Sum of 5 tasks: {sum(results)}"  // 15
+println("Sum of 5 tasks: {sum(results)}")  // 15
 
-say "\n=== Error Propagation ==="
+println("\n=== Error Propagation ===")
 
 try {
     let results = squad {
         spawn { 42 }
-        spawn { must null }  // This will fail
+        spawn { unwrap(null) }  // This will fail
     }
-    say results
+    println(results)
 } catch err {
-    say "Caught: {err.message}"
+    println("Caught: {err.message}")
     // Output: Caught: squad task error: must failed: got null
 }
 
-say "\nDone!"
+println("\nDone!")

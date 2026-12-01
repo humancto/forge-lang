@@ -58,7 +58,7 @@ fn publish_local(home: &Path, name: &str, version: &str, description: &str) {
         ),
     )
     .expect("write manifest");
-    std::fs::write(dir.join("main.fg"), "say \"hi\"\n").expect("write main");
+    std::fs::write(dir.join("main.fg"), "println(\"hi\")\n").expect("write main");
 }
 
 #[test]

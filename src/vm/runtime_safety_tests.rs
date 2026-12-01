@@ -48,11 +48,11 @@ fn gc_map_results_survive_collection_in_callbacks() {
     let out = stress_output(
         r#"
         let r = map(range(0, 200), fn(x) { return "item-" + str(x) + "-padding" })
-        say r[0]
-        say r[199]
+        println(r[0])
+        println(r[199])
         let mut ok = true
         for i in range(0, 200) { if r[i] != "item-" + str(i) + "-padding" { ok = false } }
-        say ok
+        println(ok)
         "#,
     );
     assert_eq!(out, vec!["item-0-padding", "item-199-padding", "true"]);
@@ -63,8 +63,8 @@ fn gc_map_objects_survive_collection_in_callbacks() {
     let out = stress_output(
         r#"
         let objs = map(range(0, 100), fn(i) { return {id: i, tags: [i, i + 1]} })
-        say objs[5]
-        say objs[99].tags[1]
+        println(objs[5])
+        println(objs[99].tags[1])
         "#,
     );
     assert_eq!(out, vec![r#"{ "id": 5, "tags": [5, 6] }"#, "100"]);
@@ -75,27 +75,27 @@ fn gc_callback_builtins_under_stress() {
     let out = stress_output(
         r#"
         let xs = map(range(0, 30), fn(x) { return "s" + str(x) })
-        say len(filter(xs, fn(s) { let t = s + "!"
- return len(t) > 3 }))
-        say reduce(xs, "", fn(acc, s) { return acc + s })
+        println(len(filter(xs, fn(s) { let t = s + "!"
+ return len(t) > 3 })))
+        println(reduce(xs, "", fn(acc, s) { return acc + s }))
         let sorted = sort(range(0, 40), fn(a, b) { let t = "x" + str(a)
  return b - a })
-        say sorted[0]
-        say find(xs, fn(s) { let t = s + "?"
- return s == "s17" })
-        say len(flat_map(range(0, 10), fn(i) { return ["a" + str(i), "b" + str(i)] }))
+        println(sorted[0])
+        println(find(xs, fn(s) { let t = s + "?"
+ return s == "s17" }))
+        println(len(flat_map(range(0, 10), fn(i) { return ["a" + str(i), "b" + str(i)] })))
         let parts = partition(xs, fn(s) { let t = s + "?"
  return len(s) == 2 })
-        say len(parts[0])
+        println(len(parts[0]))
         let groups = group_by(xs, fn(s) { return "k" + str(len(s)) })
-        say len(groups.k3)
+        println(len(groups.k3))
         let sorted_keys = sort_by(xs, fn(s) { return "key-" + s })
-        say sorted_keys[0]
+        println(sorted_keys[0])
         let mut n = 0
         for_each(xs, fn(s) { let t = s + "."
  n = n + 1 })
-        say any(xs, fn(s) { return s + "" == "s29" })
-        say all(xs, fn(s) { return len(s + "") >= 2 })
+        println(any(xs, fn(s) { return s + "" == "s29" }))
+        println(all(xs, fn(s) { return len(s + "") >= 2 }))
         "#,
     );
     assert_eq!(
@@ -127,8 +127,8 @@ fn gc_snapshot_survives_callback_mutating_source() {
             let junk = map(range(0, 5), fn(j) { return "junk" + str(j) })
             return s + "!"
         })
-        say out[0]
-        say out[19]
+        println(out[0])
+        println(out[19])
         "#,
     );
     assert_eq!(out, vec!["v0!", "v19!"]);
@@ -139,9 +139,9 @@ fn gc_stream_pipeline_under_stress() {
     let out = stress_output(
         r#"
         let r = range(0, 50).stream().map(fn(x) { return "n" + str(x) }).filter(fn(s) { return len(s + "") == 3 }).collect()
-        say len(r)
-        say r[0]
-        say r[39]
+        println(len(r))
+        println(r[0])
+        println(r[39])
         "#,
     );
     assert_eq!(out, vec!["40", "n10", "n49"]);
@@ -191,19 +191,19 @@ fn gc_stress_matches_normal_run_on_parity_fixtures() {
 fn big_int_results_from_builtins_do_not_panic() {
     let out = run_vm(
         r#"
-        say math.pow(2, 50)
-        say math.pow(2, 62)
-        say type(math.pow(2, 63))
-        say math.abs(-140737488355329)
-        say type(math.abs(-9223372036854775807 - 1))
-        say math.max(140737488355328, 1)
-        say math.min(-140737488355328, 1)
-        say math.clamp(140737488355329, 0, 140737488355330)
-        say [140737488355328].stream().sum()
-        say type([9223372036854775807, 1].stream().sum())
-        say type(sum([9223372036854775807, 1]))
-        say range(140737488355328, 140737488355330)[1]
-        say math.floor(140737488355328.5)
+        println(math.pow(2, 50))
+        println(math.pow(2, 62))
+        println(type(math.pow(2, 63)))
+        println(math.abs(-140737488355329))
+        println(type(math.abs(-9223372036854775807 - 1)))
+        println(math.max(140737488355328, 1))
+        println(math.min(-140737488355328, 1))
+        println(math.clamp(140737488355329, 0, 140737488355330))
+        println([140737488355328].stream().sum())
+        println(type([9223372036854775807, 1].stream().sum()))
+        println(type(sum([9223372036854775807, 1])))
+        println(range(140737488355328, 140737488355330)[1])
+        println(math.floor(140737488355328.5))
         "#,
         false,
     )
@@ -267,8 +267,8 @@ fn runaway_recursion_is_a_catchable_error() {
         r#"
         fn inf(n) { let f = fn() { return n }
  return "a" + inf(n + 1) }
-        try { inf(0) } catch e { say e.message }
-        say "alive"
+        try { inf(0) } catch e { println(e.message) }
+        println("alive")
         "#,
         false,
     )
@@ -306,12 +306,12 @@ fn match_on_result_values() {
         fn half(n) { if n % 2 != 0 { return Err("odd") }
  return Ok(n / 2) }
         match half(42) {
-            Ok(v) => say "ok {v}"
-            Err(e) => say "err {e}"
+            Ok(v) => println("ok {v}")
+            Err(e) => println("err {e}")
         }
         match half(3) {
-            Ok(v) => say "ok {v}"
-            Err(e) => say "err {e}"
+            Ok(v) => println("ok {v}")
+            Err(e) => println("err {e}")
         }
         "#,
         false,
@@ -342,8 +342,8 @@ fn import_cycle_is_reported_once() {
         format!("import \"{}\"\nfn fb() {{ return 2 }}\n", lit(&a)),
     )
     .expect("write b");
-    let err =
-        run_vm(&format!("import \"{}\"\nsay fa()", lit(&a)), false).expect_err("cycle must fail");
+    let err = run_vm(&format!("import \"{}\"\nprintln(fa())", lit(&a)), false)
+        .expect_err("cycle must fail");
     let _ = std::fs::remove_dir_all(&dir);
     assert!(
         err.message.starts_with("circular import: "),

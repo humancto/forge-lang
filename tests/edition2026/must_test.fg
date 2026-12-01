@@ -1,0 +1,14 @@
+// Edition 2026: `must` unwraps Ok/Some and passes any other value through
+// (edition 2027 writes `unwrap(expr)`, which requires a Result or Option).
+
+@test
+fn must_passes_a_plain_value_through() {
+    let v = must "hello"
+    assert_eq(v, "hello")
+}
+
+@test
+fn must_unwraps_ok() {
+    let v = must Ok(7)
+    assert_eq(v, 7)
+}

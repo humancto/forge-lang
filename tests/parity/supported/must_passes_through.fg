@@ -1,3 +1,0 @@
-// expect: hello
-
-must "hello"

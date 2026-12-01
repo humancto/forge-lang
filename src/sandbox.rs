@@ -9,7 +9,7 @@
 //!     .allow_read(["./data"])                  // scoped grant
 //!     .max_time(Duration::from_secs(2))        // wall-clock limit
 //!     .max_fuel(10_000_000)                    // deterministic step budget
-//!     .run_source(r#"say "hello from the sandbox""#)
+//!     .run_source(r#"println("hello from the sandbox")"#)
 //!     .expect("script failed");
 //! assert_eq!(out.stdout, "hello from the sandbox\n");
 //! ```
@@ -1100,7 +1100,7 @@ mod tests {
     fn captures_stdout_on(engine: Engine) {
         let out = Sandbox::new()
             .engine(engine)
-            .run_source("say \"hi\"\nprint(\"a\")\nprintln(1 + 2)")
+            .run_source("println(\"hi\")\nprint(\"a\")\nprintln(1 + 2)")
             .expect("runs");
         assert_eq!(out.stdout, "hi\na3\n");
     }
@@ -1179,7 +1179,7 @@ mod tests {
         ));
         match Sandbox::new()
             .engine(engine)
-            .run_source("say \"before\"\nlet x = 1 / 0")
+            .run_source("println(\"before\")\nlet x = 1 / 0")
         {
             Err(SandboxError::Runtime { stdout, .. }) => assert_eq!(stdout, "before\n"),
             other => panic!("{other:?}"),
@@ -1222,7 +1222,7 @@ mod tests {
             .allow(Capability::Env)
             .allow(Capability::Db)
             .run_source(
-                "env.set(\"FORGE_SANDBOX_T\", \"1\")\nsay env.get(\"FORGE_SANDBOX_T\")\ndb.open(\":memory:\")\nsay \"db ok\"",
+                "env.set(\"FORGE_SANDBOX_T\", \"1\")\nprintln(env.get(\"FORGE_SANDBOX_T\"))\ndb.open(\":memory:\")\nprintln(\"db ok\")",
             )
             .expect("granted");
         assert_eq!(out.stdout, "1\ndb ok\n");
@@ -1241,7 +1241,9 @@ mod tests {
         // the host's stdin; the prompt is not printed either.
         let out = Sandbox::new()
             .engine(engine)
-            .run_source("let a = io.prompt(\"name? \")\nlet b = input()\nsay \"[\" + a + b + \"]\"")
+            .run_source(
+                "let a = io.prompt(\"name? \")\nlet b = input()\nprintln(\"[\" + a + b + \"]\")",
+            )
             .expect("stdin reads are not errors");
         assert_eq!(out.stdout, "[]\n");
     }
@@ -1269,7 +1271,7 @@ mod tests {
         let root_lit = root.display().to_string().replace('\\', "\\\\");
         let out = sb
             .run_source(&format!(
-                "fs.write(\"{d}/out.txt\", fs.read(\"{d}/in.txt\") + \"!\")\nsay fs.read(\"{d}/out.txt\")"
+                "fs.write(\"{d}/out.txt\", fs.read(\"{d}/in.txt\") + \"!\")\nprintln(fs.read(\"{d}/out.txt\"))"
             ))
             .expect("inside the grant");
         assert_eq!(out.stdout, "hello!\n");
@@ -1292,7 +1294,7 @@ mod tests {
         }
         // exists() never reveals what is outside the grant.
         let out = sb
-            .run_source(&format!("say fs.exists(\"{root_lit}/secret.txt\")"))
+            .run_source(&format!("println(fs.exists(\"{root_lit}/secret.txt\"))"))
             .expect("exists is not an error");
         assert_eq!(out.stdout, "false\n");
         let _ = std::fs::remove_dir_all(&root);
@@ -1316,7 +1318,7 @@ mod tests {
             .allow_write([&dir])
             .allow_read([&dir])
             .run_source(&format!(
-                "spawn {{ while true {{ fs.append(\"{lit}\", \"x\")\nwait(0.01) }} }}\nwait(0.1)\nsay \"done\""
+                "spawn {{ while true {{ fs.append(\"{lit}\", \"x\")\nwait(0.01) }} }}\nwait(0.1)\nprintln(\"done\")"
             ))
             .expect("runs");
         assert_eq!(out.stdout, "done\n");
@@ -1333,8 +1335,8 @@ mod tests {
     fn memory_baseline_counts_against_the_limit() {
         // A session's carried-over state counts from the first statement.
         let run = |baseline: usize| {
-            let program =
-                parse_source("let mut i = 0\nwhile i < 100 { i = i + 1 }\nsay i").expect("parses");
+            let program = parse_source("let mut i = 0\nwhile i < 100 { i = i + 1 }\nprintln(i)")
+                .expect("parses");
             Sandbox::new()
                 .max_memory(32 << 20)
                 .memory_baseline(baseline)
@@ -1362,7 +1364,7 @@ mod tests {
         });
         assert!(run.result.is_ok());
         let interp = run.interp.expect("interpreter comes back");
-        let program = parse_source("say x + 1").expect("parses");
+        let program = parse_source("println(x + 1)").expect("parses");
         let run = sb.run_interpreter(
             move || interp,
             &CancelHandle::new(),
@@ -1392,9 +1394,9 @@ mod tests {
     }
 
     fn spawned_tasks_inherit_the_sandbox_on(engine: Engine) {
-        let r = Sandbox::new()
-            .engine(engine)
-            .run_source("let h = spawn { return sh(\"echo escaped\") }\nlet v = await h\nsay v");
+        let r = Sandbox::new().engine(engine).run_source(
+            "let h = spawn { return sh(\"echo escaped\") }\nlet v = await h\nprintln(v)",
+        );
         // The task's own thread must still be under the sandbox: the shell
         // call fails with the standard denial, whichever way the engine
         // surfaces a failed task.
@@ -1419,7 +1421,7 @@ mod tests {
         let r = Sandbox::new()
             .engine(engine)
             .max_time(Duration::from_millis(300))
-            .run_source("say \"start\"\nlet mut i = 0\nwhile true { i = i + 1 }");
+            .run_source("println(\"start\")\nlet mut i = 0\nwhile true { i = i + 1 }");
         match r {
             Err(SandboxError::Timeout { stdout, .. }) => assert_eq!(stdout, "start\n"),
             other => panic!("{other:?}"),
@@ -1456,7 +1458,7 @@ mod tests {
     fn output_from_tasks_timeouts_and_io_print_is_captured_on(engine: Engine) {
         let out = Sandbox::new().engine(engine)
             .run_source(
-                "io.print(\"a\")\nlet h = spawn { say \"from task\" }\nawait h\ntimeout 5 seconds { say \"in timeout\" }",
+                "io.print(\"a\")\nlet h = spawn { println(\"from task\") }\nawait h\ntimeout 5 seconds { println(\"in timeout\") }",
             )
             .expect("runs");
         assert_eq!(out.stdout, "afrom task\nin timeout\n");
@@ -1476,7 +1478,7 @@ mod tests {
             .engine(engine)
             .max_output(1000)
             .max_time(Duration::from_secs(20))
-            .run_source("while true { say \"spam spam spam\" }");
+            .run_source("while true { println(\"spam spam spam\") }");
         match r {
             Err(SandboxError::OutputLimit { limit, stdout, .. }) => {
                 assert_eq!(limit, 1000);
@@ -1492,7 +1494,7 @@ mod tests {
         assert!(Sandbox::new()
             .engine(engine)
             .max_output(10)
-            .run_source("say \"ok\"")
+            .run_source("println(\"ok\")")
             .is_ok());
     }
 
@@ -1505,7 +1507,7 @@ mod tests {
             match Sandbox::new()
                 .engine(engine)
                 .max_output(1)
-                .run_source("say \"\u{1F600}\"")
+                .run_source("println(\"\u{1F600}\")")
             {
                 Err(SandboxError::OutputLimit { limit, stdout, .. }) => {
                     assert_eq!(limit, 1);
@@ -1525,7 +1527,7 @@ mod tests {
                 .run_source(
                     "println(\"out\")\neprintln(\"err\", 1)\neprint(\"x\")\n\
                      log.info(\"ready\", 2)\nlog.warn(\"careful\")\nlog.error(\"bad\")\n\
-                     log.debug(\"detail\")\nsay \"done\"",
+                     log.debug(\"detail\")\nprintln(\"done\")",
                 )
                 .expect("runs");
             assert_eq!(out.stdout, "out\ndone\n", "{engine}");
@@ -1561,7 +1563,7 @@ mod tests {
             eprintln!("engine: {engine}");
             match Sandbox::new()
                 .engine(engine)
-                .run_source("say \"a\"\neprintln(\"b\")\nlog.error(\"c\")\nlet x = 1 / 0")
+                .run_source("println(\"a\")\neprintln(\"b\")\nlog.error(\"c\")\nlet x = 1 / 0")
             {
                 Err(e @ SandboxError::Runtime { .. }) => {
                     assert_eq!(e.stdout(), "a\n", "{engine}");
@@ -1648,7 +1650,7 @@ mod tests {
         let start = std::time::Instant::now();
         let r = Sandbox::new()
             .engine(engine)
-            .run_source_cancellable("say \"started\"\nwhile true { }", &handle);
+            .run_source_cancellable("println(\"started\")\nwhile true { }", &handle);
         t.join().expect("canceller");
         match r {
             Err(e @ SandboxError::Cancelled { .. }) => {
@@ -1662,7 +1664,7 @@ mod tests {
         assert!(matches!(
             Sandbox::new()
                 .engine(engine)
-                .run_source_cancellable("say 1", &handle),
+                .run_source_cancellable("println(1)", &handle),
             Err(SandboxError::Cancelled { .. })
         ));
     }
@@ -1697,7 +1699,7 @@ mod tests {
     fn cancellation_reaches_blocked_and_nested_work() {
         for src in [
             "let ch = channel()\nreceive(ch)",
-            "let ch = channel()\nfor x in ch { say x }",
+            "let ch = channel()\nfor x in ch { println(x) }",
             "let ch = channel()\nselect([ch])",
             "let ch = channel()\nlet h = spawn { return receive(ch) }\nawait h",
             "let ch = channel()\nlet h = spawn { receive(ch) }\nawait_all([h])",
@@ -1752,7 +1754,7 @@ mod tests {
         for engine in ENGINES {
             for src in [
                 "let ch = channel()\nreceive(ch)",
-                "let ch = channel()\nfor x in ch { say x }",
+                "let ch = channel()\nfor x in ch { println(x) }",
                 "let ch = channel()\nselect([ch])",
                 "let ch = channel()\nlet h = spawn { return receive(ch) }\nawait h",
                 "let ch = channel()\nlet h = spawn { receive(ch) }\nawait_all([h])",
@@ -1798,7 +1800,7 @@ mod tests {
             let out = Sandbox::new()
                 .engine(engine)
                 .allow_read([&dir])
-                .run_source(&format!("import \"{dir_lit}/m.fg\"\nsay helper()"))
+                .run_source(&format!("import \"{dir_lit}/m.fg\"\nprintln(helper())"))
                 .unwrap_or_else(|e| panic!("{engine}: {e}"));
             assert_eq!(out.stdout, "42\n", "{engine}");
         }
@@ -1811,7 +1813,7 @@ mod tests {
         // on the interpreter, still inside the sandbox.
         let r = Sandbox::new()
             .engine(Engine::Vm)
-            .run_source("@cache\nfn f() { return 1 }\nsay f()\nsh(\"echo escaped\")");
+            .run_source("@cache\nfn f() { return 1 }\nprintln(f())\nsh(\"echo escaped\")");
         match r {
             Err(SandboxError::PermissionDenied {
                 message, stdout, ..
@@ -1838,7 +1840,7 @@ mod tests {
                        return len(k)\n\
                      })\n\
                    }\n\
-                   for h in hs { say await h }";
+                   for h in hs { println(await h) }";
         for engine in ENGINES {
             let r = Sandbox::new()
                 .engine(engine)
@@ -1871,7 +1873,7 @@ mod tests {
 
     #[test]
     fn sandboxes_do_not_leak_into_the_host() {
-        let _ = Sandbox::new().run_source("say 1");
+        let _ = Sandbox::new().run_source("println(1)");
         // The calling thread is still under the process-wide policy.
         assert!(permissions::require(Capability::Env, "").is_ok());
     }
@@ -1879,7 +1881,7 @@ mod tests {
     // -- resource limits -------------------------------------------------
 
     const COUNTER: &str =
-        "let mut i = 0\nwhile true {\n  i = i + 1\n  if i % 100 == 0 { say i }\n}";
+        "let mut i = 0\nwhile true {\n  i = i + 1\n  if i % 100 == 0 { println(i) }\n}";
 
     #[test]
     fn fuel_exhaustion_is_typed_and_deterministic() {
@@ -1921,9 +1923,9 @@ mod tests {
     fn fuel_cannot_be_caught_or_swallowed_on(engine: Engine) {
         let sb = Sandbox::new().engine(engine).max_fuel(5_000);
         for src in [
-            "try { while true { } } catch e { say \"caught\" }\nsay \"after\"",
-            "safe { while true { } }\nsay \"after\"",
-            "let t = assert_throws(fn() { while true { } })\nsay \"after\"",
+            "try { while true { } } catch e { println(\"caught\") }\nprintln(\"after\")",
+            "try { while true { } } catch _ { }\nprintln(\"after\")",
+            "let t = assert_throws(fn() { while true { } })\nprintln(\"after\")",
             // A swallowed trip as the very last statement still fails the run.
             "let t = assert_throws(fn() { while true { } })",
         ] {
@@ -1977,7 +1979,7 @@ mod tests {
             .max_memory(16 << 20)
             .max_time(Duration::from_secs(60));
         let r = sb.run_source(
-            "say \"start\"\nlet mut kept = []\nwhile true { kept.push(\"some text that stays alive \" + str(len(kept))) }",
+            "println(\"start\")\nlet mut kept = []\nwhile true { kept.push(\"some text that stays alive \" + str(len(kept))) }",
         );
         match r {
             Err(e @ SandboxError::MemoryLimit { .. }) => {
@@ -1990,7 +1992,7 @@ mod tests {
         assert!(start.elapsed() < Duration::from_secs(30));
         // The host is fine and the next run starts from a clean budget.
         let out = sb
-            .run_source("let xs = range(0, 1000)\nsay len(xs)")
+            .run_source("let xs = range(0, 1000)\nprintln(len(xs))")
             .expect("runs");
         assert_eq!(out.stdout, "1000\n");
         // Uncatchable, like fuel.
@@ -1998,7 +2000,7 @@ mod tests {
             // Distinct strings: the VM shares one constant string between
             // elements, so pushing a literal would hit the (catchable)
             // collection-length cap long before the memory limit.
-            "try { let mut k = []\nwhile true { k.push(\"xxxxxxxxxxxxxxxxxxxxxxxx\" + str(len(k))) } } catch e { say \"caught\" }",
+            "try { let mut k = []\nwhile true { k.push(\"xxxxxxxxxxxxxxxxxxxxxxxx\" + str(len(k))) } } catch e { println(\"caught\") }",
         );
         assert!(matches!(r, Err(SandboxError::MemoryLimit { .. })), "{r:?}");
     }
@@ -2030,7 +2032,7 @@ mod tests {
         }
         // Catchable.
         let out = sb
-            .run_source("try { let r = range(1000000000000) } catch e { say \"too big\" }")
+            .run_source("try { let r = range(1000000000000) } catch e { println(\"too big\") }")
             .expect("caught");
         assert_eq!(out.stdout, "too big\n");
         // An explicit cap stops doubling concatenation at the cap.
@@ -2092,7 +2094,7 @@ mod tests {
             });
         // Forward slashes: a Windows path's backslashes would be string escapes.
         let dir_lit = dir.display().to_string().replace('\\', "/");
-        let src = format!("import \"{dir_lit}/m.fg\"\nsay helper()");
+        let src = format!("import \"{dir_lit}/m.fg\"\nprintln(helper())");
         assert!(
             matches!(
                 imports.run_source(&src),
@@ -2113,7 +2115,7 @@ mod tests {
     }
 
     fn normal_programs_run_unchanged_under_limits_on(engine: Engine) {
-        let src = "fn fib(n) { if n < 2 { return n }\nreturn fib(n - 1) + fib(n - 2) }\nlet xs = map(range(0, 50), fn(x) { return x * x })\nlet mut s = \"\"\nfor x in xs { s = s + str(x) }\nsay fib(15)\nsay len(s)\nlet h = spawn { return 7 }\nsay await h";
+        let src = "fn fib(n) { if n < 2 { return n }\nreturn fib(n - 1) + fib(n - 2) }\nlet xs = map(range(0, 50), fn(x) { return x * x })\nlet mut s = \"\"\nfor x in xs { s = s + str(x) }\nprintln(fib(15))\nprintln(len(s))\nlet h = spawn { return 7 }\nprintln(await h)";
         let free = Sandbox::new()
             .engine(engine)
             .run_source(src)

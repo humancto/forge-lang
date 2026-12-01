@@ -944,7 +944,7 @@ fn jit_wrong_arity_runs_in_vm() {
 #[test]
 fn jit_bridge_errors_are_recorded_not_swallowed() {
     use crate::vm::jit::runtime::{encode_null, encode_value, rt_call_native, rt_get_global};
-    let (_, err, mut vm) = run_mode("fn boom() {\n    emit 1\n}\n1", JitMode::Off);
+    let (_, err, mut vm) = run_mode("fn boom() {\n    yield 1\n}\n1", JitMode::Off);
     assert!(err.is_none());
     let boom = *vm.globals.get("boom").expect("boom is defined");
     let encoded = encode_value(&boom, &vm.gc);
@@ -1184,7 +1184,7 @@ fn count(n) {
     }
     return total
 }
-say count(50000)
+println(count(50000))
 "#;
     assert_eq!(run_jit_function(source), vec!["1249975000"]);
     let (_, _, vm) = run_mode(source, JitMode::Auto);
@@ -1209,7 +1209,7 @@ fn countdown(n) {
     }
     return steps
 }
-say countdown(20000)
+println(countdown(20000))
 "#;
     assert_eq!(run_jit_function(source), vec!["20000"]);
     let (_, _, vm) = run_mode(source, JitMode::Auto);
@@ -1230,7 +1230,7 @@ fn grow(n) {
     }
     return x
 }
-say grow(3000)
+println(grow(3000))
 "#;
     let out = run_jit_function(source);
     assert_eq!(out.len(), 1);
@@ -1246,7 +1246,7 @@ fn small(n) {
     }
     return i
 }
-say small(10)
+println(small(10))
 "#;
     assert_eq!(run_jit_function(source), vec!["10"]);
     let (_, _, vm) = run_mode(source, JitMode::Auto);
@@ -1262,13 +1262,13 @@ fn noisy(n) {
     let mut i = 0
     while i < n {
         if i % 500 == 0 {
-            say i
+            println(i)
         }
         i = i + 1
     }
     return i
 }
-say noisy(2000)
+println(noisy(2000))
 "#;
     assert_eq!(
         run_jit_function(source),
@@ -1290,7 +1290,7 @@ let mut r = 0
 timeout 5 seconds {
     r = count(5000)
 }
-say r
+println(r)
 "#;
     assert_eq!(run_jit_function(source), vec!["5000"]);
     let (_, _, vm) = run_mode(source, JitMode::Auto);
@@ -1314,8 +1314,8 @@ fn ops(x, y) {
     return s + d * 2.0 - p + q * r
 }
 fn show(x, y) {
-    say "{x + y} {x - y} {x * y} {x / y} {x % y} {-x}"
-    say "{x < y} {x <= y} {x > y} {x >= y} {x == y} {x != y} {!x} {x && y} {x || y}"
+    println("{x + y} {x - y} {x * y} {x / y} {x % y} {-x}")
+    println("{x < y} {x <= y} {x > y} {x >= y} {x == y} {x != y} {!x} {x && y} {x || y}")
 }
 let nan = 0.0 / 0.0
 let inf = 1.0 / 0.0
@@ -1323,7 +1323,7 @@ let vals = [1.5, -2.25, 0.0, -0.0, nan, inf, -inf, 7.0, 100000000000000000000000
 for x in vals {
     for y in vals {
         show(x, y)
-        say ops(x, y)
+        println(ops(x, y))
     }
 }
 "#;
@@ -1345,12 +1345,12 @@ let nan = 0.0 / 0.0
 let vals = [1.5, 0.0, -0.0, nan, 2, 0, true, false]
 for x in vals {
     for y in vals {
-        say "{eq(x, y)} {ne(x, y)}"
+        println("{eq(x, y)} {ne(x, y)}")
     }
-    say "{truthy(x)} {neg(x)}"
+    println("{truthy(x)} {neg(x)}")
 }
 for x in [1.5, 0.0, -0.0, nan, 2, -3] {
-    for y in [1.5, 0.0, nan, 2] { say lt(x, y) }
+    for y in [1.5, 0.0, nan, 2] { println(lt(x, y)) }
 }
 "#;
     for f in ["lt", "eq", "ne", "truthy", "neg"] {
@@ -1366,7 +1366,7 @@ fn cmp(i, x) { return i < x && i != x || i == x }
 let xs = [0.5, -3.0, 2.0, 1000000000000000000.0, 0.0]
 for i in [1, -7, 3, 1000000007, 9007199254740993] {
     for x in xs {
-        say "{mix(i, x)} {cmp(i, x)} {mix(i, i)} {cmp(i, i)}"
+        println("{mix(i, x)} {cmp(i, x)} {mix(i, i)} {cmp(i, i)}")
     }
 }
 "#;
@@ -1381,9 +1381,9 @@ fn f(n, x) { return n * n + x }
 let mut k = 0
 while k < 150 { f(k, 0.5)
 k = k + 1 }
-say f(3, 0.5)
-say f(4000000000, 0.5)
-say f(-4000000000, 1.0)
+println(f(3, 0.5))
+println(f(4000000000, 0.5))
+println(f(-4000000000, 1.0))
 "#;
     let out = run_jit_native(source, "f");
     assert_eq!(out[0], "9.5");
@@ -1401,9 +1401,9 @@ fn harmonic(n) {
     }
     return s
 }
-say harmonic(10)
-say harmonic(100000)
-say harmonic(0)
+println(harmonic(10))
+println(harmonic(100000))
+println(harmonic(0))
 "#;
     run_jit_native(source, "harmonic");
     let (_, _, vm) = run_mode(source, JitMode::Auto);
@@ -1428,13 +1428,13 @@ fn consts(x) { return x * math.pi + math.e - math.inf }
 let nan = 0.0 / 0.0
 let inf = 1.0 / 0.0
 for x in [2.5, -2.5, 0.5, -0.5, 1.5, 0.0, -0.0, 10000000000000000000.0, -10000000000000000000.0, 9300000000000000000.0, nan, inf, -inf, 4, -9] {
-    say "{m1(x)} {r(x)} {conv(x)} {consts(x)}"
+    println("{m1(x)} {r(x)} {conv(x)} {consts(x)}")
     for y in [2, -1, 0.5, 63, 64, nan, 3] {
-        say "{p(x, y)} {mm(x, y)} {cl(x, y, 3)} {cl(x, -1.5, y)}"
+        println("{p(x, y)} {mm(x, y)} {cl(x, y, 3)} {cl(x, -1.5, y)}")
     }
 }
 for i in [3, -3, 9223372036854775807, -9223372036854775807] {
-    say "{r(i)} {p(i, 2)} {p(2, i)} {mm(i, 1)} {cl(i, 0, 10)} {conv(i)}"
+    println("{r(i)} {p(i, 2)} {p(2, i)} {mm(i, 1)} {cl(i, 0, 10)} {conv(i)}")
 }
 "#;
     for f in ["m1", "r", "p", "mm", "cl", "conv", "consts"] {
@@ -1457,12 +1457,12 @@ f(1.5)
 p(2, 3)
 k = k + 1 }
 let min = -9223372036854775807 - 1
-say a(min)
-say f(1000000000000000000000000000000.0)
-say f(0.0 / 0.0)
-say p(10, 30)
-say p(2, -2)
-say p(3, 4)
+println(a(min))
+println(f(1000000000000000000000000000000.0))
+println(f(0.0 / 0.0))
+println(p(10, 30))
+println(p(2, -2))
+println(p(3, 4))
 "#,
     );
     assert!(err.is_none(), "{:?}", err);
@@ -1481,9 +1481,9 @@ let mut k = 0
 while k < 150 { s(k)
 fl(k)
 k = k + 1 }
-say fl("2.5")
-try { fl(true) } catch e { say e.message }
-say s("x")
+println(fl("2.5"))
+try { fl(true) } catch e { println(e.message) }
+println(s("x"))
 "#,
     );
     assert!(err
@@ -1502,7 +1502,7 @@ let fake = { sqrt: fn(x) { return x + 1 } }
 let mut k = 0
 while k < 150 { s(fake, 1.0)
 k = k + 1 }
-say s(fake, 16.0)
+println(s(fake, 16.0))
 "#,
     );
     assert!(err.is_none(), "{:?}", err);
@@ -1527,9 +1527,9 @@ fn dist_sum(n) {
     }
     return s
 }
-say norm(3.0, 4.0)
-say norm(3, 4)
-say dist_sum(5000)
+println(norm(3.0, 4.0))
+println(norm(3, 4))
+println(dist_sum(5000))
 "#;
     let out = run_jit_native(source, "norm");
     assert_eq!(out[0], "5");
@@ -1557,9 +1557,9 @@ fn sum_sq(a, b) { return sq(a) + sq(b) }
 let mut k = 0
 while k < 150 { sum_sq(k, 1)
 k = k + 1 }
-say sum_sq(3, 4)
-say sum_sq(4000000000, 5000000000)
-say sum_sq(3037000499, 1)
+println(sum_sq(3, 4))
+println(sum_sq(4000000000, 5000000000))
+println(sum_sq(3037000499, 1))
 "#,
     );
     assert!(err.is_none(), "{:?}", err);
@@ -1575,9 +1575,9 @@ fn h(x) { return g(x) + 1 }
 let mut k = 0
 while k < 150 { h(k)
 k = k + 1 }
-say h(10)
+println(h(10))
 g = fn(x) { return x * 3 }
-say h(10)
+println(h(10))
 "#,
     );
     assert!(err.is_none(), "{:?}", err);
@@ -1590,15 +1590,15 @@ fn jit_mutual_recursion_and_impure_callees_run_in_the_vm() {
         r#"
 fn is_even(n) { if n == 0 { return true } return is_odd(n - 1) }
 fn is_odd(n) { if n == 0 { return false } return is_even(n - 1) }
-fn loud(x) { say x
+fn loud(x) { println(x)
 return x }
 fn calls_loud(x) { return loud(x) + 1 }
 let mut k = 0
 while k < 120 { is_even(k)
 calls_loud(k)
 k = k + 1 }
-say is_even(101)
-say calls_loud(5)
+println(is_even(101))
+println(calls_loud(5))
 "#,
     );
     assert!(err.is_none(), "{:?}", err);
@@ -1614,8 +1614,8 @@ fn outer(n) { return down(n) + 1 }
 let mut k = 0
 while k < 120 { outer(5)
 k = k + 1 }
-say outer(250)
-say outer(20000)
+println(outer(250))
+println(outer(20000))
 "#,
     );
     assert_eq!(out, vec!["251"]);
@@ -1647,18 +1647,18 @@ fn sum_between(a, b) {
 }
 fn reps(n) {
     let mut c = 0.0
-    repeat n times { c = c + 0.5 }
+    for _ in range(n) { c = c + 0.5 }
     return c
 }
-say sum_range(10)
-say sum_range(0)
-say sum_range(-5)
-say sum_range(100000)
-say sum_between(-50, 50)
-say sum_between(10, 3)
-say sum_between(0, 1000000)
-say reps(3)
-say reps(20000)
+println(sum_range(10))
+println(sum_range(0))
+println(sum_range(-5))
+println(sum_range(100000))
+println(sum_between(-50, 50))
+println(sum_between(10, 3))
+println(sum_between(0, 1000000))
+println(reps(3))
+println(reps(20000))
 "#;
     let out = run_jit_native(source, "sum_range");
     assert_eq!(out[..3], ["45", "0", "0"]);
@@ -1677,12 +1677,12 @@ fn total(n) {
     for i in range(n) { s = s + i }
     return s
 }
-say total(4)
+println(total(4))
 let mut k = 0
 while k < 150 { total(k)
 k = k + 1 }
-say total(5)
-repeat 2 times { say "r" }
+println(total(5))
+for _ in range(2) { println("r") }
 "#,
     );
     assert_eq!(out, vec!["44", "55", "r", "r"]);
@@ -1692,19 +1692,19 @@ repeat 2 times { say "r" }
 fn range_loop_errors_and_odd_arguments_match_vm() {
     let (out, err) = run_parity(
         r#"
-for i in range(2, 5, 9) { say i }
+for i in range(2, 5, 9) { println(i) }
 let n = 3
 let mut fs = []
 for i in range(n) {
     fs.push(fn() { return i * 10 })
 }
-for f in fs { say f() }
-for i in range(9223372036854775806, 9223372036854775807) { say i }
+for f in fs { println(f()) }
+for i in range(9223372036854775806, 9223372036854775807) { println(i) }
 let big = 9223372036854775807
 let mut c = 0
 for i in range(big - 3, big) { c = c + 1 }
-say c
-for i in range(1.5) { say i }
+println(c)
+for i in range(1.5) { println(i) }
 "#,
     );
     assert_eq!(
@@ -1723,8 +1723,8 @@ fn range_loops_do_not_materialize_the_range() {
         r#"
 let mut s = 0
 for i in range(3000000) { s = s + 1 }
-repeat 3000000 times { s = s + 1 }
-say s
+for _ in range(3000000) { s = s + 1 }
+println(s)
 "#,
     );
     assert_eq!(out, vec!["6000000"]);
@@ -1743,13 +1743,13 @@ let b = make(thrice)
 let mut k = 0
 while k < 150 { a(k)
 k = k + 1 }
-say a(10)
-say b(10)
+println(a(10))
+println(b(10))
 let mut j = 0
 while j < 150 { b(j)
 j = j + 1 }
-say a(10)
-say b(10)
+println(a(10))
+println(b(10))
 "#;
     assert_eq!(run_jit_function(source), vec!["21", "31", "21", "31"]);
     let (_, _, vm) = run_mode(source, JitMode::Auto);
@@ -1802,12 +1802,12 @@ fn either<T>(c: Bool, a: T, b: T) -> T {
     if c { return a }
     return b
 }
-say fib(20)
-say half(3)
-say half(2.5)
-say bigger(3, 4)
-say bigger(1, 2.5)
-say either(false, true, false)
+println(fib(20))
+println(half(3))
+println(half(2.5))
+println(bigger(3, 4))
+println(bigger(1, 2.5))
+println(either(false, true, false))
 "#;
     let (out, err) = instrumented_parity(source);
     assert!(err.is_none(), "{:?}", err);
@@ -1835,10 +1835,10 @@ fn third(x: Float) -> Float {
     let y: Float = 3
     return x / y
 }
-say half(3)
-say typeof(half(3))
-say as_float(7) / 2
-say third(1) * 3
+println(half(3))
+println(typeof(half(3)))
+println(as_float(7) / 2)
+println(third(1) * 3)
 "#;
     let (out, err) = instrumented_parity(source);
     assert!(err.is_none(), "{:?}", err);
@@ -1870,9 +1870,9 @@ let mut k = 0
 while k < 150 { twice(k)
 bigger(k, 1)
 k = k + 1 }
-say bigger(1, 2)
-try { bigger(1, true) } catch e { say e.message }
-say twice(json.parse("\"x\""))
+println(bigger(1, 2))
+try { bigger(1, true) } catch e { println(e.message) }
+println(twice(json.parse("\"x\"")))
 "#,
     );
     assert_eq!(out[0], "2");
@@ -1894,11 +1894,11 @@ fn jit_compiles_type_check_fast_paths() {
 fn inc(n: ?Int) -> Int { return n + 1 }
 fn flip(b: Bool) -> Bool { return !b }
 fn scaled(x: ?Float, k: Int) -> Float { return x * k }
-say inc(4)
-say flip(true)
-say scaled(2, 3)
-say typeof(scaled(2, 3))
-say scaled(0.5, 3)
+println(inc(4))
+println(flip(true))
+println(scaled(2, 3))
+println(typeof(scaled(2, 3)))
+println(scaled(0.5, 3))
 "#;
     let (out, err) = instrumented_parity(source);
     assert!(err.is_none(), "{:?}", err);

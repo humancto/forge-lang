@@ -12,7 +12,7 @@ use forge_lang::{Engine, Sandbox};
 
 fn run(i: usize) {
     let source = format!(
-        "fn generated_fn_{i}() {{\n    return {i}\n}}\nlet generated_value_{i} = generated_fn_{i}()\nsay generated_value_{i}"
+        "fn generated_fn_{i}() {{\n    return {i}\n}}\nlet generated_value_{i} = generated_fn_{i}()\nprintln(generated_value_{i})"
     );
     let out = Sandbox::new()
         .engine(Engine::Vm)

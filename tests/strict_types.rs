@@ -1,5 +1,8 @@
 //! `--strict`: static type errors stop the run, and annotations are
 //! enforced at run time with identical behavior on both engines.
+//!
+//! The programs run under edition 2026, where `--strict` is the opt-in;
+//! edition 2027 (the default) always enforces declared types.
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
@@ -20,7 +23,7 @@ fn run(engine: &[&str], strict: bool, path: &Path) -> Output {
         args.push("--strict");
     }
     let p = path.to_string_lossy().into_owned();
-    args.push("run");
+    args.extend(["--edition", "2026", "run"]);
     args.push(&p);
     Command::new(FORGE)
         .args(&args)
@@ -37,7 +40,7 @@ fn wrong_argument_from_dynamic_value_fails_at_run_time_on_both_engines() {
     // `json.parse` returns `Any`, so only the run-time check can catch it.
     let path = write(
         "arg.fg",
-        "fn double(n: Int) -> Int { return n * 2 }\nlet v = json.parse(\"\\\"seven\\\"\")\nsay double(v)\n",
+        "fn double(n: Int) -> Int { return n * 2 }\nlet v = json.parse(\"\\\"seven\\\"\")\nprintln(double(v))\n",
     );
     for engine in ENGINES {
         let out = run(engine, true, &path);
@@ -64,7 +67,7 @@ fn wrong_argument_from_dynamic_value_fails_at_run_time_on_both_engines() {
 fn wrong_return_value_fails_at_run_time() {
     let path = write(
         "ret.fg",
-        "fn name_of(o) -> String { return o.name }\nsay name_of(json.parse(\"\"\"{\"name\": 3}\"\"\"))\n",
+        "fn name_of(o) -> String { return o.name }\nprintln(name_of(json.parse(\"\"\"{\"name\": 3}\"\"\")))\n",
     );
     for engine in ENGINES {
         let out = run(engine, true, &path);
@@ -89,12 +92,12 @@ fn correct_programs_behave_identically_under_strict() {
          fn maybe(n: Int) -> ?String { if n > 0 { \"pos\" } }\n\
          fn nothing(a: Int) { }\n\
          let f = fn(a: Int, b: Int) { a + b }\n\
-         say mk(3).x\n\
-         say total([1, 2, 3])\n\
-         say maybe(1)\n\
-         say maybe(-1)\n\
-         say nothing(1)\n\
-         say f(2, 3)\n",
+         println(mk(3).x)\n\
+         println(total([1, 2, 3]))\n\
+         println(maybe(1))\n\
+         println(maybe(-1))\n\
+         println(nothing(1))\n\
+         println(f(2, 3))\n",
     );
     let expected = "3\n6\npos\nnull\nnull\n5\n";
     for engine in ENGINES {
@@ -120,7 +123,7 @@ fn correct_programs_behave_identically_under_strict() {
 
 #[test]
 fn static_errors_stop_strict_runs_but_only_warn_by_default() {
-    let path = write("static.fg", "let n: Int = \"hello\"\nsay \"ran\"\n");
+    let path = write("static.fg", "let n: Int = \"hello\"\nprintln(\"ran\")\n");
     for engine in ENGINES {
         let lax = run(engine, false, &path);
         assert!(lax.status.success());

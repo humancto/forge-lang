@@ -669,7 +669,7 @@ fn match_ok_constructor_narrows() {
 
 #[test]
 fn exhaustive_option_missing_none() {
-    let w = warnings_for("fn f(x: ?String) {\n  match x {\n    Some(v) => { say v }\n  }\n}");
+    let w = warnings_for("fn f(x: ?String) {\n  match x {\n    Some(v) => { println(v) }\n  }\n}");
     assert_eq!(
         w.len(),
         1,
@@ -686,7 +686,7 @@ fn exhaustive_option_missing_none() {
 #[test]
 fn exhaustive_option_complete() {
     let w = warnings_for(
-        "fn f(x: ?String) {\n  match x {\n    Some(v) => { say v }\n    _ => { say \"none\" }\n  }\n}",
+        "fn f(x: ?String) {\n  match x {\n    Some(v) => { println(v) }\n    _ => { println(\"none\") }\n  }\n}",
     );
     assert!(
         w.is_empty(),
@@ -697,8 +697,9 @@ fn exhaustive_option_complete() {
 
 #[test]
 fn exhaustive_result_missing_err() {
-    let w =
-        warnings_for("fn f(x: Result<Int, String>) {\n  match x {\n    Ok(v) => { say v }\n  }\n}");
+    let w = warnings_for(
+        "fn f(x: Result<Int, String>) {\n  match x {\n    Ok(v) => { println(v) }\n  }\n}",
+    );
     assert_eq!(
         w.len(),
         1,
@@ -715,7 +716,7 @@ fn exhaustive_result_missing_err() {
 #[test]
 fn exhaustive_result_complete() {
     let w = warnings_for(
-        "fn f(x: Result<Int, String>) {\n  match x {\n    Ok(v) => { say v }\n    Err(e) => { say e }\n  }\n}",
+        "fn f(x: Result<Int, String>) {\n  match x {\n    Ok(v) => { println(v) }\n    Err(e) => { println(e) }\n  }\n}",
     );
     assert!(
         w.is_empty(),
@@ -726,7 +727,7 @@ fn exhaustive_result_complete() {
 
 #[test]
 fn exhaustive_bool_missing_false() {
-    let w = warnings_for("fn f(x: Bool) {\n  match x {\n    true => { say \"yes\" }\n  }\n}");
+    let w = warnings_for("fn f(x: Bool) {\n  match x {\n    true => { println(\"yes\") }\n  }\n}");
     assert_eq!(
         w.len(),
         1,
@@ -743,7 +744,7 @@ fn exhaustive_bool_missing_false() {
 #[test]
 fn exhaustive_wildcard_covers_all() {
     let w = warnings_for(
-        "fn f(x: Result<Int, String>) {\n  match x {\n    _ => { say \"catch all\" }\n  }\n}",
+        "fn f(x: Result<Int, String>) {\n  match x {\n    _ => { println(\"catch all\") }\n  }\n}",
     );
     assert!(
         w.is_empty(),
@@ -754,7 +755,7 @@ fn exhaustive_wildcard_covers_all() {
 
 #[test]
 fn exhaustive_binding_covers_all() {
-    let w = warnings_for("fn f(x: ?String) {\n  match x {\n    v => { say v }\n  }\n}");
+    let w = warnings_for("fn f(x: ?String) {\n  match x {\n    v => { println(v) }\n  }\n}");
     assert!(
         w.is_empty(),
         "binding should make match exhaustive: {:?}",
@@ -765,7 +766,7 @@ fn exhaustive_binding_covers_all() {
 #[test]
 fn exhaustive_unknown_no_warning() {
     // Unknown type — can't check exhaustiveness
-    let w = warnings_for("fn f(x) {\n  match x {\n    1 => { say \"one\" }\n  }\n}");
+    let w = warnings_for("fn f(x) {\n  match x {\n    1 => { println(\"one\") }\n  }\n}");
     assert!(
         w.is_empty(),
         "unknown type should not trigger exhaustiveness: {:?}",
@@ -776,7 +777,7 @@ fn exhaustive_unknown_no_warning() {
 #[test]
 fn exhaustive_int_no_warning() {
     // Int — can't check exhaustiveness
-    let w = warnings_for("fn f(x: Int) {\n  match x {\n    1 => { say \"one\" }\n  }\n}");
+    let w = warnings_for("fn f(x: Int) {\n  match x {\n    1 => { println(\"one\") }\n  }\n}");
     assert!(
         w.is_empty(),
         "Int should not trigger exhaustiveness: {:?}",
@@ -1088,6 +1089,9 @@ fn analysis(source: &str) -> Analysis {
 
 #[test]
 fn unknown_name_has_precise_span_and_fix() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let w = warnings_for("let count = 1\nsay cuont + 1");
     assert_eq!(w.len(), 1, "{:?}", w);
     let d = &w[0];
@@ -1102,6 +1106,9 @@ fn unknown_name_has_precise_span_and_fix() {
 
 #[test]
 fn unknown_names_inside_interpolation_are_located() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let w = warnings_for("let name = \"x\"\nsay \"hi {nmae}!\"");
     assert_eq!(w.len(), 1, "{:?}", w);
     assert_eq!(w[0].code, Code::UnknownName);
@@ -1110,18 +1117,20 @@ fn unknown_names_inside_interpolation_are_located() {
 
 #[test]
 fn builtins_modules_and_shadowing_are_known() {
-    assert!(codes("say len([1])\nsay math.sqrt(4.0)\nlet len = 3\nsay len").is_empty());
-    assert!(codes("say None\nsay null\nsay Some(1)\nsay Ok(1)").is_empty());
+    assert!(
+        codes("println(len([1]))\nprintln(math.sqrt(4.0))\nlet len = 3\nprintln(len)").is_empty()
+    );
+    assert!(codes("println(None)\nprintln(null)\nprintln(Some(1))\nprintln(Ok(1))").is_empty());
 }
 
 #[test]
 fn use_before_definition_only_in_the_same_frame() {
     assert_eq!(
-        codes("say later\nlet later = 1"),
+        codes("println(later)\nlet later = 1"),
         vec![Code::UseBeforeDefinition]
     );
     // A function body runs when called, after the global exists.
-    assert!(codes("fn f() { return later }\nlet later = 1\nsay f()").is_empty());
+    assert!(codes("fn f() { return later }\nlet later = 1\nprintln(f())").is_empty());
     // `let x = x + 1` reads the outer x.
     assert!(codes("let x = 1\nfn g() {\n  let x = x + 1\n  return x\n}").is_empty());
 }
@@ -1131,11 +1140,11 @@ fn hoisted_functions_are_not_used_before_definition() {
     // Top-level functions run before the statements above them
     // (semantics::hoist), so these calls are fine.
     assert!(codes("let a = mean([1, 2])\nfn mean(xs) { return sum(xs) / len(xs) }").is_empty());
-    assert!(codes("say is_even(4)\nfn is_even(n) { if n == 0 { return true } return is_odd(n - 1) }\nfn is_odd(n) { if n == 0 { return false } return is_even(n - 1) }").is_empty());
-    assert!(codes("let k = 2\nsay f()\nfn f() { return k }").is_empty());
+    assert!(codes("println(is_even(4))\nfn is_even(n) { if n == 0 { return true } return is_odd(n - 1) }\nfn is_odd(n) { if n == 0 { return false } return is_even(n - 1) }").is_empty());
+    assert!(codes("let k = 2\nprintln(f())\nfn f() { return k }").is_empty());
     // A function reading a later top-level variable runs after it: a call
     // above that variable is still reported, with where it becomes usable.
-    let w = warnings_for("say f()\nlet k = 2\nsay f()\nfn f() { return k }");
+    let w = warnings_for("println(f())\nlet k = 2\nprintln(f())\nfn f() { return k }");
     assert_eq!(w.len(), 1, "{:?}", w);
     assert_eq!(w[0].code, Code::UseBeforeDefinition);
     assert_eq!(w[0].span.start.line, 1);
@@ -1146,21 +1155,24 @@ fn hoisted_functions_are_not_used_before_definition() {
     );
     // A name defined twice is not hoisted.
     assert_eq!(
-        codes("say f()\nfn f() { return 1 }\nfn f() { return 2 }"),
+        codes("println(f())\nfn f() { return 1 }\nfn f() { return 2 }"),
         vec![Code::UseBeforeDefinition]
     );
 }
 
 #[test]
 fn invalid_operators_follow_the_shared_rules() {
-    assert_eq!(codes("say \"a\" - 1"), vec![Code::InvalidOperator]);
-    assert_eq!(codes("say [1] - [2]"), vec![Code::InvalidOperator]);
-    assert_eq!(codes("say [1] + 2"), vec![Code::InvalidOperator]);
-    assert_eq!(codes("say 1 + true"), vec![Code::InvalidOperator]);
+    assert_eq!(codes("println(\"a\" - 1)"), vec![Code::InvalidOperator]);
+    assert_eq!(codes("println([1] - [2])"), vec![Code::InvalidOperator]);
+    assert_eq!(codes("println([1] + 2)"), vec![Code::InvalidOperator]);
+    assert_eq!(codes("println(1 + true)"), vec![Code::InvalidOperator]);
     // String + anything concatenates; numbers mix; strings compare.
-    assert!(codes("say \"a\" + 1\nsay 1 + 2.5\nsay \"a\" < \"b\"\nsay 7 / 2").is_empty());
+    assert!(
+        codes("println(\"a\" + 1)\nprintln(1 + 2.5)\nprintln(\"a\" < \"b\")\nprintln(7 / 2)")
+            .is_empty()
+    );
     // Two arrays concatenate.
-    assert!(codes("say [1] + [2]\nlet mut xs = [1]\nxs += [\"a\"]").is_empty());
+    assert!(codes("println([1] + [2])\nlet mut xs = [1]\nxs += [\"a\"]").is_empty());
 }
 
 #[test]
@@ -1178,7 +1190,10 @@ fn struct_fields_are_typed_and_checked() {
         codes(&format!("{}let p = Point {{ x: 1 }}", src)),
         vec![Code::MissingField]
     );
-    let w = warnings_for(&format!("{}let p = Point {{ x: 1, y: 2 }}\nsay p.yy", src));
+    let w = warnings_for(&format!(
+        "{}let p = Point {{ x: 1, y: 2 }}\nprintln(p.yy)",
+        src
+    ));
     assert_eq!(w.len(), 1);
     assert_eq!(w[0].code, Code::UnknownField);
     assert_eq!(w[0].fixes[0].replacement, "y");
@@ -1197,15 +1212,15 @@ fn struct_methods_embedding_and_statics() {
                struct B { name: String, has addr: A }\n\
                impl B {\n  fn new(n) { return B { name: n, addr: A { street: \"s\" } } }\n  fn label(it) { return it.name + it.street }\n}\n\
                let b = B.new(\"x\")\n\
-               say b.street\nsay b.label()\nsay b.len()";
+               println(b.street)\nprintln(b.label())\nprintln(b.len())";
     assert!(codes(src).is_empty(), "{:?}", warnings_for(src));
-    let bad = format!("{}\nsay b.lable()", src);
+    let bad = format!("{}\nprintln(b.lable())", src);
     let w = warnings_for(&bad);
     assert_eq!(w.len(), 1, "{:?}", w);
     assert_eq!(w[0].code, Code::UnknownField);
     assert_eq!(w[0].help.as_deref(), Some("did you mean 'label'?"));
     assert_eq!(
-        codes(&format!("{}\nsay b.label(1)", src)),
+        codes(&format!("{}\nprintln(b.label(1))", src)),
         vec![Code::Arity]
     );
 }
@@ -1222,12 +1237,12 @@ fn generic_struct_fields_are_instantiated() {
 
 #[test]
 fn unknown_module_member_suggests() {
-    let w = warnings_for("say math.sqr(4)");
+    let w = warnings_for("println(math.sqr(4))");
     assert_eq!(w.len(), 1);
     assert_eq!(w[0].code, Code::UnknownMember);
     assert_eq!(w[0].fixes[0].replacement, "sqrt");
     // A user variable named like a module is not the module.
-    assert!(codes("let math = { sqr: 1 }\nsay math.sqr").is_empty());
+    assert!(codes("let math = { sqr: 1 }\nprintln(math.sqr)").is_empty());
 }
 
 #[test]
@@ -1247,13 +1262,13 @@ fn element_types_of_arrays() {
 
 #[test]
 fn function_types_in_annotations() {
-    assert!(codes("let f: fn(Int) -> Int = fn(x) { x * 2 }\nsay f(2)").is_empty());
+    assert!(codes("let f: fn(Int) -> Int = fn(x) { x * 2 }\nprintln(f(2))").is_empty());
     assert_eq!(
-        codes("let f: fn(Int) -> Int = fn(x) { x * 2 }\nsay f(\"a\")"),
+        codes("let f: fn(Int) -> Int = fn(x) { x * 2 }\nprintln(f(\"a\"))"),
         vec![Code::ArgumentType]
     );
     assert_eq!(
-        codes("fn apply(f: fn(Int) -> Int, x: Int) -> Int { return f(x) }\nsay apply(fn(s: String) { s }, 1)"),
+        codes("fn apply(f: fn(Int) -> Int, x: Int) -> Int { return f(x) }\nprintln(apply(fn(s: String) { s }, 1))"),
         vec![Code::ArgumentType]
     );
     assert_eq!(codes("let f: fn(Int) -> Int = 5"), vec![Code::TypeMismatch]);
@@ -1306,7 +1321,7 @@ fn local_inference_feeds_hover_types() {
 #[test]
 fn mutable_variables_are_widened_across_assignments() {
     // x is assigned a String later (even inside a loop): no stale Int.
-    let src = "let mut x = 0\nfor i in [1] {\n  say x - 1\n  x = \"done\"\n}";
+    let src = "let mut x = 0\nfor i in [1] {\n  println(x - 1)\n  x = \"done\"\n}";
     assert!(codes(src).is_empty(), "{:?}", warnings_for(src));
     let a = analysis("let mut n = 0\nn = n + 1");
     let ty = a.facts.def_types.values().next().map(|t| t.to_string());
@@ -1329,11 +1344,11 @@ fn missing_return_and_unreachable_code() {
     assert!(codes("fn f() -> ?Int { let y = 1 }").is_empty());
     assert!(codes("fn f() -> Int { loop { return 1 } }").is_empty());
     assert_eq!(
-        codes("fn f() -> Int {\n  return 1\n  say \"x\"\n}"),
+        codes("fn f() -> Int {\n  return 1\n  println(\"x\")\n}"),
         vec![Code::Unreachable]
     );
     assert_eq!(
-        codes("for i in [1] {\n  break\n  say i\n}"),
+        codes("for i in [1] {\n  break\n  println(i)\n}"),
         vec![Code::Unreachable]
     );
     assert_eq!(codes("fn f() -> Int { \"s\" }"), vec![Code::ReturnType]);
@@ -1343,13 +1358,13 @@ fn missing_return_and_unreachable_code() {
 fn adt_constructors_matches_and_exhaustiveness() {
     let src = "type Shape = Circle(Float) | Rect(Float, Float)\n";
     assert!(codes(&format!(
-        "{}let s = Circle(1.0)\nmatch s {{\n  Circle(r) => say r\n  Rect(w, h) => say w * h\n}}",
+        "{}let s = Circle(1.0)\nmatch s {{\n  Circle(r) => println(r)\n  Rect(w, h) => println(w * h)\n}}",
         src
     ))
     .is_empty());
     assert_eq!(
         codes(&format!(
-            "{}let s = Circle(1.0)\nmatch s {{\n  Circle(r) => say r\n}}",
+            "{}let s = Circle(1.0)\nmatch s {{\n  Circle(r) => println(r)\n}}",
             src
         )),
         vec![Code::NonExhaustiveMatch]
@@ -1365,14 +1380,14 @@ fn adt_constructors_matches_and_exhaustiveness() {
     // Pattern fields are typed from the variant.
     assert_eq!(
         codes(&format!(
-            "{}let s = Circle(1.0)\nmatch s {{\n  Circle(r) => say r - \"x\"\n  _ => say 0\n}}",
+            "{}let s = Circle(1.0)\nmatch s {{\n  Circle(r) => println(r - \"x\")\n  _ => println(0)\n}}",
             src
         )),
         vec![Code::InvalidOperator]
     );
     // Unit variants are values and patterns, not bindings.
     assert!(codes(
-        "type Color = Red | Green\nlet c = Red\nmatch c {\n  Red => say 1\n  Green => say 2\n}"
+        "type Color = Red | Green\nlet c = Red\nmatch c {\n  Red => println(1)\n  Green => println(2)\n}"
     )
     .is_empty());
 }
@@ -1430,10 +1445,10 @@ fn match_exhaustiveness_with_guards_and_or_patterns() {
     .is_empty());
     // A guarded catch-all is not a catch-all.
     assert_eq!(
-        codes("let b = true\nmatch b {\n  true => say 1\n  x if x => say 2\n}"),
+        codes("let b = true\nmatch b {\n  true => println(1)\n  x if x => println(2)\n}"),
         vec![Code::NonExhaustiveMatch]
     );
-    assert!(codes("let b = true\nmatch b {\n  true | false => say 1\n}").is_empty());
+    assert!(codes("let b = true\nmatch b {\n  true | false => println(1)\n}").is_empty());
 }
 
 #[test]
@@ -1451,7 +1466,7 @@ fn or_pattern_alternatives_must_bind_the_same_names() {
         err
     );
     // The same names in any order, and unit variants, are fine.
-    assert!(codes("type P = A(Int, Int) | B(Int, Int)\nlet p = A(1, 2)\nmatch p {\n  A(x, y) | B(y, x) => say x + y\n}").is_empty());
+    assert!(codes("type P = A(Int, Int) | B(Int, Int)\nlet p = A(1, 2)\nmatch p {\n  A(x, y) | B(y, x) => println(x + y)\n}").is_empty());
 }
 
 #[test]
@@ -1537,12 +1552,12 @@ fn not_callable() {
 
 #[test]
 fn expected_failures_are_not_reported() {
-    assert!(codes("assert_throws(fn() { say undefined_thing - 1 })").is_empty());
+    assert!(codes("assert_throws(fn() { println(undefined_thing - 1) })").is_empty());
 }
 
 #[test]
 fn interfaces_are_values() {
-    let src = "interface Shape { fn area() -> Float }\nstruct Sq { s: Float }\nimpl Sq { fn area(it) -> Float { return it.s * it.s } }\nsay satisfies(Sq { s: 1.0 }, Shape)";
+    let src = "interface Shape { fn area() -> Float }\nstruct Sq { s: Float }\nimpl Sq { fn area(it) -> Float { return it.s * it.s } }\nprintln(satisfies(Sq { s: 1.0 }, Shape))";
     assert!(codes(src).is_empty(), "{:?}", warnings_for(src));
 }
 
@@ -1560,17 +1575,17 @@ fn nested_generic_annotations_and_tuples_parse() {
 
 #[test]
 fn strict_makes_every_diagnostic_an_error() {
-    let e = errors_for("say \"a\" - 1\nsay nope");
+    let e = errors_for("println(\"a\" - 1)\nprintln(nope)");
     assert_eq!(e.len(), 2);
     assert!(e.iter().all(|d| d.is_error()));
 }
 
 #[test]
 fn native_imports_bind_their_names() {
-    let src = "import native \"libs/libmath\" as m\nsay m.add(1, 2)\nimport { mul } from native \"libs/libmath\"\nsay mul(2, 3)";
+    let src = "import native \"libs/libmath\" as m\nprintln(m.add(1, 2))\nimport { mul } from native \"libs/libmath\"\nprintln(mul(2, 3))";
     assert!(codes(src).is_empty(), "{:?}", warnings_for(src));
     assert_eq!(
-        codes("import { mul } from native \"libs/libmath\"\nsay mull(1)"),
+        codes("import { mul } from native \"libs/libmath\"\nprintln(mull(1))"),
         vec![Code::UnknownName]
     );
 }
@@ -1640,7 +1655,7 @@ fn edition_2027_argument_return_and_let_mismatches_are_errors() {
     for (src, code) in [
         ("let x: Int = \"hello\"", Code::TypeMismatch),
         (
-            "fn f(xs: [Int]) -> Int { return xs[0] }\nsay f([\"a\"])",
+            "fn f(xs: [Int]) -> Int { return xs[0] }\nprintln(f([\"a\"]))",
             Code::ArgumentType,
         ),
         ("fn f() -> Int { return \"no\" }", Code::ReturnType),
@@ -1665,11 +1680,11 @@ fn edition_2027_argument_return_and_let_mismatches_are_errors() {
 fn edition_2027_keeps_inferred_and_engine_rule_diagnostics_as_warnings() {
     for src in [
         // Engine rules.
-        "fn add(a, b) { return a + b }\nsay add(1)",
+        "fn add(a, b) { return a + b }\nprintln(add(1))",
         "let total = \"3\" - 1",
-        "say coutn",
+        "println(coutn)",
         // Inferred Option type.
-        "let o = Some(1)\nsay unwrap_or(o, \"x\")",
+        "let o = Some(1)\nprintln(unwrap_or(o, \"x\"))",
         // Flow analysis.
         "fn sign(n: Int) -> Int {\n  if n > 0 { return 1 }\n}",
         // Inferred return type of a method against an interface.
@@ -1683,14 +1698,14 @@ fn edition_2027_keeps_inferred_and_engine_rule_diagnostics_as_warnings() {
 
 #[test]
 fn strict_in_2027_still_makes_every_diagnostic_an_error() {
-    let e = check_in("say \"a\" - 1\nsay nope", true, Edition::E2027);
+    let e = check_in("println(\"a\" - 1)\nprintln(nope)", true, Edition::E2027);
     assert_eq!(e.len(), 2);
     assert!(e.iter().all(|d| d.is_error()));
 }
 
 #[test]
 fn unannotated_code_is_clean_in_2027() {
-    let src = "let xs = [1, 2, 3]\nfn total(v) { let mut s = 0\nfor x in v { s = s + x }\nreturn s }\nsay total(xs)\nlet mut y = 1\ny = \"now a string\"";
+    let src = "let xs = [1, 2, 3]\nfn total(v) { let mut s = 0\nfor x in v { s = s + x }\nreturn s }\nprintln(total(xs))\nlet mut y = 1\ny = \"now a string\"";
     assert!(check_in(src, false, Edition::E2027).is_empty());
 }
 

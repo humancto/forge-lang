@@ -55,20 +55,20 @@ let defined_later = "ok"
 let mut assigned_later = 0
 
 @test
-define test_function_reads_later_let() {
+fn test_function_reads_later_let() {
     assert_eq(read_setting(), 4)
     assert_eq(read_setting_plus(1), 5)
     assert_eq(outer_reader(), 40)
 }
 
 @test
-define test_function_updates_later_mutable_let() {
+fn test_function_updates_later_mutable_let() {
     assert_eq(events, [3, 5])
     assert_eq(total, 8)
 }
 
 @test
-define test_reading_or_writing_before_the_let_is_undefined() {
+fn test_reading_or_writing_before_the_let_is_undefined() {
     assert(contains(early_read, "undefined variable"))
     assert(contains(early_read, "defined_later"))
     assert(contains(early_write, "undefined variable"))
@@ -77,19 +77,19 @@ define test_reading_or_writing_before_the_let_is_undefined() {
 }
 
 @test
-define test_assigning_a_later_immutable_let_fails() {
+fn test_assigning_a_later_immutable_let_fails() {
     assert_throws(fn() { assign_immutable() })
     assert_eq(setting, 4)
 }
 
 @test
-define test_destructured_later_bindings() {
+fn test_destructured_later_bindings() {
     assert_eq(read_pair(), ["L", "R"])
     assert_eq(read_fields(), "forge/lang")
 }
 
 @test
-define test_redeclared_top_level_binding() {
+fn test_redeclared_top_level_binding() {
     assert_eq(read_redeclared(), 2)
     assert_eq(read_captured(), "new")
 }

@@ -10,40 +10,40 @@
 import native "target/debug/libhello_rust" as hello
 import { add, greet } from native "target/debug/libhello_rust"
 
-say add(40, 2)
-say greet("Forge")
-say hello.divide(7, 2)
-say hello.sum([1, 2.5, 3])
+println(add(40, 2))
+println(greet("Forge"))
+println(hello.divide(7, 2))
+println(hello.sum([1, 2.5, 3]))
 
 let stats = hello.word_stats("the quick brown fox jumps", 2)
-say stats.words
-say stats.longest
-say stats.first
+println(stats.words)
+println(stats.longest)
+println(stats.first)
 
-say hello.fnv1a("forge")
-say hello.reverse_bytes([1, 2, 3])
+println(hello.fnv1a("forge"))
+println(hello.reverse_bytes([1, 2, 3]))
 
 // Plugin functions are ordinary values.
-say map([1, 2, 3], fn(x) { return hello.add(x, 10) })
+println(map([1, 2, 3], fn(x) { return hello.add(x, 10) }))
 
 // Errors and panics surface as catchable Forge errors.
 try {
     hello.divide(1, 0)
 } catch e {
-    say "caught: {e.message}"
+    println("caught: {e.message}")
 }
 try {
     hello.explode("boom")
 } catch e {
-    say "caught: {e.message}"
+    println("caught: {e.message}")
 }
 try {
     add(1, "two")
 } catch e {
-    say "caught: {e.message}"
+    println("caught: {e.message}")
 }
 try {
     add(1)
 } catch e {
-    say "caught: {e.message}"
+    println("caught: {e.message}")
 }

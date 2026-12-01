@@ -133,13 +133,13 @@ fn push_in_place_is_invisible_to_aliases() {
         a.push(2)
         let b = a
         a.push(3)
-        push(a, 4)
-        say b
-        say a
+        a = push(a, 4)
+        println(b)
+        println(a)
         let mut c = a
         c.push(5)
-        say a
-        say c
+        println(a)
+        println(c)
         "#,
         &["[1, 2]", "[1, 2, 3, 4]", "[1, 2, 3, 4]", "[1, 2, 3, 4, 5]"],
     );
@@ -154,15 +154,15 @@ fn push_in_place_is_invisible_to_containers_and_callees() {
         let holder = { items: a }
         let list = [a]
         a.push(2)
-        say holder.items
-        say list[0]
+        println(holder.items)
+        println(list[0])
         fn pass_through(xs) {
             return xs
         }
         let kept = pass_through(a)
         a.push(3)
-        say kept
-        say a
+        println(kept)
+        println(a)
         "#,
         &["[0, 1]", "[0, 1]", "[0, 1, 2]", "[0, 1, 2, 3]"],
     );
@@ -177,8 +177,8 @@ fn push_in_place_is_invisible_to_closures() {
         let snapshot = fn() { return len(a) }
         a.push(2)
         a.push(3)
-        say snapshot()
-        say len(a)
+        println(snapshot())
+        println(len(a))
         "#,
         &["3", "3"],
     );
@@ -192,8 +192,8 @@ fn push_result_used_as_value_keeps_value_semantics() {
         a.push(2)
         let b = a.push(3)
         a.push(4)
-        say b
-        say a
+        println(b)
+        println(a)
         "#,
         &["[1, 2, 3]", "[1, 2, 3, 4]"],
     );
@@ -251,10 +251,10 @@ fn pushed_object_literals_are_invisible_to_aliases() {
         let before = rows
         rows.push({id: 2, tags: [1, 2]})
         rows.push((3, "x"))
-        say len(before)
-        say len(rows)
-        say rows[1].tags
-        say rows[2]
+        println(len(before))
+        println(len(rows))
+        println(rows[1].tags)
+        println(rows[2])
         "#,
         &["1", "3", "[1, 2]", "(3, x)"],
     );
@@ -290,13 +290,13 @@ fn pop_in_place_is_invisible_to_aliases() {
         let b = a
         let x = a.pop()
         let y = pop(a)
-        say x
-        say y
-        say a
-        say b
+        println(x)
+        println(y)
+        println(a)
+        println(b)
         let mut e = []
-        say e.pop()
-        say e
+        println(e.pop())
+        println(e)
         "#,
         &["4", "3", "[1, 2]", "[1, 2, 3, 4]", "null", "[]"],
     );
@@ -304,6 +304,9 @@ fn pop_in_place_is_invisible_to_aliases() {
 
 #[test]
 fn string_append_in_place_is_invisible_to_aliases() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     assert_fn_output(
         r#"
         let mut s = "a"
@@ -314,15 +317,15 @@ fn string_append_in_place_is_invisible_to_aliases() {
         let list = [s]
         s += 1
         s = s + true
-        say t
-        say list[0]
-        say s
+        println(t)
+        println(list[0])
+        println(s)
         let mut u = s
         u += "!"
-        say s
-        say u
+        println(s)
+        println(u)
         s = s + s
-        say s
+        println(s)
         "#,
         &[
             "abc",
@@ -337,21 +340,24 @@ fn string_append_in_place_is_invisible_to_aliases() {
 
 #[test]
 fn add_local_keeps_numeric_and_error_semantics() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     assert_fn_output(
         r#"
         let mut i = 1
         i = i + 2
         i += 0.5
-        say i
+        println(i)
         let mut big = 140737488355327
         big += 1
-        say big
+        println(big)
         let mut m = 9223372036854775807
         m += 1
-        say m
+        println(m)
         let mut q = 1
         q = q + "x"
-        say q
+        println(q)
         "#,
         &["3.5", "140737488355328", "9223372036854776000", "1x"],
     );
@@ -367,7 +373,7 @@ fn add_local_on_captured_local_updates_the_closure_cell() {
         s = s + "x"
         s += "y"
         n += 2
-        say read()
+        println(read())
         "#,
         &["xy/2"],
     );
@@ -381,9 +387,9 @@ fn interned_strings_are_not_mutated_by_in_place_append() {
         s += "c"
         s += "d"
         let lit = "abc"
-        say lit
-        say s
-        say s == "abcd"
+        println(lit)
+        println(s)
+        println(s == "abcd")
         "#,
         &["abc", "abcd", "true"],
     );
@@ -435,10 +441,10 @@ fn set_updates_in_place_are_invisible_to_aliases() {
         s.remove(2)
         let f = fn() { return len(s) }
         s.add(5)
-        say a
-        say holder[0]
-        say s
-        say f()
+        println(a)
+        println(holder[0])
+        println(s)
+        println(f())
         "#,
         &["set(1, 2)", "set(2, 3)", "set(3, 4, 5)", "3"],
     );
@@ -453,16 +459,16 @@ fn set_updates_keep_set_semantics_in_place() {
             s.add(i % 20)
             s.add(float(i % 20))
         }
-        say len(s)
+        println(len(s))
         for i in range(20) {
             if i % 4 != 0 { s.remove(float(i)) }
         }
-        say s
+        println(s)
         let mut items = []
         for x in s { items.push(x) }
-        say items
+        println(items)
         s.add(1)
-        say [s.has(1.0), s.has(2), len(s)]
+        println([s.has(1.0), s.has(2), len(s)])
         "#,
         &[
             "20",

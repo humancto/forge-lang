@@ -67,6 +67,7 @@ fn test_unknown_member_is_an_error() {
         assert_eq(e.hint, "did you mean 'add'?")
         assert_eq(e.code, "E0013")
     }
-    let missing = safe { geo.nothing }
+    let mut missing = "unset"
+    try { missing = geo.nothing } catch e { missing = null }
     assert_eq(missing, null)
 }

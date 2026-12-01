@@ -96,7 +96,7 @@ fn json_format_emits_parseable_user_log_events() {
         "log.info(\"hello from forge\")\n\
          log.warn(\"careful\", 42)\n\
          log.debug(\"filtered out by the default filter\")\n\
-         say \"done\"\n",
+         println(\"done\")\n",
     );
     let output = forge().arg("run").arg(&path).output().expect("run forge");
     let _ = std::fs::remove_file(&path);

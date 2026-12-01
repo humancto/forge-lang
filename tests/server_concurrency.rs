@@ -188,7 +188,7 @@ fn http_handlers_run_in_parallel_not_serialized(engine: Engine) {
         @get("/cpu")
         fn cpu() -> Json {
             let mut total = 0
-            repeat __WORK__ times {
+            for _ in range(__WORK__) {
                 total = total + 1
             }
             return { ok: true, work: total }
@@ -259,7 +259,7 @@ fn closure_capturing_handlers_run_in_parallel_not_serialized(engine: Engine) {
         fn make_compute() {
             return fn(n) {
                 let mut total = 0
-                repeat n * config.multiplier times {
+                for _ in range(n * config.multiplier) {
                     total = total + 1
                 }
                 return total
@@ -403,7 +403,7 @@ fn websocket_handler_cancelled_on_client_disconnect(engine: Engine) {
         fn socket(msg) {
             fs.write("__STARTED__", "1")
             let mut i = 0
-            repeat 1000000 times {
+            for _ in range(1000000) {
                 i = i + 1
                 fs.write("__PROGRESS__", str(i))
             }
@@ -638,7 +638,7 @@ fn http_handler_cancelled_on_client_disconnect(engine: Engine) {
         @get("/slow")
         fn slow() -> Json {
             let mut i = 0
-            repeat 1000000 times {
+            for _ in range(1000000) {
                 i = i + 1
                 fs.write("__PROGRESS__", str(i))
             }

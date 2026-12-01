@@ -733,7 +733,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("forge-dap-key-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("main.fg");
-        std::fs::write(&file, "say 1\n").unwrap();
+        std::fs::write(&file, "println(1)\n").unwrap();
         let canonical = std::fs::canonicalize(&file).unwrap();
         let via_dot = dir.join(".").join("main.fg").to_string_lossy().into_owned();
         assert_eq!(breakpoint_key(&via_dot), canonical.to_string_lossy());

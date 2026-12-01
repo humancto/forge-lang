@@ -7,7 +7,7 @@ let d = false || true
 // Side-effect tests: prove right side is NOT evaluated
 let mut counter1 = 0
 fn bump1() {
-    change counter1 to counter1 + 1
+    counter1 = counter1 + 1
     return true
 }
 let e = false && bump1()
@@ -15,7 +15,7 @@ let e = false && bump1()
 
 let mut counter2 = 0
 fn bump2() {
-    change counter2 to counter2 + 1
+    counter2 = counter2 + 1
     return false
 }
 let f = true || bump2()

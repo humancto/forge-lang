@@ -251,7 +251,7 @@ fn forge_check_reports_without_running() {
     // Would fail at run time (and print) if `check` ran it.
     std::fs::write(
         dir.join("warn.fg"),
-        "say \"ran\"\nlet count = 1\nsay coutn\n",
+        "println(\"ran\")\nlet count = 1\nprintln(coutn)\n",
     )
     .unwrap();
     std::fs::write(dir.join("bad.fg"), "fn f( {\n").unwrap();
@@ -270,7 +270,7 @@ fn forge_check_reports_without_running() {
     assert_eq!(d["severity"], "warning");
     assert_eq!(d["file"], "warn.fg");
     assert_eq!(d["line"], 3);
-    assert_eq!(d["col"], 5);
+    assert_eq!(d["col"], 9);
     assert_eq!(d["hint"], "did you mean 'count'?");
     assert_eq!(d["phase"], "type");
 
@@ -306,7 +306,7 @@ fn caught_errors_expose_the_code() {
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(
         dir.join("c.fg"),
-        "try {\n  let a = [1]\n  say a[5]\n} catch e {\n  say e.code\n  say e.type\n}\n",
+        "try {\n  let a = [1]\n  println(a[5])\n} catch e {\n  println(e.code)\n  println(e.type)\n}\n",
     )
     .unwrap();
     for engine in [None, Some("--interp")] {
@@ -380,16 +380,19 @@ fn edition_2027_strict_string_concat() {
     .unwrap();
     let stdout = |out: &Output| String::from_utf8_lossy(&out.stdout).to_string();
 
-    // Edition 2026 (default): implicit conversion, at most a warning.
+    // Edition 2026: implicit conversion, at most a warning.
     for file in ["static.fg", "dynamic.fg"] {
         for engine in [None, Some("--interp")] {
             let mut args: Vec<&str> = engine.into_iter().collect();
-            args.extend(["run", file]);
+            args.extend(["--edition", "2026", "run", file]);
             let out = forge(&dir, &args);
             assert!(out.status.success(), "{:?}", out);
         }
     }
-    assert_eq!(stdout(&forge(&dir, &["run", "static.fg"])), "n=1\n");
+    assert_eq!(
+        stdout(&forge(&dir, &["--edition", "2026", "run", "static.fg"])),
+        "n=1\n"
+    );
 
     // Edition 2027, statically known: T0005 error before running.
     let out = forge(

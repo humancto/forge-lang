@@ -96,15 +96,15 @@ fn set_index_in_place_is_invisible_to_aliases() {
         let w = z
         z["c"] = 3
         z.a = 10
-        say w
-        say z
+        println(w)
+        println(z)
         let mut xs = [1, 2, 3]
         xs[0] = 9
         let ys = xs
         xs[1] = 8
         xs[-1] = 7
-        say ys
-        say xs
+        println(ys)
+        println(xs)
         "#,
         &[
             r#"{ "a": 1, "b": 2 }"#,
@@ -129,11 +129,11 @@ fn set_index_in_place_is_invisible_to_containers_callees_and_closures() {
         let kept = keep(o)
         let peek = fn() { return o.n }
         o.n = 2
-        say held[0].n
-        say boxed.inner.n
-        say kept.n
-        say peek()
-        say o.n
+        println(held[0].n)
+        println(boxed.inner.n)
+        println(kept.n)
+        println(peek())
+        println(o.n)
         "#,
         &["1", "1", "1", "2", "2"],
     );
@@ -151,10 +151,10 @@ fn values_read_out_of_an_owned_container_are_copies() {
         let third = g.a
         g["a"].push(2)
         g.a.push(3)
-        say first
-        say second
-        say third
-        say g
+        println(first)
+        println(second)
+        println(third)
+        println(g)
         "#,
         &["[1]", "[1]", "[1]", r#"{ "a": [1, 2, 3] }"#],
     );
@@ -171,15 +171,15 @@ fn nested_push_is_invisible_to_snapshots_of_the_container() {
         g["a"].push(3)
         let snap2 = g
         g.a.push(4)
-        say snap
-        say snap2
-        say g
+        println(snap)
+        println(snap2)
+        println(g)
         let mut grid = [[0], [0]]
         grid[1].push(1)
         let row = grid[1]
         grid[1].push(2)
-        say row
-        say grid
+        println(row)
+        println(grid)
         "#,
         &[
             r#"{ "a": [0, 1] }"#,
@@ -201,15 +201,15 @@ fn values_stored_into_an_owned_container_stay_independent() {
         g["b"] = mine
         g.b.push(6)
         mine.push(7)
-        say g
-        say mine
+        println(g)
+        println(mine)
         let mut other = { a: [] }
         other.a.push(1)
         g["c"] = other.a
         g.c.push(2)
         other.a.push(3)
-        say g.c
-        say other.a
+        println(g.c)
+        println(other.a)
         "#,
         &[r#"{ "a": [1], "b": [5, 6] }"#, "[5, 7]", "[1, 2]", "[1, 3]"],
     );
@@ -229,8 +229,8 @@ fn copied_containers_do_not_share_owned_elements() {
         g2["b"] = 0
         g2.a.push(4)
         g.a.push(5)
-        say g
-        say g2
+        println(g)
+        println(g2)
         "#,
         &[r#"{ "a": [1, 3, 5] }"#, r#"{ "a": [1, 2, 4], "b": 0 }"#],
     );
@@ -250,8 +250,8 @@ fn pure_calls_borrow_only_builtins() {
         counts["a"] = 1
         counts["b"] = get(counts, "b", 2)
         counts["c"] = 3
-        say kept
-        say counts
+        println(kept)
+        println(counts)
         "#,
         &[r#"[{ "a": 1 }]"#, r#"{ "a": 1, "b": 2, "c": 3 }"#],
     );
@@ -268,7 +268,7 @@ fn captured_locals_are_updated_through_their_cell() {
         state.log.push("b")
         state["n"] = len(state.log)
         note("c")
-        say state
+        println(state)
         "#,
         &[r#"{ "log": ["a", "b", "c"], "n": 2 }"#],
     );
@@ -341,14 +341,14 @@ fn sets_inside_owned_containers_keep_value_semantics() {
         loose.add(6)
         g.u.add(7)
         g.s.remove(1)
-        say len(snap.s)
-        say len(g.s)
-        say g.s.has(1)
-        say len(g.t)
-        say len(loose)
-        say g.u.has(6)
-        say g.u.has(7)
-        say loose.has(7)
+        println(len(snap.s))
+        println(len(g.s))
+        println(g.s.has(1))
+        println(len(g.t))
+        println(len(loose))
+        println(g.u.has(6))
+        println(g.u.has(7))
+        println(loose.has(7))
         "#,
         &["2", "2", "false", "1", "2", "false", "true", "false"],
     );
@@ -372,11 +372,11 @@ fn forward_referenced_top_level_containers_stay_correct() {
         groups.a.push(1)
         let gsnap = groups
         groups["a"].push(2)
-        say total()
-        say len(snap)
-        say counts
-        say gsnap
-        say groups
+        println(total())
+        println(len(snap))
+        println(counts)
+        println(gsnap)
+        println(groups)
     "#;
     for stress in [false, true] {
         assert_eq!(

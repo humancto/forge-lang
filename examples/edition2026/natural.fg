@@ -1,5 +1,6 @@
 // natural.fg — Forge's natural language syntax
-// Run: forge run examples/natural.fg
+// Edition 2026 only (edition 2027 removed these forms).
+// Run: forge --edition 2026 run examples/edition2026/natural.fg
 
 // Variables with set/to
 set name to "World"

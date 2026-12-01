@@ -1,2 +1,2 @@
 let n = 5
-say n.value
+println(n.value)

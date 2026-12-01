@@ -997,7 +997,7 @@ mod tests {
 
     #[test]
     fn a_function_reading_a_top_level_variable_lands_after_it() {
-        let src = "say f()\nlet k = 2\nsay f()\nfn f() { return k }";
+        let src = "println(f())\nlet k = 2\nprintln(f())\nfn f() { return k }";
         assert_eq!(order(src), vec![0, 1, 3, 2]);
         let p = plan(&parse(src).statements, &is_predefined);
         assert_eq!(p.moved, vec![(3, 2)]);
@@ -1013,23 +1013,23 @@ mod tests {
 
     #[test]
     fn a_local_used_before_its_let_is_free() {
-        let src = "let total = 1\nsay f()\nfn f() { say total\n let total = 2 }";
+        let src = "let total = 1\nprintln(f())\nfn f() { println(total)\n let total = 2 }";
         assert_eq!(order(src), vec![0, 2, 1]);
     }
 
     #[test]
     fn redefined_or_builtin_names_stay_in_place() {
         assert_eq!(
-            order("say f()\nfn f() { 1 }\nsay f()\nfn f() { 2 }"),
+            order("println(f())\nfn f() { 1 }\nprintln(f())\nfn f() { 2 }"),
             vec![0, 1, 2, 3]
         );
-        assert_eq!(order("say len([1])\nfn len(x) { 9 }"), vec![0, 1]);
-        assert_eq!(order("say f\nlet f = 1\nfn f() { 2 }"), vec![0, 1, 2]);
+        assert_eq!(order("println(len([1]))\nfn len(x) { 9 }"), vec![0, 1]);
+        assert_eq!(order("println(f)\nlet f = 1\nfn f() { 2 }"), vec![0, 1, 2]);
     }
 
     #[test]
     fn functions_wait_for_the_functions_they_capture_by_order() {
-        let src = "say g()\nlet k = 1\nfn f() { k }\nfn g() { f() }";
+        let src = "println(g())\nlet k = 1\nfn f() { k }\nfn g() { f() }";
         // f needs k; g needs f (placed after it).
         assert_eq!(order(src), vec![0, 1, 2, 3]);
     }
@@ -1038,35 +1038,35 @@ mod tests {
     fn names_defined_only_below_keep_the_definition_in_place() {
         // `late` exists only after `f`: hoisting `f` would make it callable
         // where `late` is still undefined.
-        let src = "say f()\nfn f() { return late }\nlet late = 1";
+        let src = "println(f())\nfn f() { return late }\nlet late = 1";
         assert_eq!(order(src), vec![0, 1, 2]);
         // Transitively, through a definition written later.
-        let src = "say f()\nfn f() { return g() }\nfn g() { return late }\nlet late = 1";
+        let src = "println(f())\nfn f() { return g() }\nfn g() { return late }\nlet late = 1";
         assert_eq!(order(src), vec![0, 1, 2, 3]);
         // A later wildcard import may define it too.
-        let src = "say f()\nfn f() { return late }\nimport \"x.fg\"";
+        let src = "println(f())\nfn f() { return late }\nimport \"x.fg\"";
         assert_eq!(order(src), vec![0, 1, 2]);
         // A function written later that needs nothing still hoists both.
-        let src = "say f()\nfn f() { return g() }\nfn g() { return 1 }";
+        let src = "println(f())\nfn f() { return g() }\nfn g() { return 1 }";
         assert_eq!(order(src), vec![1, 2, 0]);
     }
 
     #[test]
     fn wildcard_imports_are_barriers() {
-        let src = "say f()\nimport \"x.fg\"\nfn f() { 1 }";
+        let src = "println(f())\nimport \"x.fg\"\nfn f() { 1 }";
         assert_eq!(order(src), vec![0, 1, 2]);
     }
 
     #[test]
     fn impl_blocks_stay_in_place() {
         let src =
-            "struct P { x: Int }\nlet p = P { x: 1 }\nsay p.get()\nimpl P { fn get(it) { it.x } }";
+            "struct P { x: Int }\nlet p = P { x: 1 }\nprintln(p.get())\nimpl P { fn get(it) { it.x } }";
         assert_eq!(order(src), vec![0, 1, 2, 3]);
     }
 
     #[test]
     fn repl_names_already_defined_are_not_hoisted() {
-        let program = parse("say f()\nfn f() { 2 }");
+        let program = parse("println(f())\nfn f() { 2 }");
         let p = plan(&program.statements, &|n| n == "f");
         assert!(p.moved.is_empty());
     }

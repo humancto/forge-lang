@@ -65,7 +65,7 @@ fn statement_push_appends_in_2026() {
     let path = script("statement_2026.fg", STATEMENT_PUSH);
     let file = path.to_str().expect("utf-8 path");
     for engine in ENGINES {
-        let out = forge(&args(engine, &["run", file]));
+        let out = forge(&args(engine, &["--edition", "2026", "run", file]));
         assert!(out.status.success(), "{engine:?}: {:?}", out);
         assert_eq!(String::from_utf8_lossy(&out.stdout), "before\n[1, 2]\n");
         assert!(!String::from_utf8_lossy(&out.stderr).contains("T0019"));
@@ -78,7 +78,7 @@ fn assigned_push_behaves_per_edition() {
     let file = path.to_str().expect("utf-8 path");
     for engine in ENGINES {
         // 2026: `let ys = push(xs, 3)` also appends to the mutable `xs`.
-        let old = forge(&args(engine, &["run", file]));
+        let old = forge(&args(engine, &["--edition", "2026", "run", file]));
         assert_eq!(
             String::from_utf8_lossy(&old.stdout),
             "[1, 2, 3]\n[1, 2, 3]\n",

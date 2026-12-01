@@ -27,31 +27,31 @@ fn vm_output(source: &str) -> Vec<String> {
 
 #[test]
 fn vm_tuple_creation() {
-    let output = vm_output("say (1, 2, 3)");
+    let output = vm_output("println((1, 2, 3))");
     assert_eq!(output, vec!["(1, 2, 3)"]);
 }
 
 #[test]
 fn vm_tuple_single_element() {
-    let output = vm_output("say (42,)");
+    let output = vm_output("println((42,))");
     assert_eq!(output, vec!["(42)"]);
 }
 
 #[test]
 fn vm_tuple_mixed_types() {
-    let output = vm_output(r#"say (1, "hi", true)"#);
+    let output = vm_output(r#"println((1, "hi", true))"#);
     assert_eq!(output, vec!["(1, hi, true)"]);
 }
 
 #[test]
 fn vm_tuple_indexing() {
-    let output = vm_output("let t = (10, 20, 30)\nsay t[1]");
+    let output = vm_output("let t = (10, 20, 30)\nprintln(t[1])");
     assert_eq!(output, vec!["20"]);
 }
 
 #[test]
 fn vm_tuple_index_out_of_bounds() {
-    let result = run_vm("let t = (1, 2)\nsay t[5]");
+    let result = run_vm("let t = (1, 2)\nprintln(t[5])");
     assert!(result.is_err());
 }
 
@@ -65,7 +65,7 @@ fn vm_tuple_immutability() {
 
 #[test]
 fn vm_tuple_destructuring() {
-    let output = vm_output("let (a, b, c) = (10, 20, 30)\nsay b");
+    let output = vm_output("let (a, b, c) = (10, 20, 30)\nprintln(b)");
     assert_eq!(output, vec!["20"]);
 }
 
@@ -74,8 +74,8 @@ fn vm_tuple_destructuring_both_vars() {
     let output = vm_output(
         r#"
         let (x, y) = (100, 200)
-        say x
-        say y
+        println(x)
+        println(y)
         "#,
     );
     assert_eq!(output, vec!["100", "200"]);
@@ -89,8 +89,8 @@ fn vm_tuple_as_function_return() {
             return (b, a)
         }
         let (x, y) = swap(1, 2)
-        say x
-        say y
+        println(x)
+        println(y)
         "#,
     );
     assert_eq!(output, vec!["2", "1"]);
@@ -98,43 +98,43 @@ fn vm_tuple_as_function_return() {
 
 #[test]
 fn vm_tuple_equality() {
-    let output = vm_output("say (1, 2, 3) == (1, 2, 3)");
+    let output = vm_output("println((1, 2, 3) == (1, 2, 3))");
     assert_eq!(output, vec!["true"]);
 }
 
 #[test]
 fn vm_tuple_inequality() {
-    let output = vm_output("say (1, 2, 3) == (1, 2, 4)");
+    let output = vm_output("println((1, 2, 3) == (1, 2, 4))");
     assert_eq!(output, vec!["false"]);
 }
 
 #[test]
 fn vm_tuple_not_equal() {
-    let output = vm_output("say (1, 2) != (3, 4)");
+    let output = vm_output("println((1, 2) != (3, 4))");
     assert_eq!(output, vec!["true"]);
 }
 
 #[test]
 fn vm_tuple_len() {
-    let output = vm_output("say len((1, 2, 3))");
+    let output = vm_output("println(len((1, 2, 3)))");
     assert_eq!(output, vec!["3"]);
 }
 
 #[test]
 fn vm_tuple_type() {
-    let output = vm_output("say type((1, 2))");
+    let output = vm_output("println(type((1, 2)))");
     assert_eq!(output, vec!["Tuple"]);
 }
 
 #[test]
 fn vm_tuple_contains() {
-    let output = vm_output("say contains((1, 2, 3), 2)");
+    let output = vm_output("println(contains((1, 2, 3), 2))");
     assert_eq!(output, vec!["true"]);
 }
 
 #[test]
 fn vm_tuple_contains_missing() {
-    let output = vm_output("say contains((1, 2, 3), 99)");
+    let output = vm_output("println(contains((1, 2, 3), 99))");
     assert_eq!(output, vec!["false"]);
 }
 
@@ -146,7 +146,7 @@ fn vm_tuple_for_loop() {
         for x in (10, 20, 30) {
             sum = sum + x
         }
-        say sum
+        println(sum)
         "#,
     );
     assert_eq!(output, vec!["60"]);
@@ -154,13 +154,13 @@ fn vm_tuple_for_loop() {
 
 #[test]
 fn vm_tuple_nested() {
-    let output = vm_output("let t = ((1, 2), (3, 4))\nsay t[0][1]");
+    let output = vm_output("let t = ((1, 2), (3, 4))\nprintln(t[0][1])");
     assert_eq!(output, vec!["2"]);
 }
 
 #[test]
 fn vm_tuple_grouping_still_works() {
-    let output = vm_output("say (2 + 3) * 4");
+    let output = vm_output("println((2 + 3) * 4)");
     assert_eq!(output, vec!["20"]);
 }
 
@@ -168,7 +168,7 @@ fn vm_tuple_grouping_still_works() {
 fn vm_tuple_in_string_interpolation() {
     let output = vm_output(
         r#"let t = (1, 2, 3)
-say "tuple: {t}""#,
+println("tuple: {t}")"#,
     );
     assert_eq!(output, vec!["tuple: (1, 2, 3)"]);
 }
