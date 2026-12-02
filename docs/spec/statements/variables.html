@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -231,35 +231,35 @@ let result = compute(x, y)
 <h4 id="classic-syntax-2"><a class="header" href="#classic-syntax-2">Classic Syntax</a></h4>
 <pre><code class="language-forge">let person = { name: "Alice", age: 30, city: "NYC" }
 let { name, age } = person
-say name    // "Alice"
-say age     // 30
+println(name)    // "Alice"
+println(age)     // 30
 </code></pre>
 <h4 id="natural-syntax-2"><a class="header" href="#natural-syntax-2">Natural Syntax</a></h4>
 <pre><code class="language-forge">let person = { name: "Alice", age: 30, city: "NYC" }
 unpack { name, age } from person
-say name    // "Alice"
-say age     // 30
+println(name)    // "Alice"
+println(age)     // 30
 </code></pre>
 <p>Object destructuring extracts the named fields from an object and binds them to variables with the same names.</p>
 <h3 id="array-destructuring"><a class="header" href="#array-destructuring">Array Destructuring</a></h3>
 <pre><code class="language-forge">let coords = [10, 20, 30]
 let [x, y, z] = coords
-say x   // 10
-say y   // 20
-say z   // 30
+println(x)   // 10
+println(y)   // 20
+println(z)   // 30
 </code></pre>
 <h4 id="rest-pattern"><a class="header" href="#rest-pattern">Rest Pattern</a></h4>
 <p>Array destructuring supports a rest pattern to capture remaining elements:</p>
 <pre><code class="language-forge">let items = [1, 2, 3, 4, 5]
 let [first, ...rest] = items
-say first   // 1
-say rest    // [2, 3, 4, 5]
+println(first)   // 1
+println(rest)    // [2, 3, 4, 5]
 </code></pre>
 <h2 id="scope"><a class="header" href="#scope">Scope</a></h2>
 <p>Variables are scoped to the block in which they are declared. A variable declared inside an <code>if</code> body, loop body, or function body is not accessible outside that block.</p>
 <pre><code class="language-forge">if true {
     let x = 42
-    say x       // 42
+    println(x)       // 42
 }
 // x is not accessible here
 </code></pre>
@@ -267,9 +267,9 @@ say rest    // [2, 3, 4, 5]
 <pre><code class="language-forge">let x = "outer"
 {
     let x = "inner"
-    say x           // "inner"
+    println(x)           // "inner"
 }
-say x               // "outer"
+println(x)               // "outer"
 </code></pre>
 <h2 id="multiple-declarations"><a class="header" href="#multiple-declarations">Multiple Declarations</a></h2>
 <p>Each <code>let</code>/<code>set</code> statement declares a single binding (or a destructuring pattern). To declare multiple variables, use separate statements:</p>

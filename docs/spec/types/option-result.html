@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -215,20 +215,20 @@ let y = None
 </table>
 </div>
 <pre><code class="language-forge">let x = Some(42)
-say is_some(x)  // true
-say is_none(x)  // false
+println(is_some(x))  // true
+println(is_none(x))  // false
 
 let y = None
-say is_some(y)  // false
-say is_none(y)  // true
+println(is_some(y))  // false
+println(is_none(y))  // true
 </code></pre>
 <h3 id="pattern-matching"><a class="header" href="#pattern-matching">Pattern Matching</a></h3>
 <p>Option values are destructured with <code>match</code>:</p>
 <pre><code class="language-forge">let value = Some(42)
 
 match value {
-    Some(v) =&gt; say "Got: {v}"
-    None =&gt; say "Nothing"
+    Some(v) =&gt; println("Got: {v}")
+    None =&gt; println("Nothing")
 }
 </code></pre>
 <h3 id="unwrapping"><a class="header" href="#unwrapping">Unwrapping</a></h3>
@@ -244,11 +244,11 @@ match value {
 </table>
 </div>
 <pre><code class="language-forge">let x = Some(42)
-say unwrap(x)          // 42
-say unwrap_or(x, 0)    // 42
+println(unwrap(x))          // 42
+println(unwrap_or(x, 0))    // 42
 
 let y = None
-say unwrap_or(y, 0)    // 0
+println(unwrap_or(y, 0))    // 0
 // unwrap(y) would crash with an error
 </code></pre>
 <h2 id="result-type"><a class="header" href="#result-type">Result Type</a></h2>
@@ -283,8 +283,8 @@ let failure = Err("something went wrong")
 </table>
 </div>
 <pre><code class="language-forge">let result = Ok(42)
-say is_ok(result)   // true
-say is_err(result)  // false
+println(is_ok(result))   // true
+println(is_err(result))  // false
 </code></pre>
 <h3 id="pattern-matching-1"><a class="header" href="#pattern-matching-1">Pattern Matching</a></h3>
 <p>Result values are destructured with <code>match</code>:</p>
@@ -297,8 +297,8 @@ say is_err(result)  // false
 }
 
 match parse_number("42") {
-    Ok(n) =&gt; say "Parsed: {n}"
-    Err(msg) =&gt; say "Error: {msg}"
+    Ok(n) =&gt; println("Parsed: {n}")
+    Err(msg) =&gt; println("Error: {msg}")
 }
 </code></pre>
 <h3 id="unwrapping-1"><a class="header" href="#unwrapping-1">Unwrapping</a></h3>
@@ -314,11 +314,11 @@ match parse_number("42") {
 </table>
 </div>
 <pre><code class="language-forge">let result = Ok(42)
-say unwrap(result)          // 42
-say unwrap_or(result, 0)    // 42
+println(unwrap(result))          // 42
+println(unwrap_or(result, 0))    // 42
 
 let err = Err("failed")
-say unwrap_or(err, 0)       // 0
+println(unwrap_or(err, 0))       // 0
 </code></pre>
 <h2 id="the--operator"><a class="header" href="#the--operator">The <code>?</code> Operator</a></h2>
 <p>The <code>?</code> postfix operator provides concise error propagation. When applied to a <code>Result</code> value:</p>
@@ -335,13 +335,13 @@ say unwrap_or(err, 0)       // 0
 
 fn start_server() {
     let config = read_config("server.toml")?
-    say "Starting with config: {config}"
+    println("Starting with config: {config}")
     return Ok(true)
 }
 
 match start_server() {
-    Ok(_) =&gt; say "Server started"
-    Err(msg) =&gt; say "Failed: {msg}"
+    Ok(_) =&gt; println("Server started")
+    Err(msg) =&gt; println("Failed: {msg}")
 }
 </code></pre>
 <p>The <code>?</code> operator can only be used inside functions that return <code>Result</code>. It is syntactic sugar for:</p>
@@ -360,7 +360,7 @@ let config = unwrap(result)
 <p>The <code>safe</code> block catches any errors within its body and returns <code>null</code> instead of crashing:</p>
 <pre><code class="language-forge">safe {
     let result = risky_operation()
-    say result
+    println(result)
 }
 // If risky_operation() fails, execution continues here
 </code></pre>

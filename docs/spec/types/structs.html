@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -212,14 +212,14 @@ thing Point {
 }
 
 set cfg to craft Config {}
-say cfg.host   // localhost
-say cfg.port   // 8080
-say cfg.debug  // false
+println(cfg.host)   // localhost
+println(cfg.port)   // 8080
+println(cfg.debug)  // false
 </code></pre>
 <p>Fields without defaults are required — omitting them during construction produces a runtime error.</p>
 <pre><code class="language-forge">set prod to craft Config { host: "api.example.com", port: 443 }
-say prod.host   // api.example.com
-say prod.debug  // false (default)
+println(prod.host)   // api.example.com
+println(prod.debug)  // false (default)
 </code></pre>
 <h2 id="construction"><a class="header" href="#construction">Construction</a></h2>
 <p>There are two ways to create a struct instance:</p>
@@ -235,13 +235,13 @@ say prod.debug  // false (default)
 <h2 id="field-access"><a class="header" href="#field-access">Field Access</a></h2>
 <p>Fields are accessed with dot notation:</p>
 <pre><code class="language-forge">let p = Point { x: 3, y: 4 }
-say p.x  // 3
-say p.y  // 4
+println(p.x)  // 3
+println(p.y)  // 4
 </code></pre>
 <h2 id="the-__type__-field"><a class="header" href="#the-__type__-field">The <code>__type__</code> Field</a></h2>
 <p>Every struct instance has an internal <code>__type__</code> field containing the struct name as a string. This field is set automatically during construction and is used by the runtime for method dispatch, interface satisfaction checking, and <code>typeof()</code>:</p>
 <pre><code class="language-forge">let p = Point { x: 3, y: 4 }
-say typeof(p)  // Point
+println(typeof(p))  // Point
 </code></pre>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <p>Methods are attached to a struct using <code>give</code> (natural) or <code>impl</code> (classic) blocks. See <a href="../type-system/method-blocks.html">Method Blocks</a> for full details.</p>
@@ -252,7 +252,7 @@ say typeof(p)  // Point
 }
 
 let p = Point { x: 3, y: 4 }
-say p.distance()  // 5.0
+println(p.distance())  // 5.0
 </code></pre>
 <p>The first parameter <code>it</code> is the receiver. When <code>p.distance()</code> is called, <code>p</code> is automatically bound to <code>it</code>.</p>
 <h3 id="static-methods"><a class="header" href="#static-methods">Static Methods</a></h3>
@@ -311,8 +311,8 @@ set emp to craft Employee {
     addr: craft Address { street: "123 Main St", city: "Portland" }
 }
 
-say emp.city     // Portland (delegated)
-say emp.full()   // 123 Main St, Portland (delegated)
+println(emp.city)     // Portland (delegated)
+println(emp.full())   // 123 Main St, Portland (delegated)
 </code></pre>
 <p>The explicit path (<code>emp.addr.city</code>) also works and produces the same result.</p>
 <h2 id="struct-vs-object"><a class="header" href="#struct-vs-object">Struct vs. Object</a></h2>

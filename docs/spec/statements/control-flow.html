@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -186,7 +186,7 @@
 <h2 id="if-statements"><a class="header" href="#if-statements">If Statements</a></h2>
 <p>The <code>if</code> statement executes a block of code when a condition is truthy.</p>
 <pre><code class="language-forge">if temperature &gt; 100 {
-    say "boiling"
+    println("boiling")
 }
 </code></pre>
 <p>The condition is any expression. It is evaluated using Forge’s <a href="../expressions/comparison.html#truthiness-rules">truthiness rules</a>: <code>false</code> and <code>null</code> are falsy, everything else is truthy.</p>
@@ -194,36 +194,36 @@
 <p>An <code>else</code> clause provides an alternative block when the condition is falsy. Forge supports three equivalent keywords for the else clause:</p>
 <h3 id="classic-else"><a class="header" href="#classic-else">Classic: <code>else</code></a></h3>
 <pre><code class="language-forge">if age &gt;= 18 {
-    say "adult"
+    println("adult")
 } else {
-    say "minor"
+    println("minor")
 }
 </code></pre>
 <h3 id="natural-otherwise"><a class="header" href="#natural-otherwise">Natural: <code>otherwise</code></a></h3>
 <pre><code class="language-forge">if age &gt;= 18 {
-    say "adult"
+    println("adult")
 } otherwise {
-    say "minor"
+    println("minor")
 }
 </code></pre>
 <h3 id="casual-nah"><a class="header" href="#casual-nah">Casual: <code>nah</code></a></h3>
 <pre><code class="language-forge">if age &gt;= 18 {
-    say "adult"
+    println("adult")
 } nah {
-    say "minor"
+    println("minor")
 }
 </code></pre>
 <p>All three forms are semantically identical. The else block executes when the condition is falsy.</p>
 <h2 id="if-else-if-chains"><a class="header" href="#if-else-if-chains">If-Else If Chains</a></h2>
 <p>Multiple conditions can be tested in sequence using <code>else if</code> (or <code>otherwise if</code> / <code>nah if</code>):</p>
 <pre><code class="language-forge">if score &gt;= 90 {
-    say "A"
+    println("A")
 } else if score &gt;= 80 {
-    say "B"
+    println("B")
 } else if score &gt;= 70 {
-    say "C"
+    println("C")
 } else {
-    say "F"
+    println("F")
 }
 </code></pre>
 <p>Conditions are tested top to bottom. The first truthy condition’s block is executed. If no condition is truthy and an <code>else</code> clause is present, its block executes.</p>
@@ -231,19 +231,19 @@
 <p>If statements can be nested arbitrarily:</p>
 <pre><code class="language-forge">if user != null {
     if user.role == "admin" {
-        say "admin access"
+        println("admin access")
     } else {
-        say "regular access"
+        println("regular access")
     }
 } else {
-    say "not logged in"
+    println("not logged in")
 }
 </code></pre>
 <h2 id="block-scoping"><a class="header" href="#block-scoping">Block Scoping</a></h2>
 <p>Variables declared inside an <code>if</code> or <code>else</code> block are scoped to that block:</p>
 <pre><code class="language-forge">if true {
     let msg = "inside"
-    say msg     // "inside"
+    println(msg)     // "inside"
 }
 // msg is not accessible here
 </code></pre>
@@ -260,23 +260,23 @@ let label = when age {
 <h2 id="truthiness-in-conditions"><a class="header" href="#truthiness-in-conditions">Truthiness in Conditions</a></h2>
 <p>The condition in an <code>if</code> statement follows Forge’s truthiness rules:</p>
 <pre><code class="language-forge">if 0 {
-    say "zero is truthy"        // this executes
+    println("zero is truthy")        // this executes
 }
 
 if "" {
-    say "empty string is truthy"    // this executes
+    println("empty string is truthy")    // this executes
 }
 
 if null {
-    say "unreachable"
+    println("unreachable")
 } else {
-    say "null is falsy"         // this executes
+    println("null is falsy")         // this executes
 }
 
 if false {
-    say "unreachable"
+    println("unreachable")
 } else {
-    say "false is falsy"        // this executes
+    println("false is falsy")        // this executes
 }
 </code></pre>
 <p>See <a href="../expressions/comparison.html#truthiness-rules">Truthiness Rules</a> for the complete specification.</p>

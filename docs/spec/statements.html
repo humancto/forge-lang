@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fdd2f5ad.js"></script>
+        <script src="toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -241,16 +241,16 @@ items.push(42)          // method call that appends to `items` in place
 <p>Forge does not require semicolons or other explicit statement terminators. Statements are separated by newlines. Multiple statements may appear on a single line if they are unambiguous to the parser.</p>
 <pre><code class="language-forge">let x = 10
 let y = 20
-say x + y
+println(x + y)
 </code></pre>
 <h2 id="blocks"><a class="header" href="#blocks">Blocks</a></h2>
 <p>A <strong>block</strong> is a sequence of statements enclosed in <code>{</code> and <code>}</code>. Blocks appear as the body of functions, loops, conditionals, and other compound statements. Blocks create a new scope: variables declared inside a block are not visible outside it.</p>
 <pre><code class="language-forge">let x = "outer"
 {
     let x = "inner"
-    say x           // "inner"
+    println(x)           // "inner"
 }
-say x               // "outer"
+println(x)               // "outer"
 </code></pre>
 
                     </main>

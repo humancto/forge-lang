@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -214,7 +214,7 @@ give Person {
 
     // Instance method — first param IS `it`
     define greet(it) {
-        say "Hello, I'm " + it.name
+        println("Hello, I'm " + it.name)
     }
 }
 </code></pre>
@@ -272,7 +272,7 @@ give Color {
 }
 
 let c = Color.red()
-say c.display()    // "rgb(255, 0, 0)"
+println(c.display())    // "rgb(255, 0, 0)"
 </code></pre>
 <h2 id="additive-blocks"><a class="header" href="#additive-blocks">Additive Blocks</a></h2>
 <p>Like instance methods, static methods from multiple <code>give</code>/<code>impl</code> blocks are additive:</p>

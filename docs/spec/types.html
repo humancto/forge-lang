@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fdd2f5ad.js"></script>
+        <script src="toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -218,13 +218,13 @@ let active: Bool = true
 <p>When annotations are omitted, types are inferred from the assigned values. Annotations are always optional.</p>
 <h2 id="type-inspection-at-runtime"><a class="header" href="#type-inspection-at-runtime">Type Inspection at Runtime</a></h2>
 <p>The built-in <code>typeof()</code> function (aliased as <code>type()</code>) returns a string describing the runtime type of a value:</p>
-<pre><code class="language-forge">say typeof(42)                 // Int
-say typeof(3.14)               // Float
-say typeof("hello")            // String
-say typeof(true)               // Bool
-say typeof(null)               // Null
-say typeof([1, 2, 3])          // Array
-say typeof({ name: "Alice" })  // Object
+<pre><code class="language-forge">println(typeof(42))                 // Int
+println(typeof(3.14))               // Float
+println(typeof("hello"))            // String
+println(typeof(true))               // Bool
+println(typeof(null))               // Null
+println(typeof([1, 2, 3]))          // Array
+println(typeof({ name: "Alice" }))  // Object
 </code></pre>
 <p>For struct instances, <code>typeof()</code> returns the struct name (e.g., <code>"Person"</code>).</p>
 <h2 id="truthiness"><a class="header" href="#truthiness">Truthiness</a></h2>

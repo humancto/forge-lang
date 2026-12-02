@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -197,7 +197,7 @@ define multiply(a, b) {
 <h2 id="anonymous-functions-closures"><a class="header" href="#anonymous-functions-closures">Anonymous Functions (Closures)</a></h2>
 <p>An anonymous function is created with the <code>fn</code> keyword in expression position:</p>
 <pre><code class="language-forge">let double = fn(x) { return x * 2 }
-say double(21)  // 42
+println(double(21))  // 42
 </code></pre>
 <p>Anonymous functions are also called closures because they capture variables from their enclosing scope.</p>
 <h2 id="closure-semantics"><a class="header" href="#closure-semantics">Closure Semantics</a></h2>
@@ -211,9 +211,9 @@ say double(21)  // 42
 }
 
 let counter = make_counter()
-say counter()  // 1
-say counter()  // 2
-say counter()  // 3
+println(counter())  // 1
+println(counter())  // 2
+println(counter())  // 3
 </code></pre>
 <p>Each call to <code>make_counter()</code> creates a new independent closure with its own <code>count</code> variable.</p>
 <h3 id="factory-pattern"><a class="header" href="#factory-pattern">Factory Pattern</a></h3>
@@ -226,8 +226,8 @@ say counter()  // 3
 
 let add5 = make_adder(5)
 let add10 = make_adder(10)
-say add5(3)   // 8
-say add10(3)  // 13
+println(add5(3))   // 8
+println(add10(3))  // 13
 </code></pre>
 <h2 id="functions-as-arguments-higher-order-functions"><a class="header" href="#functions-as-arguments-higher-order-functions">Functions as Arguments (Higher-Order Functions)</a></h2>
 <p>Functions can be passed as arguments to other functions:</p>
@@ -236,12 +236,12 @@ say add10(3)  // 13
 }
 
 fn square(x) { return x * x }
-say apply(square, 7)  // 49
+println(apply(square, 7))  // 49
 </code></pre>
 <p>The built-in <code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>sort</code> functions all accept function arguments:</p>
 <pre><code class="language-forge">let nums = [1, 2, 3, 4, 5]
 let doubled = map(nums, fn(x) { return x * 2 })
-say doubled  // [2, 4, 6, 8, 10]
+println(doubled)  // [2, 4, 6, 8, 10]
 </code></pre>
 <h2 id="functions-in-data-structures"><a class="header" href="#functions-in-data-structures">Functions in Data Structures</a></h2>
 <p>Functions can be stored in arrays and objects:</p>
@@ -249,14 +249,14 @@ say doubled  // [2, 4, 6, 8, 10]
 fn sub(a, b) { return a - b }
 
 let ops = [add, sub]
-say ops[0](10, 3)  // 13
-say ops[1](10, 3)  // 7
+println(ops[0](10, 3))  // 13
+println(ops[1](10, 3))  // 7
 </code></pre>
 <pre><code class="language-forge">let handlers = {
     greet: fn(name) { return "Hello, {name}!" },
     farewell: fn(name) { return "Goodbye, {name}!" }
 }
-say handlers.greet("World")  // Hello, World!
+println(handlers.greet("World"))  // Hello, World!
 </code></pre>
 <h2 id="type-annotated-functions"><a class="header" href="#type-annotated-functions">Type-Annotated Functions</a></h2>
 <p>Function parameters and return values may carry type annotations:</p>
@@ -276,7 +276,7 @@ fn format_price(amount: Float) -&gt; String {
 }
 
 let twice: fn(Int) -&gt; Int = fn(n) { n * 2 }   // n is inferred as Int
-let callback: fn() = fn() { say "done" }
+let callback: fn() = fn() { println("done") }
 apply(twice, 21)                                // 42
 </code></pre>
 <p>Function types are contravariant in their parameters and covariant in their result: a <code>fn(Float) -&gt; Int</code> may be passed where a <code>fn(Int) -&gt; Float</code> is expected.</p>
@@ -287,7 +287,7 @@ apply(twice, 21)                                // 42
 }
 
 let result = greet("World")
-say typeof(result)  // Null
+println(typeof(result))  // Null
 </code></pre>
 <p>A function may return early from any point:</p>
 <pre><code class="language-forge">fn classify(n) {
@@ -316,10 +316,10 @@ forge fetch_data() {
 <pre><code class="language-forge">fn f() { return 1 }
 let a = f
 let b = f
-say a == b  // true (same function object)
+println(a == b)  // true (same function object)
 
 let c = fn() { return 1 }
-say a == c  // false (different function objects)
+println(a == c)  // false (different function objects)
 </code></pre>
 
                     </main>

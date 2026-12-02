@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -195,26 +195,26 @@ let nested = [[1, 2], [3, 4]]
 <h3 id="indexing"><a class="header" href="#indexing">Indexing</a></h3>
 <p>Elements are accessed by zero-based integer index using bracket notation:</p>
 <pre><code class="language-forge">let fruits = ["apple", "banana", "cherry"]
-say fruits[0]   // apple
-say fruits[1]   // banana
-say fruits[2]   // cherry
+println(fruits[0])   // apple
+println(fruits[1])   // banana
+println(fruits[2])   // cherry
 </code></pre>
 <p>Negative indices count from the end of the array:</p>
-<pre><code class="language-forge">say fruits[-1]  // cherry
+<pre><code class="language-forge">println(fruits[-1])  // cherry
 </code></pre>
 <p>Accessing an out-of-bounds index produces a runtime error.</p>
 <h3 id="mutation"><a class="header" href="#mutation">Mutation</a></h3>
 <p>Arrays are mutable. Elements can be replaced by index assignment:</p>
 <pre><code class="language-forge">let mut items = [1, 2, 3]
 items[0] = 10
-say items  // [10, 2, 3]
+println(items)  // [10, 2, 3]
 </code></pre>
 <p>The <code>push()</code> built-in returns a new array with an element appended; assign
 it back to append. The <code>.push()</code> method appends in place:</p>
 <pre><code class="language-forge">let mut items = [1, 2]
 items = push(items, 3)
 items.push(4)
-say items  // [1, 2, 3, 4]
+println(items)  // [1, 2, 3, 4]
 </code></pre>
 <p>In edition 2026 a statement <code>push(items, 3)</code> on a mutable variable also
 appends in place (and <code>let b = push(items, 3)</code> changes <code>items</code> too); in
@@ -224,29 +224,29 @@ result is discarded is a type error (T0019). See
 <p>The <code>pop()</code> built-in removes and returns the last element:</p>
 <pre><code class="language-forge">let mut items = [1, 2, 3]
 let last = pop(items)
-say last   // 3
-say items  // [1, 2]
+println(last)   // 3
+println(items)  // [1, 2]
 </code></pre>
 <h3 id="length"><a class="header" href="#length">Length</a></h3>
 <p>The <code>len()</code> built-in returns the number of elements:</p>
-<pre><code class="language-forge">say len([1, 2, 3])  // 3
-say len([])          // 0
+<pre><code class="language-forge">println(len([1, 2, 3]))  // 3
+println(len([]))          // 0
 </code></pre>
 <h3 id="spread"><a class="header" href="#spread">Spread</a></h3>
 <p>The spread operator <code>...</code> expands an array within another array literal:</p>
 <pre><code class="language-forge">let a = [1, 2, 3]
 let b = [...a, 4, 5]
-say b  // [1, 2, 3, 4, 5]
+println(b)  // [1, 2, 3, 4, 5]
 </code></pre>
 <h3 id="iteration"><a class="header" href="#iteration">Iteration</a></h3>
 <p>Arrays are iterable with <code>for</code>/<code>in</code>:</p>
 <pre><code class="language-forge">for item in [10, 20, 30] {
-    say item
+    println(item)
 }
 </code></pre>
 <p>With <code>enumerate()</code> for index-value pairs:</p>
 <pre><code class="language-forge">for i, item in enumerate(["a", "b", "c"]) {
-    say "{i}: {item}"
+    println("{i}: {item}")
 }
 </code></pre>
 <h3 id="functional-operations"><a class="header" href="#functional-operations">Functional Operations</a></h3>
@@ -274,19 +274,19 @@ let config = {
 <h3 id="field-access"><a class="header" href="#field-access">Field Access</a></h3>
 <p>Fields are accessed with dot notation or bracket notation:</p>
 <pre><code class="language-forge">let user = { name: "Alice", age: 30 }
-say user.name       // Alice
-say user["age"]     // 30
+println(user.name)       // Alice
+println(user["age"])     // 30
 </code></pre>
 <p>Dot notation requires the field name to be a valid identifier. Bracket notation accepts any string expression, making it suitable for dynamic keys:</p>
 <pre><code class="language-forge">let key = "name"
-say user[key]  // Alice
+println(user[key])  // Alice
 </code></pre>
 <h3 id="mutation-1"><a class="header" href="#mutation-1">Mutation</a></h3>
 <p>Objects are mutable. Fields can be added, updated, or accessed dynamically:</p>
 <pre><code class="language-forge">let mut obj = { x: 1 }
 obj.y = 2
 obj.x = 10
-say obj  // { x: 10, y: 2 }
+println(obj)  // { x: 10, y: 2 }
 </code></pre>
 <h3 id="key-operations"><a class="header" href="#key-operations">Key Operations</a></h3>
 <div class="table-wrapper">
@@ -310,18 +310,18 @@ say obj  // { x: 10, y: 2 }
 <p>The spread operator expands an object within another object literal:</p>
 <pre><code class="language-forge">let base = { x: 1, y: 2 }
 let ext = { ...base, z: 3 }
-say ext  // { x: 1, y: 2, z: 3 }
+println(ext)  // { x: 1, y: 2, z: 3 }
 </code></pre>
 <p>When keys conflict, later values overwrite earlier ones:</p>
 <pre><code class="language-forge">let a = { x: 1, y: 2 }
 let b = { ...a, x: 10 }
-say b  // { x: 10, y: 2 }
+println(b)  // { x: 10, y: 2 }
 </code></pre>
 <h3 id="iteration-1"><a class="header" href="#iteration-1">Iteration</a></h3>
 <p>Objects are iterable. A <code>for</code>/<code>in</code> loop over an object yields <code>[key, value]</code> pairs in insertion order:</p>
 <pre><code class="language-forge">let user = { name: "Alice", age: 30 }
 for key, value in user {
-    say "{key}: {value}"
+    println("{key}: {value}")
 }
 </code></pre>
 <h3 id="truthiness-1"><a class="header" href="#truthiness-1">Truthiness</a></h3>

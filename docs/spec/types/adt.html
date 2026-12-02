@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -196,7 +196,7 @@
 </code></pre>
 <p>Unit variants are used as simple enumeration values:</p>
 <pre><code class="language-forge">set c to Red
-say c  // Red
+println(c)  // Red
 </code></pre>
 <h3 id="data-variants"><a class="header" href="#data-variants">Data Variants</a></h3>
 <p>Variants may carry typed data fields:</p>
@@ -205,8 +205,8 @@ say c  // Red
 <p>Data variants are constructed by calling the variant name as a function:</p>
 <pre><code class="language-forge">set circle to Circle(5.0)
 set rect to Rect(3.0, 4.0)
-say circle  // Circle(5.0)
-say rect    // Rect(3.0, 4.0)
+println(circle)  // Circle(5.0)
+println(rect)    // Rect(3.0, 4.0)
 </code></pre>
 <h3 id="mixed-variants"><a class="header" href="#mixed-variants">Mixed Variants</a></h3>
 <p>An ADT may freely mix unit variants and data variants:</p>
@@ -229,9 +229,9 @@ let rect = Rect(3.0, 4.0)
 let c = Red
 
 match c {
-    Red =&gt; say "Red!"
-    Green =&gt; say "Green!"
-    Blue =&gt; say "Blue!"
+    Red =&gt; println("Red!")
+    Green =&gt; println("Green!")
+    Blue =&gt; println("Blue!")
 }
 </code></pre>
 <h3 id="destructuring-data-variants"><a class="header" href="#destructuring-data-variants">Destructuring Data Variants</a></h3>
@@ -241,10 +241,10 @@ match c {
 define describe_shape(s) {
     match s {
         Circle(r) =&gt; {
-            say "Circle with radius {r}, area = {3.14159 * r * r}"
+            println("Circle with radius {r}, area = {3.14159 * r * r}")
         }
         Rect(w, h) =&gt; {
-            say "Rectangle {w}x{h}, area = {w * h}"
+            println("Rectangle {w}x{h}, area = {w * h}")
         }
     }
 }
@@ -268,16 +268,16 @@ describe_shape(Rect(3.0, 4.0))
 
 // This handles all variants
 match c {
-    Red =&gt; say "Red!"
-    Green =&gt; say "Green!"
-    Blue =&gt; say "Blue!"
+    Red =&gt; println("Red!")
+    Green =&gt; println("Green!")
+    Blue =&gt; println("Blue!")
 }
 </code></pre>
 <h3 id="wildcard-pattern"><a class="header" href="#wildcard-pattern">Wildcard Pattern</a></h3>
 <p>The <code>_</code> pattern matches any value, serving as a catch-all:</p>
 <pre><code class="language-forge">match c {
-    Red =&gt; say "It's red"
-    _ =&gt; say "It's not red"
+    Red =&gt; println("It's red")
+    _ =&gt; println("It's not red")
 }
 </code></pre>
 <h2 id="built-in-adts"><a class="header" href="#built-in-adts">Built-in ADTs</a></h2>
@@ -290,8 +290,8 @@ match c {
 <pre><code class="language-forge">let x = Some(42)
 
 match x {
-    Some(val) =&gt; say "Got: {val}"
-    None =&gt; say "Nothing"
+    Some(val) =&gt; println("Got: {val}")
+    None =&gt; println("Nothing")
 }
 </code></pre>
 <h2 id="scope"><a class="header" href="#scope">Scope</a></h2>

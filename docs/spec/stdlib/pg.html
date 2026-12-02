@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -192,13 +192,13 @@
 <p>Executes a SQL SELECT query and returns an array of objects. Each object maps column names to values.</p>
 <pre><code class="language-forge">let users = pg.query("SELECT id, name, email FROM users")
 for user in users {
-    say user.name
+    println(user.name)
 }
 </code></pre>
 <h3 id="pgexecutesql---int"><a class="header" href="#pgexecutesql---int">pg.execute(sql) -&gt; int</a></h3>
 <p>Executes a SQL statement that does not return rows. Returns the number of rows affected.</p>
 <pre><code class="language-forge">let count = pg.execute("UPDATE users SET active = true WHERE last_login &gt; now() - interval '30 days'")
-say count  // number of rows updated
+println(count)  // number of rows updated
 </code></pre>
 <h3 id="pgclose---null"><a class="header" href="#pgclose---null">pg.close() -&gt; null</a></h3>
 <p>Closes the current PostgreSQL connection.</p>
@@ -218,7 +218,7 @@ pg.execute("INSERT INTO products (name, price) VALUES ('Gadget', 24.99)")
 
 let products = pg.query("SELECT * FROM products ORDER BY price")
 for p in products {
-    say p.name + " - $" + str(p.price)
+    println(p.name + " - $" + str(p.price))
 }
 
 pg.close()

@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -219,7 +219,7 @@ thing Widget {
 change counter to 10
 
 let w = Widget {}
-say w.id    // 0, not 10 — default was captured at definition time
+println(w.id)    // 0, not 10 — default was captured at definition time
 </code></pre>
 <p>The default value is the result of evaluating the expression at the point where the struct is defined. Subsequent changes to variables referenced in the default expression do not affect the stored default.</p>
 <h2 id="application-during-construction"><a class="header" href="#application-during-construction">Application During Construction</a></h2>
@@ -257,7 +257,7 @@ thing Greeter {
 }
 
 let g = Greeter {}
-say g.greeting    // "Hello, World!"
+println(g.greeting)    // "Hello, World!"
 </code></pre>
 <p>Function calls, arithmetic, string concatenation, and other expressions are all valid defaults.</p>
 <h2 id="storage"><a class="header" href="#storage">Storage</a></h2>

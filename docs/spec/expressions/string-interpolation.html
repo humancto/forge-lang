@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -189,18 +189,18 @@
 <p>Any valid Forge expression may appear between the braces.</p>
 <h2 id="basic-usage"><a class="header" href="#basic-usage">Basic Usage</a></h2>
 <pre><code class="language-forge">let name = "Forge"
-say "Hello, {name}!"           // "Hello, Forge!"
+println("Hello, {name}!")           // "Hello, Forge!"
 
 let x = 10
 let y = 20
-say "{x} + {y} = {x + y}"     // "10 + 20 = 30"
+println("{x} + {y} = {x + y}")     // "10 + 20 = 30"
 </code></pre>
 <h2 id="arbitrary-expressions"><a class="header" href="#arbitrary-expressions">Arbitrary Expressions</a></h2>
 <p>The interpolated expression is not limited to identifiers. Any expression that produces a value is permitted, including function calls, arithmetic, method calls, and field access.</p>
-<pre><code class="language-forge">say "length: {len([1, 2, 3])}"             // "length: 3"
-say "upper: {"hello".upper()}"             // "upper: HELLO"
-say "sum: {1 + 2 + 3}"                     // "sum: 6"
-say "type: {typeof(42)}"                    // "type: int"
+<pre><code class="language-forge">println("length: {len([1, 2, 3])}")             // "length: 3"
+println("upper: {"hello".upper()}")             // "upper: HELLO"
+println("sum: {1 + 2 + 3}")                     // "sum: 6"
+println("type: {typeof(42)}")                    // "type: int"
 </code></pre>
 <h2 id="value-conversion"><a class="header" href="#value-conversion">Value Conversion</a></h2>
 <p>Interpolated values are converted to their string representation using the same rules as the <code>str()</code> builtin:</p>
@@ -237,17 +237,17 @@ say "type: {typeof(42)}"                    // "type: int"
 </table>
 </div>
 <p>To include a literal <code>{</code> character without triggering interpolation, escape it:</p>
-<pre><code class="language-forge">say "use \{braces\} for interpolation"
+<pre><code class="language-forge">println("use \{braces\} for interpolation")
 // Output: use {braces} for interpolation
 </code></pre>
 <h2 id="nesting"><a class="header" href="#nesting">Nesting</a></h2>
 <p>Interpolated expressions may themselves contain string literals with interpolation, though this is discouraged for readability:</p>
 <pre><code class="language-forge">let items = ["a", "b", "c"]
-say "result: {join(items, ", ")}"
+println("result: {join(items, ", ")}")
 </code></pre>
 <h2 id="non-interpolated-strings"><a class="header" href="#non-interpolated-strings">Non-Interpolated Strings</a></h2>
 <p>Single-quoted strings do not support interpolation. Use single quotes when the string contains braces that should be treated literally:</p>
-<pre><code class="language-forge">say 'no {interpolation} here'
+<pre><code class="language-forge">println('no {interpolation} here')
 // Output: no {interpolation} here
 </code></pre>
 <h2 id="empty-interpolation"><a class="header" href="#empty-interpolation">Empty Interpolation</a></h2>

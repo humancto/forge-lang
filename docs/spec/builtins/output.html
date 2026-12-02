@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -223,7 +223,7 @@ say "The answer is", 42
 <ul>
 <li><code>print</code> and <code>println</code> are classic-style. <code>say</code>, <code>yell</code>, and <code>whisper</code> are Forge-style.</li>
 <li><code>print</code>, <code>println</code>, <code>say</code>, <code>yell</code> and <code>whisper</code> write to stdout; <code>eprint</code> and <code>eprintln</code> write the same text to stderr. <code>log.*</code> also writes to stderr, as structured events with a timestamp and level.</li>
-<li><code>eprint</code> and <code>eprintln</code> exist in every edition (edition 2027 removes <code>say</code>, <code>yell</code> and <code>whisper</code>).</li>
+<li><code>eprint</code> and <code>eprintln</code> exist in every edition. <code>say</code>, <code>yell</code> and <code>whisper</code> are edition 2026 only: edition 2027, the default, removed them (write <code>println(x)</code>, <code>println(upper(x))</code>, <code>println(lower(x))</code>).</li>
 <li>Arguments of any type are auto-converted to their string representation.</li>
 </ul>
 

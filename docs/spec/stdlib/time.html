@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -211,30 +211,30 @@
 <h3 id="timenowtimezone---object"><a class="header" href="#timenowtimezone---object">time.now(timezone?) -&gt; object</a></h3>
 <p>Returns the current time as a time object. Defaults to UTC. Pass a timezone string for a specific zone.</p>
 <pre><code class="language-forge">let now = time.now()
-say now.iso   // "2026-03-02T14:30:00+00:00"
-say now.year  // 2026
+println(now.iso)   // "2026-03-02T14:30:00+00:00"
+println(now.year)  // 2026
 
 let tokyo = time.now("Asia/Tokyo")
-say tokyo.hour
+println(tokyo.hour)
 </code></pre>
 <h3 id="timelocal---object"><a class="header" href="#timelocal---object">time.local() -&gt; object</a></h3>
 <p>Returns the current time in the system’s local timezone.</p>
 <pre><code class="language-forge">let local = time.local()
-say local.timezone  // "Local"
+println(local.timezone)  // "Local"
 </code></pre>
 <h3 id="timeunix---int"><a class="header" href="#timeunix---int">time.unix() -&gt; int</a></h3>
 <p>Returns the current Unix timestamp in seconds.</p>
 <pre><code class="language-forge">let ts = time.unix()
-say ts  // e.g. 1772618400
+println(ts)  // e.g. 1772618400
 </code></pre>
 <h3 id="timetoday---string"><a class="header" href="#timetoday---string">time.today() -&gt; string</a></h3>
 <p>Returns today’s date as a <code>"YYYY-MM-DD"</code> string.</p>
-<pre><code class="language-forge">say time.today()  // "2026-03-02"
+<pre><code class="language-forge">println(time.today())  // "2026-03-02"
 </code></pre>
 <h3 id="timedateyear-month-day---object"><a class="header" href="#timedateyear-month-day---object">time.date(year, month, day) -&gt; object</a></h3>
 <p>Creates a time object for a specific date at midnight UTC.</p>
 <pre><code class="language-forge">let christmas = time.date(2026, 12, 25)
-say christmas.weekday  // "Friday"
+println(christmas.weekday)  // "Friday"
 </code></pre>
 <h3 id="timeparseinput-timezone---object"><a class="header" href="#timeparseinput-timezone---object">time.parse(input, timezone?) -&gt; object</a></h3>
 <p>Parses a date/time string or Unix timestamp into a time object. Supports multiple formats:</p>
@@ -249,22 +249,22 @@ say christmas.weekday  // "Friday"
 <li><code>1772618400</code> (Unix timestamp as integer)</li>
 </ul>
 <pre><code class="language-forge">let t = time.parse("2026-03-02")
-say t.weekday  // "Monday"
+println(t.weekday)  // "Monday"
 
 let t2 = time.parse(1772618400)
-say t2.iso
+println(t2.iso)
 </code></pre>
 <h3 id="timeformattime_obj-format_str---string"><a class="header" href="#timeformattime_obj-format_str---string">time.format(time_obj, format_str?) -&gt; string</a></h3>
 <p>Formats a time object using a strftime-style format string. Defaults to <code>"%Y-%m-%d %H:%M:%S"</code>.</p>
 <pre><code class="language-forge">let now = time.now()
-say time.format(now)                    // "2026-03-02 14:30:00"
-say time.format(now, "%B %d, %Y")      // "March 02, 2026"
-say time.format(now, "%H:%M")          // "14:30"
+println(time.format(now))                    // "2026-03-02 14:30:00"
+println(time.format(now, "%B %d, %Y"))      // "March 02, 2026"
+println(time.format(now, "%H:%M"))          // "14:30"
 </code></pre>
 <h3 id="timefrom_unixtimestamp---object"><a class="header" href="#timefrom_unixtimestamp---object">time.from_unix(timestamp) -&gt; object</a></h3>
 <p>Converts a Unix timestamp (seconds) to a time object.</p>
 <pre><code class="language-forge">let t = time.from_unix(0)
-say t.iso  // "1970-01-01T00:00:00+00:00"
+println(t.iso)  // "1970-01-01T00:00:00+00:00"
 </code></pre>
 <h3 id="timedifft1-t2---object"><a class="header" href="#timedifft1-t2---object">time.diff(t1, t2) -&gt; object</a></h3>
 <p>Returns the difference between two time objects.</p>
@@ -286,8 +286,8 @@ say t.iso  // "1970-01-01T00:00:00+00:00"
 <pre><code class="language-forge">let a = time.parse("2026-03-01")
 let b = time.parse("2026-03-15")
 let d = time.diff(b, a)
-say d.days   // 14.0
-say d.human  // "14d 0h 0m 0s"
+println(d.days)   // 14.0
+println(d.human)  // "14d 0h 0m 0s"
 </code></pre>
 <h3 id="timeaddtime_obj-duration---object"><a class="header" href="#timeaddtime_obj-duration---object">time.add(time_obj, duration) -&gt; object</a></h3>
 <p>Adds a duration to a time object. Duration can be an object with time unit fields or an integer (seconds).</p>
@@ -305,7 +305,7 @@ let yesterday = time.sub(now, { days: 1 })
 <p>Converts a time object to a different timezone.</p>
 <pre><code class="language-forge">let utc = time.now()
 let eastern = time.zone(utc, "America/New_York")
-say eastern.hour
+println(eastern.hour)
 </code></pre>
 <h3 id="timezonesfilter---array"><a class="header" href="#timezonesfilter---array">time.zones(filter?) -&gt; array</a></h3>
 <p>Returns an array of all available timezone names. Optionally filter by substring.</p>
@@ -320,7 +320,7 @@ let us = time.zones("America")
 <p>Returns the start of the given unit: <code>"day"</code>, <code>"hour"</code>, <code>"minute"</code>, <code>"week"</code>, <code>"month"</code>, <code>"year"</code>.</p>
 <pre><code class="language-forge">let now = time.now()
 let start_of_day = time.start_of(now, "day")
-say start_of_day.hour  // 0
+println(start_of_day.hour)  // 0
 </code></pre>
 <h3 id="timeend_oftime_obj-unit---object"><a class="header" href="#timeend_oftime_obj-unit---object">time.end_of(time_obj, unit) -&gt; object</a></h3>
 <p>Returns the end of the given unit (23:59:59 for days, etc.).</p>
@@ -334,7 +334,7 @@ time.sleep(0.5)   // sleep 500ms
 <pre><code class="language-forge">let start = time.elapsed()
 // ... do work ...
 let duration = time.elapsed() - start
-say "Took " + str(duration) + "ms"
+println("Took " + str(duration) + "ms")
 </code></pre>
 <h3 id="timeis_weekendtime_obj---bool"><a class="header" href="#timeis_weekendtime_obj---bool">time.is_weekend(time_obj?) -&gt; bool</a></h3>
 <p>Returns <code>true</code> if the time falls on Saturday or Sunday. Defaults to now.</p>

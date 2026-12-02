@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -189,9 +189,9 @@
 <p>Unquoted fields that are exactly an integer (<code>42</code>, <code>-7</code>), a decimal (<code>3.25</code>) or <code>true</code>/<code>false</code> are converted to <code>int</code>, <code>float</code> or <code>bool</code>; everything else stays a string, so no information is lost: <code>02134</code>, <code>+1</code>, <code>-0</code>, <code>1e5</code>, <code>.5</code>, integers beyond 64 bits and every quoted field are strings.</p>
 <p><code>options</code> is an object: <code>header: false</code> returns each record as an array of fields, <code>types: false</code> keeps every field a string.</p>
 <pre><code class="language-forge">let data = csv.parse("name,age,active\nAlice,30,true\nBob,25,false")
-say data[0].name    // "Alice"
-say data[0].age     // 30
-say data[1].active  // false
+println(data[0].name)    // "Alice"
+println(data[0].age)     // 30
+println(data[1].active)  // false
 </code></pre>
 <h3 id="csvstringifyrows---string"><a class="header" href="#csvstringifyrows---string">csv.stringify(rows) -&gt; string</a></h3>
 <p>Converts an array of objects into a CSV string. Headers are derived from the keys of the first object.</p>
@@ -200,7 +200,7 @@ say data[1].active  // false
     { name: "Bob", age: 25 }
 ]
 let output = csv.stringify(rows)
-say output
+println(output)
 // name,age
 // Alice,30
 // Bob,25
@@ -210,7 +210,7 @@ say output
 <p>Reads a CSV file from disk and parses it into an array of objects. Equivalent to <code>csv.parse(fs.read(path), options)</code>.</p>
 <pre><code class="language-forge">let users = csv.read("users.csv")
 for user in users {
-    say user.name + ": " + str(user.email)
+    println(user.name + ": " + str(user.email))
 }
 </code></pre>
 <h3 id="csvwritepath-rows---null"><a class="header" href="#csvwritepath-rows---null">csv.write(path, rows) -&gt; null</a></h3>

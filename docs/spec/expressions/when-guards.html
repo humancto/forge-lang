@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -198,7 +198,7 @@
     &lt; 65 -&gt; "adult",
     else -&gt; "senior"
 }
-say label
+println(label)
 </code></pre>
 <p>The scrutinee <code>age</code> is evaluated once. Each arm’s operator and value are applied to the scrutinee in order. The first arm whose comparison returns <code>true</code> provides the result.</p>
 <h2 id="comparison-operators-in-arms"><a class="header" href="#comparison-operators-in-arms">Comparison Operators in Arms</a></h2>
@@ -237,7 +237,7 @@ say label
 </ol>
 <h2 id="when-as-an-expression"><a class="header" href="#when-as-an-expression">When as an Expression</a></h2>
 <p><code>when</code> produces a value and can be used anywhere an expression is expected:</p>
-<pre><code class="language-forge">say when score {
+<pre><code class="language-forge">println(when score {)
     &gt;= 90 -&gt; "A",
     &gt;= 80 -&gt; "B",
     &gt;= 70 -&gt; "C",
@@ -254,9 +254,9 @@ let discount = when items {
 <h2 id="when-as-a-statement"><a class="header" href="#when-as-a-statement">When as a Statement</a></h2>
 <p><code>when</code> can also appear at the statement level:</p>
 <pre><code class="language-forge">when temperature {
-    &gt; 100 -&gt; say "boiling",
-    &lt; 0 -&gt; say "freezing",
-    else -&gt; say "normal"
+    &gt; 100 -&gt; println("boiling",)
+    &lt; 0 -&gt; println("freezing",)
+    else -&gt; println("normal")
 }
 </code></pre>
 <h2 id="arm-result-expressions"><a class="header" href="#arm-result-expressions">Arm Result Expressions</a></h2>

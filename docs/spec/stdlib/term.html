@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -191,14 +191,14 @@
 <h3 id="termyellowtext---string"><a class="header" href="#termyellowtext---string">term.yellow(text) -&gt; string</a></h3>
 <h3 id="termcyantext---string"><a class="header" href="#termcyantext---string">term.cyan(text) -&gt; string</a></h3>
 <h3 id="termmagentatext---string"><a class="header" href="#termmagentatext---string">term.magenta(text) -&gt; string</a></h3>
-<pre><code class="language-forge">say term.red("Error!")
-say term.green("Success!")
-say term.blue("Info")
+<pre><code class="language-forge">println(term.red("Error!"))
+println(term.green("Success!"))
+println(term.blue("Info"))
 </code></pre>
 <h3 id="termboldtext---string"><a class="header" href="#termboldtext---string">term.bold(text) -&gt; string</a></h3>
 <h3 id="termdimtext---string"><a class="header" href="#termdimtext---string">term.dim(text) -&gt; string</a></h3>
-<pre><code class="language-forge">say term.bold("Important")
-say term.dim("subtle note")
+<pre><code class="language-forge">println(term.bold("Important"))
+println(term.dim("subtle note"))
 </code></pre>
 <h2 id="display-functions"><a class="header" href="#display-functions">Display Functions</a></h2>
 <h3 id="termtablerows---null"><a class="header" href="#termtablerows---null">term.table(rows) -&gt; null</a></h3>
@@ -242,11 +242,11 @@ term.hr(20, "=")  // ====================
 <h3 id="termsparklinenumbers---string"><a class="header" href="#termsparklinenumbers---string">term.sparkline(numbers) -&gt; string</a></h3>
 <p>Returns a sparkline string from an array of numbers using Unicode block characters.</p>
 <pre><code class="language-forge">let spark = term.sparkline([1, 5, 3, 8, 2, 7, 4, 6])
-say spark  // ▁▅▃█▂▇▃▆
+println(spark)  // ▁▅▃█▂▇▃▆
 </code></pre>
 <h3 id="termgradienttext---string"><a class="header" href="#termgradienttext---string">term.gradient(text) -&gt; string</a></h3>
 <p>Returns text with a rainbow gradient using 256-color ANSI codes.</p>
-<pre><code class="language-forge">say term.gradient("Hello, Forge!")
+<pre><code class="language-forge">println(term.gradient("Hello, Forge!"))
 </code></pre>
 <h3 id="termsuccessmessage---null"><a class="header" href="#termsuccessmessage---null">term.success(message) -&gt; null</a></h3>
 <p>Prints a green success message with a checkmark.</p>
@@ -277,7 +277,7 @@ say spark  // ▁▅▃█▂▇▃▆
 <h3 id="termmenuoptions-prompt---any"><a class="header" href="#termmenuoptions-prompt---any">term.menu(options, prompt?) -&gt; any</a></h3>
 <p>Displays a numbered menu and returns the selected item.</p>
 <pre><code class="language-forge">let choice = term.menu(["New Project", "Open Project", "Quit"])
-say choice
+println(choice)
 </code></pre>
 <h3 id="termcountdownseconds---null"><a class="header" href="#termcountdownseconds---null">term.countdown(seconds?) -&gt; null</a></h3>
 <p>Displays an animated countdown. Default is 3 seconds.</p>
@@ -289,9 +289,9 @@ say choice
 </code></pre>
 <h3 id="termemojiname---string"><a class="header" href="#termemojiname---string">term.emoji(name) -&gt; string</a></h3>
 <p>Returns an emoji by name. Use <code>term.emojis()</code> to list all available names.</p>
-<pre><code class="language-forge">say term.emoji("rocket")  // 🚀
-say term.emoji("check")   // ✅
-say term.emoji("fire")    // 🔥
+<pre><code class="language-forge">println(term.emoji("rocket"))  // 🚀
+println(term.emoji("check"))   // ✅
+println(term.emoji("fire"))    // 🔥
 </code></pre>
 <h3 id="termbeep---null"><a class="header" href="#termbeep---null">term.beep() -&gt; null</a></h3>
 <p>Plays the terminal bell sound.</p>

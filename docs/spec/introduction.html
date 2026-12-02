@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fdd2f5ad.js"></script>
+        <script src="toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -191,7 +191,7 @@
 <p><strong>Internet-native.</strong> The operations developers perform most frequently — HTTP requests, database queries, JSON parsing, cryptographic hashing — are built into the language and its standard library. A REST API server is four lines. A database query is two.</p>
 </li>
 <li>
-<p><strong>Dual syntax.</strong> Every construct in Forge has two spellings: a <em>classic syntax</em> familiar to developers who have written JavaScript, Python, Rust, or Go; and a <em>natural-language syntax</em> that reads like English prose. Both forms compile to identical internal representations and may be mixed freely within the same source file.</p>
+<p><strong>One syntax, checked.</strong> Edition 2027, the default, has one spelling for each construct (the <em>classic syntax</em> familiar from JavaScript, Python, Rust, or Go), enforces declared types, and never converts a value to text implicitly. Edition 2026 remains supported and additionally accepts a <em>natural-language syntax</em> (<code>set x to 5</code>, <code>say</code>, <code>define</code>, <code>otherwise</code>); pages and examples that use it say so, and Part IV is its reference. A program selects its edition with <code>edition = "..."</code> in <code>forge.toml</code> or <code>forge --edition</code>.</p>
 </li>
 <li>
 <p><strong>Batteries included.</strong> Forge ships 16 standard library modules with over 230 functions, 30 interactive tutorials, a built-in test runner, a formatter, an LSP server, and a project scaffolding tool. A single <code>cargo install</code> provides a complete development environment.</p>

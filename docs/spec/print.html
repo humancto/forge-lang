@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fdd2f5ad.js"></script>
+        <script src="toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -189,7 +189,7 @@
 <p><strong>Internet-native.</strong> The operations developers perform most frequently — HTTP requests, database queries, JSON parsing, cryptographic hashing — are built into the language and its standard library. A REST API server is four lines. A database query is two.</p>
 </li>
 <li>
-<p><strong>Dual syntax.</strong> Every construct in Forge has two spellings: a <em>classic syntax</em> familiar to developers who have written JavaScript, Python, Rust, or Go; and a <em>natural-language syntax</em> that reads like English prose. Both forms compile to identical internal representations and may be mixed freely within the same source file.</p>
+<p><strong>One syntax, checked.</strong> Edition 2027, the default, has one spelling for each construct (the <em>classic syntax</em> familiar from JavaScript, Python, Rust, or Go), enforces declared types, and never converts a value to text implicitly. Edition 2026 remains supported and additionally accepts a <em>natural-language syntax</em> (<code>set x to 5</code>, <code>say</code>, <code>define</code>, <code>otherwise</code>); pages and examples that use it say so, and Part IV is its reference. A program selects its edition with <code>edition = "..."</code> in <code>forge.toml</code> or <code>forge --edition</code>.</p>
 </li>
 <li>
 <p><strong>Batteries included.</strong> Forge ships 16 standard library modules with over 230 functions, 30 interactive tutorials, a built-in test runner, a formatter, an LSP server, and a project scaffolding tool. A single <code>cargo install</code> provides a complete development environment.</p>
@@ -289,7 +289,7 @@ tests/math_test.fg
 <p>A bare carriage return (<code>\r</code> without a following <code>\n</code>) is not treated as a line ending. Both recognized forms are normalized to a single <code>Newline</code> token in the token stream.</p>
 <h2 id="source-structure"><a class="header" href="#source-structure">Source Structure</a></h2>
 <p>A Forge source file consists of a sequence of top-level statements executed in order. There is no required <code>main</code> function, module declaration, or package header. The simplest valid Forge program is:</p>
-<pre><code class="language-forge">say "hello"
+<pre><code class="language-forge">println("hello")
 </code></pre>
 <p>Forge programs are executed from the first statement to the last, top to bottom. Functions and type definitions are hoisted conceptually in that they can be referenced before their textual position, but side effects in top-level statements execute in source order.</p>
 <h2 id="character-set"><a class="header" href="#character-set">Character Set</a></h2>
@@ -526,9 +526,9 @@ __internal
 <pre><code class="language-forge">let name = "alice"
 let Name = "Bob"
 let NAME = "CHARLIE"
-say name   // alice
-say Name   // Bob
-say NAME   // CHARLIE
+println(name)   // alice
+println(Name)   // Bob
+println(NAME)   // CHARLIE
 </code></pre>
 <h2 id="reserved-words"><a class="header" href="#reserved-words">Reserved Words</a></h2>
 <p>If an identifier matches a keyword string (see <a href="#keywords">Keywords</a>), it is lexed as that keyword token rather than as an <code>Ident</code> token. Keywords cannot be used as identifiers.</p>
@@ -566,7 +566,7 @@ give Person {
 }
 
 set p to craft Person { name: "Alice", age: 30 }
-say p.greet()  // Hi, I'm Alice
+println(p.greet())  // Hi, I'm Alice
 </code></pre>
 <p>When <code>p.greet()</code> is called, the value of <code>p</code> is automatically bound to <code>it</code> inside the method body. The caller does not pass <code>it</code> explicitly.</p>
 <p>If the first parameter of a method is <em>not</em> named <code>it</code>, the method is treated as a <strong>static method</strong> — it is called on the type itself rather than on an instance:</p>
@@ -582,25 +582,25 @@ set baby to Person.infant("Bob")
 <h2 id="underscore"><a class="header" href="#underscore">Underscore</a></h2>
 <p>A lone underscore (<code>_</code>) is a valid identifier. By convention, it is used as a placeholder for values that are intentionally ignored:</p>
 <pre><code class="language-forge">match result {
-    Ok(_) =&gt; say "success"
-    Err(msg) =&gt; say "error: {msg}"
+    Ok(_) =&gt; println("success")
+    Err(msg) =&gt; println("error: {msg}")
 }
 </code></pre>
 <pre><code class="language-forge">for _, value in enumerate(items) {
-    say value
+    println(value)
 }
 </code></pre>
 <h2 id="shadowing"><a class="header" href="#shadowing">Shadowing</a></h2>
 <p>A new <code>let</code> or <code>set</code> declaration may reuse an identifier that is already in scope. The new binding <em>shadows</em> the previous one within the inner scope:</p>
 <pre><code class="language-forge">let x = 10
-say x        // 10
+println(x)        // 10
 
 if true {
     let x = 20
-    say x    // 20 (shadows outer x)
+    println(x)    // 20 (shadows outer x)
 }
 
-say x        // 10 (outer x is unchanged)
+println(x)        // 10 (outer x is unchanged)
 </code></pre>
 <p>Shadowing creates a new binding; it does not mutate the original variable.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -676,14 +676,14 @@ say x        // 10 (outer x is unchanged)
 <p>Curly braces within a string literal delimit an <em>interpolation expression</em>. The expression is evaluated at runtime, converted to a string, and inserted at that position:</p>
 <pre><code class="language-forge">let name = "Forge"
 let version = 3
-say "Welcome to {name} v{version}!"
+println("Welcome to {name} v{version}!")
 // Output: Welcome to Forge v3!
 </code></pre>
 <p>Interpolation supports arbitrary expressions, not just variable names:</p>
 <pre><code class="language-forge">let x = 7
-say "Seven squared is {x * x}"
-say "Length: {len("hello")}"
-say "Upper: {name}"
+println("Seven squared is {x * x}")
+println("Length: {len("hello")}")
+println("Upper: {name}")
 </code></pre>
 <p>To include a literal <code>{</code> or <code>}</code> in a string without triggering interpolation, escape it: <code>"\{name\}"</code> is the seven characters <code>{name}</code>. A <code>{</code> that cannot start an interpolation (followed by a quote, or not closed on the line) and <code>{}</code> are also literal.</p>
 <h2 id="raw-string-literals"><a class="header" href="#raw-string-literals">Raw String Literals</a></h2>
@@ -712,7 +712,7 @@ let deleted = false
 </blockquote>
 <p>The <code>null</code> literal represents the absence of a value. It produces a value of type <code>Null</code>. It is a keyword token.</p>
 <pre><code class="language-forge">let nothing = null
-say typeof(nothing)  // Null
+println(typeof(nothing))  // Null
 </code></pre>
 <h2 id="array-literals"><a class="header" href="#array-literals">Array Literals</a></h2>
 <blockquote>
@@ -1016,13 +1016,13 @@ let active: Bool = true
 <p>When annotations are omitted, types are inferred from the assigned values. Annotations are always optional.</p>
 <h2 id="type-inspection-at-runtime"><a class="header" href="#type-inspection-at-runtime">Type Inspection at Runtime</a></h2>
 <p>The built-in <code>typeof()</code> function (aliased as <code>type()</code>) returns a string describing the runtime type of a value:</p>
-<pre><code class="language-forge">say typeof(42)                 // Int
-say typeof(3.14)               // Float
-say typeof("hello")            // String
-say typeof(true)               // Bool
-say typeof(null)               // Null
-say typeof([1, 2, 3])          // Array
-say typeof({ name: "Alice" })  // Object
+<pre><code class="language-forge">println(typeof(42))                 // Int
+println(typeof(3.14))               // Float
+println(typeof("hello"))            // String
+println(typeof(true))               // Bool
+println(typeof(null))               // Null
+println(typeof([1, 2, 3]))          // Array
+println(typeof({ name: "Alice" }))  // Object
 </code></pre>
 <p>For struct instances, <code>typeof()</code> returns the struct name (e.g., <code>"Person"</code>).</p>
 <h2 id="truthiness"><a class="header" href="#truthiness">Truthiness</a></h2>
@@ -1063,11 +1063,11 @@ say typeof({ name: "Alice" })  // Object
 <pre><code class="language-forge">let x = 42
 let y = -7
 let z = 0
-say typeof(x)  // Int
+println(typeof(x))  // Int
 </code></pre>
 <p>Integer arithmetic follows standard rules. Division between two integers produces an integer result (truncating toward zero):</p>
-<pre><code class="language-forge">say 7 / 2    // 3
-say -7 / 2   // -3
+<pre><code class="language-forge">println(7 / 2)    // 3
+println(-7 / 2)   // -3
 </code></pre>
 <p>Integer overflow behavior is implementation-defined. The interpreter wraps on overflow (Rust’s default for <code>i64</code> in release mode).</p>
 <h2 id="float"><a class="header" href="#float">Float</a></h2>
@@ -1075,11 +1075,11 @@ say -7 / 2   // -3
 <pre><code class="language-forge">let pi = 3.14159
 let temp = -0.5
 let one = 1.0
-say typeof(pi)  // Float
+println(typeof(pi))  // Float
 </code></pre>
 <p>When an arithmetic operation involves both an <code>Int</code> and a <code>Float</code>, the integer is implicitly promoted to a float, and the result is a <code>Float</code>:</p>
-<pre><code class="language-forge">say 5 + 2.0    // 7.0
-say 10 / 3.0   // 3.3333333333333335
+<pre><code class="language-forge">println(5 + 2.0)    // 7.0
+println(10 / 3.0)   // 3.3333333333333335
 </code></pre>
 <p>Special float values (<code>NaN</code>, <code>Infinity</code>, <code>-Infinity</code>) may arise from operations like division by zero on floats, but there is no literal syntax for these values.</p>
 <h2 id="string"><a class="header" href="#string">String</a></h2>
@@ -1088,7 +1088,7 @@ say 10 / 3.0   // 3.3333333333333335
 let empty = ""
 let multiline = """This is
 a raw string."""
-say typeof(greeting)  // String
+println(typeof(greeting))  // String
 </code></pre>
 <h3 id="key-properties"><a class="header" href="#key-properties">Key Properties</a></h3>
 <ul>
@@ -1099,19 +1099,19 @@ say typeof(greeting)  // String
 </ul>
 <pre><code class="language-forge">let name = "Forge"
 let version = 3
-say "Welcome to {name} v{version}!"  // Welcome to Forge v3!
-say "Hello" + ", " + "World!"         // Hello, World!
+println("Welcome to {name} v{version}!")  // Welcome to Forge v3!
+println("Hello" + ", " + "World!")         // Hello, World!
 </code></pre>
 <h3 id="string-comparison"><a class="header" href="#string-comparison">String Comparison</a></h3>
 <p>Strings are compared lexicographically (byte-by-byte) using the standard comparison operators:</p>
-<pre><code class="language-forge">say "apple" &lt; "banana"   // true
-say "hello" == "hello"   // true
+<pre><code class="language-forge">println("apple" &lt; "banana")   // true
+println("hello" == "hello")   // true
 </code></pre>
 <h2 id="bool"><a class="header" href="#bool">Bool</a></h2>
 <p>The <code>Bool</code> type has exactly two values: <code>true</code> and <code>false</code>.</p>
 <pre><code class="language-forge">let active = true
 let deleted = false
-say typeof(active)  // Bool
+println(typeof(active))  // Bool
 </code></pre>
 <p>Boolean values result from comparison operators (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>) and logical operators (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>). They are the natural type for <code>if</code> conditions, <code>while</code> conditions, and other control flow predicates.</p>
 <h3 id="logical-operations"><a class="header" href="#logical-operations">Logical Operations</a></h3>
@@ -1132,7 +1132,7 @@ say typeof(active)  // Bool
 <h2 id="null"><a class="header" href="#null">Null</a></h2>
 <p>The <code>Null</code> type has exactly one value: <code>null</code>. It represents the absence of a meaningful value.</p>
 <pre><code class="language-forge">let nothing = null
-say typeof(nothing)  // Null
+println(typeof(nothing))  // Null
 </code></pre>
 <p><code>null</code> is returned by functions that have no explicit <code>return</code> statement. It is falsy in boolean contexts.</p>
 <h3 id="null-vs-none"><a class="header" href="#null-vs-none">Null vs. None</a></h3>
@@ -1173,26 +1173,26 @@ let nested = [[1, 2], [3, 4]]
 <h3 id="indexing"><a class="header" href="#indexing">Indexing</a></h3>
 <p>Elements are accessed by zero-based integer index using bracket notation:</p>
 <pre><code class="language-forge">let fruits = ["apple", "banana", "cherry"]
-say fruits[0]   // apple
-say fruits[1]   // banana
-say fruits[2]   // cherry
+println(fruits[0])   // apple
+println(fruits[1])   // banana
+println(fruits[2])   // cherry
 </code></pre>
 <p>Negative indices count from the end of the array:</p>
-<pre><code class="language-forge">say fruits[-1]  // cherry
+<pre><code class="language-forge">println(fruits[-1])  // cherry
 </code></pre>
 <p>Accessing an out-of-bounds index produces a runtime error.</p>
 <h3 id="mutation"><a class="header" href="#mutation">Mutation</a></h3>
 <p>Arrays are mutable. Elements can be replaced by index assignment:</p>
 <pre><code class="language-forge">let mut items = [1, 2, 3]
 items[0] = 10
-say items  // [10, 2, 3]
+println(items)  // [10, 2, 3]
 </code></pre>
 <p>The <code>push()</code> built-in returns a new array with an element appended; assign
 it back to append. The <code>.push()</code> method appends in place:</p>
 <pre><code class="language-forge">let mut items = [1, 2]
 items = push(items, 3)
 items.push(4)
-say items  // [1, 2, 3, 4]
+println(items)  // [1, 2, 3, 4]
 </code></pre>
 <p>In edition 2026 a statement <code>push(items, 3)</code> on a mutable variable also
 appends in place (and <code>let b = push(items, 3)</code> changes <code>items</code> too); in
@@ -1202,29 +1202,29 @@ result is discarded is a type error (T0019). See
 <p>The <code>pop()</code> built-in removes and returns the last element:</p>
 <pre><code class="language-forge">let mut items = [1, 2, 3]
 let last = pop(items)
-say last   // 3
-say items  // [1, 2]
+println(last)   // 3
+println(items)  // [1, 2]
 </code></pre>
 <h3 id="length"><a class="header" href="#length">Length</a></h3>
 <p>The <code>len()</code> built-in returns the number of elements:</p>
-<pre><code class="language-forge">say len([1, 2, 3])  // 3
-say len([])          // 0
+<pre><code class="language-forge">println(len([1, 2, 3]))  // 3
+println(len([]))          // 0
 </code></pre>
 <h3 id="spread"><a class="header" href="#spread">Spread</a></h3>
 <p>The spread operator <code>...</code> expands an array within another array literal:</p>
 <pre><code class="language-forge">let a = [1, 2, 3]
 let b = [...a, 4, 5]
-say b  // [1, 2, 3, 4, 5]
+println(b)  // [1, 2, 3, 4, 5]
 </code></pre>
 <h3 id="iteration"><a class="header" href="#iteration">Iteration</a></h3>
 <p>Arrays are iterable with <code>for</code>/<code>in</code>:</p>
 <pre><code class="language-forge">for item in [10, 20, 30] {
-    say item
+    println(item)
 }
 </code></pre>
 <p>With <code>enumerate()</code> for index-value pairs:</p>
 <pre><code class="language-forge">for i, item in enumerate(["a", "b", "c"]) {
-    say "{i}: {item}"
+    println("{i}: {item}")
 }
 </code></pre>
 <h3 id="functional-operations"><a class="header" href="#functional-operations">Functional Operations</a></h3>
@@ -1252,19 +1252,19 @@ let config = {
 <h3 id="field-access"><a class="header" href="#field-access">Field Access</a></h3>
 <p>Fields are accessed with dot notation or bracket notation:</p>
 <pre><code class="language-forge">let user = { name: "Alice", age: 30 }
-say user.name       // Alice
-say user["age"]     // 30
+println(user.name)       // Alice
+println(user["age"])     // 30
 </code></pre>
 <p>Dot notation requires the field name to be a valid identifier. Bracket notation accepts any string expression, making it suitable for dynamic keys:</p>
 <pre><code class="language-forge">let key = "name"
-say user[key]  // Alice
+println(user[key])  // Alice
 </code></pre>
 <h3 id="mutation-1"><a class="header" href="#mutation-1">Mutation</a></h3>
 <p>Objects are mutable. Fields can be added, updated, or accessed dynamically:</p>
 <pre><code class="language-forge">let mut obj = { x: 1 }
 obj.y = 2
 obj.x = 10
-say obj  // { x: 10, y: 2 }
+println(obj)  // { x: 10, y: 2 }
 </code></pre>
 <h3 id="key-operations"><a class="header" href="#key-operations">Key Operations</a></h3>
 <div class="table-wrapper">
@@ -1288,18 +1288,18 @@ say obj  // { x: 10, y: 2 }
 <p>The spread operator expands an object within another object literal:</p>
 <pre><code class="language-forge">let base = { x: 1, y: 2 }
 let ext = { ...base, z: 3 }
-say ext  // { x: 1, y: 2, z: 3 }
+println(ext)  // { x: 1, y: 2, z: 3 }
 </code></pre>
 <p>When keys conflict, later values overwrite earlier ones:</p>
 <pre><code class="language-forge">let a = { x: 1, y: 2 }
 let b = { ...a, x: 10 }
-say b  // { x: 10, y: 2 }
+println(b)  // { x: 10, y: 2 }
 </code></pre>
 <h3 id="iteration-1"><a class="header" href="#iteration-1">Iteration</a></h3>
 <p>Objects are iterable. A <code>for</code>/<code>in</code> loop over an object yields <code>[key, value]</code> pairs in insertion order:</p>
 <pre><code class="language-forge">let user = { name: "Alice", age: 30 }
 for key, value in user {
-    say "{key}: {value}"
+    println("{key}: {value}")
 }
 </code></pre>
 <h3 id="truthiness-1-1"><a class="header" href="#truthiness-1-1">Truthiness</a></h3>
@@ -1338,14 +1338,14 @@ thing Point {
 }
 
 set cfg to craft Config {}
-say cfg.host   // localhost
-say cfg.port   // 8080
-say cfg.debug  // false
+println(cfg.host)   // localhost
+println(cfg.port)   // 8080
+println(cfg.debug)  // false
 </code></pre>
 <p>Fields without defaults are required — omitting them during construction produces a runtime error.</p>
 <pre><code class="language-forge">set prod to craft Config { host: "api.example.com", port: 443 }
-say prod.host   // api.example.com
-say prod.debug  // false (default)
+println(prod.host)   // api.example.com
+println(prod.debug)  // false (default)
 </code></pre>
 <h2 id="construction"><a class="header" href="#construction">Construction</a></h2>
 <p>There are two ways to create a struct instance:</p>
@@ -1361,13 +1361,13 @@ say prod.debug  // false (default)
 <h2 id="field-access-1"><a class="header" href="#field-access-1">Field Access</a></h2>
 <p>Fields are accessed with dot notation:</p>
 <pre><code class="language-forge">let p = Point { x: 3, y: 4 }
-say p.x  // 3
-say p.y  // 4
+println(p.x)  // 3
+println(p.y)  // 4
 </code></pre>
 <h2 id="the-__type__-field"><a class="header" href="#the-__type__-field">The <code>__type__</code> Field</a></h2>
 <p>Every struct instance has an internal <code>__type__</code> field containing the struct name as a string. This field is set automatically during construction and is used by the runtime for method dispatch, interface satisfaction checking, and <code>typeof()</code>:</p>
 <pre><code class="language-forge">let p = Point { x: 3, y: 4 }
-say typeof(p)  // Point
+println(typeof(p))  // Point
 </code></pre>
 <h2 id="methods"><a class="header" href="#methods">Methods</a></h2>
 <p>Methods are attached to a struct using <code>give</code> (natural) or <code>impl</code> (classic) blocks. See <a href="#method-blocks">Method Blocks</a> for full details.</p>
@@ -1378,7 +1378,7 @@ say typeof(p)  // Point
 }
 
 let p = Point { x: 3, y: 4 }
-say p.distance()  // 5.0
+println(p.distance())  // 5.0
 </code></pre>
 <p>The first parameter <code>it</code> is the receiver. When <code>p.distance()</code> is called, <code>p</code> is automatically bound to <code>it</code>.</p>
 <h3 id="static-methods"><a class="header" href="#static-methods">Static Methods</a></h3>
@@ -1437,8 +1437,8 @@ set emp to craft Employee {
     addr: craft Address { street: "123 Main St", city: "Portland" }
 }
 
-say emp.city     // Portland (delegated)
-say emp.full()   // 123 Main St, Portland (delegated)
+println(emp.city)     // Portland (delegated)
+println(emp.full())   // 123 Main St, Portland (delegated)
 </code></pre>
 <p>The explicit path (<code>emp.addr.city</code>) also works and produces the same result.</p>
 <h2 id="struct-vs-object"><a class="header" href="#struct-vs-object">Struct vs. Object</a></h2>
@@ -1502,7 +1502,7 @@ impl Describable for Person {
 <h2 id="checking-satisfaction"><a class="header" href="#checking-satisfaction">Checking Satisfaction</a></h2>
 <p>The <code>satisfies()</code> built-in function checks whether a value’s type satisfies a given interface at runtime:</p>
 <pre><code class="language-forge">set alice to craft Person { name: "Alice", age: 30 }
-say satisfies(alice, Describable)   // true
+println(satisfies(alice, Describable))   // true
 </code></pre>
 <p>If a type has not implemented the interface, <code>satisfies()</code> returns <code>false</code>:</p>
 <pre><code class="language-forge">thing Robot {
@@ -1510,7 +1510,7 @@ say satisfies(alice, Describable)   // true
 }
 
 set r to craft Robot { id: 1 }
-say satisfies(r, Describable)   // false
+println(satisfies(r, Describable))   // false
 </code></pre>
 <h2 id="multiple-interfaces"><a class="header" href="#multiple-interfaces">Multiple Interfaces</a></h2>
 <p>A single type may implement multiple interfaces:</p>
@@ -1564,7 +1564,7 @@ define multiply(a, b) {
 <h2 id="anonymous-functions-closures"><a class="header" href="#anonymous-functions-closures">Anonymous Functions (Closures)</a></h2>
 <p>An anonymous function is created with the <code>fn</code> keyword in expression position:</p>
 <pre><code class="language-forge">let double = fn(x) { return x * 2 }
-say double(21)  // 42
+println(double(21))  // 42
 </code></pre>
 <p>Anonymous functions are also called closures because they capture variables from their enclosing scope.</p>
 <h2 id="closure-semantics"><a class="header" href="#closure-semantics">Closure Semantics</a></h2>
@@ -1578,9 +1578,9 @@ say double(21)  // 42
 }
 
 let counter = make_counter()
-say counter()  // 1
-say counter()  // 2
-say counter()  // 3
+println(counter())  // 1
+println(counter())  // 2
+println(counter())  // 3
 </code></pre>
 <p>Each call to <code>make_counter()</code> creates a new independent closure with its own <code>count</code> variable.</p>
 <h3 id="factory-pattern"><a class="header" href="#factory-pattern">Factory Pattern</a></h3>
@@ -1593,8 +1593,8 @@ say counter()  // 3
 
 let add5 = make_adder(5)
 let add10 = make_adder(10)
-say add5(3)   // 8
-say add10(3)  // 13
+println(add5(3))   // 8
+println(add10(3))  // 13
 </code></pre>
 <h2 id="functions-as-arguments-higher-order-functions"><a class="header" href="#functions-as-arguments-higher-order-functions">Functions as Arguments (Higher-Order Functions)</a></h2>
 <p>Functions can be passed as arguments to other functions:</p>
@@ -1603,12 +1603,12 @@ say add10(3)  // 13
 }
 
 fn square(x) { return x * x }
-say apply(square, 7)  // 49
+println(apply(square, 7))  // 49
 </code></pre>
 <p>The built-in <code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>sort</code> functions all accept function arguments:</p>
 <pre><code class="language-forge">let nums = [1, 2, 3, 4, 5]
 let doubled = map(nums, fn(x) { return x * 2 })
-say doubled  // [2, 4, 6, 8, 10]
+println(doubled)  // [2, 4, 6, 8, 10]
 </code></pre>
 <h2 id="functions-in-data-structures"><a class="header" href="#functions-in-data-structures">Functions in Data Structures</a></h2>
 <p>Functions can be stored in arrays and objects:</p>
@@ -1616,14 +1616,14 @@ say doubled  // [2, 4, 6, 8, 10]
 fn sub(a, b) { return a - b }
 
 let ops = [add, sub]
-say ops[0](10, 3)  // 13
-say ops[1](10, 3)  // 7
+println(ops[0](10, 3))  // 13
+println(ops[1](10, 3))  // 7
 </code></pre>
 <pre><code class="language-forge">let handlers = {
     greet: fn(name) { return "Hello, {name}!" },
     farewell: fn(name) { return "Goodbye, {name}!" }
 }
-say handlers.greet("World")  // Hello, World!
+println(handlers.greet("World"))  // Hello, World!
 </code></pre>
 <h2 id="type-annotated-functions"><a class="header" href="#type-annotated-functions">Type-Annotated Functions</a></h2>
 <p>Function parameters and return values may carry type annotations:</p>
@@ -1643,7 +1643,7 @@ fn format_price(amount: Float) -&gt; String {
 }
 
 let twice: fn(Int) -&gt; Int = fn(n) { n * 2 }   // n is inferred as Int
-let callback: fn() = fn() { say "done" }
+let callback: fn() = fn() { println("done") }
 apply(twice, 21)                                // 42
 </code></pre>
 <p>Function types are contravariant in their parameters and covariant in their result: a <code>fn(Float) -&gt; Int</code> may be passed where a <code>fn(Int) -&gt; Float</code> is expected.</p>
@@ -1654,7 +1654,7 @@ apply(twice, 21)                                // 42
 }
 
 let result = greet("World")
-say typeof(result)  // Null
+println(typeof(result))  // Null
 </code></pre>
 <p>A function may return early from any point:</p>
 <pre><code class="language-forge">fn classify(n) {
@@ -1683,10 +1683,10 @@ forge fetch_data() {
 <pre><code class="language-forge">fn f() { return 1 }
 let a = f
 let b = f
-say a == b  // true (same function object)
+println(a == b)  // true (same function object)
 
 let c = fn() { return 1 }
-say a == c  // false (different function objects)
+println(a == c)  // false (different function objects)
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="algebraic-data-types"><a class="header" href="#algebraic-data-types">Algebraic Data Types</a></h1>
@@ -1704,7 +1704,7 @@ say a == c  // false (different function objects)
 </code></pre>
 <p>Unit variants are used as simple enumeration values:</p>
 <pre><code class="language-forge">set c to Red
-say c  // Red
+println(c)  // Red
 </code></pre>
 <h3 id="data-variants"><a class="header" href="#data-variants">Data Variants</a></h3>
 <p>Variants may carry typed data fields:</p>
@@ -1713,8 +1713,8 @@ say c  // Red
 <p>Data variants are constructed by calling the variant name as a function:</p>
 <pre><code class="language-forge">set circle to Circle(5.0)
 set rect to Rect(3.0, 4.0)
-say circle  // Circle(5.0)
-say rect    // Rect(3.0, 4.0)
+println(circle)  // Circle(5.0)
+println(rect)    // Rect(3.0, 4.0)
 </code></pre>
 <h3 id="mixed-variants"><a class="header" href="#mixed-variants">Mixed Variants</a></h3>
 <p>An ADT may freely mix unit variants and data variants:</p>
@@ -1737,9 +1737,9 @@ let rect = Rect(3.0, 4.0)
 let c = Red
 
 match c {
-    Red =&gt; say "Red!"
-    Green =&gt; say "Green!"
-    Blue =&gt; say "Blue!"
+    Red =&gt; println("Red!")
+    Green =&gt; println("Green!")
+    Blue =&gt; println("Blue!")
 }
 </code></pre>
 <h3 id="destructuring-data-variants"><a class="header" href="#destructuring-data-variants">Destructuring Data Variants</a></h3>
@@ -1749,10 +1749,10 @@ match c {
 define describe_shape(s) {
     match s {
         Circle(r) =&gt; {
-            say "Circle with radius {r}, area = {3.14159 * r * r}"
+            println("Circle with radius {r}, area = {3.14159 * r * r}")
         }
         Rect(w, h) =&gt; {
-            say "Rectangle {w}x{h}, area = {w * h}"
+            println("Rectangle {w}x{h}, area = {w * h}")
         }
     }
 }
@@ -1776,16 +1776,16 @@ describe_shape(Rect(3.0, 4.0))
 
 // This handles all variants
 match c {
-    Red =&gt; say "Red!"
-    Green =&gt; say "Green!"
-    Blue =&gt; say "Blue!"
+    Red =&gt; println("Red!")
+    Green =&gt; println("Green!")
+    Blue =&gt; println("Blue!")
 }
 </code></pre>
 <h3 id="wildcard-pattern"><a class="header" href="#wildcard-pattern">Wildcard Pattern</a></h3>
 <p>The <code>_</code> pattern matches any value, serving as a catch-all:</p>
 <pre><code class="language-forge">match c {
-    Red =&gt; say "It's red"
-    _ =&gt; say "It's not red"
+    Red =&gt; println("It's red")
+    _ =&gt; println("It's not red")
 }
 </code></pre>
 <h2 id="built-in-adts"><a class="header" href="#built-in-adts">Built-in ADTs</a></h2>
@@ -1798,8 +1798,8 @@ match c {
 <pre><code class="language-forge">let x = Some(42)
 
 match x {
-    Some(val) =&gt; say "Got: {val}"
-    None =&gt; say "Nothing"
+    Some(val) =&gt; println("Got: {val}")
+    None =&gt; println("Nothing")
 }
 </code></pre>
 <h2 id="scope"><a class="header" href="#scope">Scope</a></h2>
@@ -1839,20 +1839,20 @@ let y = None
 </table>
 </div>
 <pre><code class="language-forge">let x = Some(42)
-say is_some(x)  // true
-say is_none(x)  // false
+println(is_some(x))  // true
+println(is_none(x))  // false
 
 let y = None
-say is_some(y)  // false
-say is_none(y)  // true
+println(is_some(y))  // false
+println(is_none(y))  // true
 </code></pre>
 <h3 id="pattern-matching-1"><a class="header" href="#pattern-matching-1">Pattern Matching</a></h3>
 <p>Option values are destructured with <code>match</code>:</p>
 <pre><code class="language-forge">let value = Some(42)
 
 match value {
-    Some(v) =&gt; say "Got: {v}"
-    None =&gt; say "Nothing"
+    Some(v) =&gt; println("Got: {v}")
+    None =&gt; println("Nothing")
 }
 </code></pre>
 <h3 id="unwrapping"><a class="header" href="#unwrapping">Unwrapping</a></h3>
@@ -1868,11 +1868,11 @@ match value {
 </table>
 </div>
 <pre><code class="language-forge">let x = Some(42)
-say unwrap(x)          // 42
-say unwrap_or(x, 0)    // 42
+println(unwrap(x))          // 42
+println(unwrap_or(x, 0))    // 42
 
 let y = None
-say unwrap_or(y, 0)    // 0
+println(unwrap_or(y, 0))    // 0
 // unwrap(y) would crash with an error
 </code></pre>
 <h2 id="result-type"><a class="header" href="#result-type">Result Type</a></h2>
@@ -1907,8 +1907,8 @@ let failure = Err("something went wrong")
 </table>
 </div>
 <pre><code class="language-forge">let result = Ok(42)
-say is_ok(result)   // true
-say is_err(result)  // false
+println(is_ok(result))   // true
+println(is_err(result))  // false
 </code></pre>
 <h3 id="pattern-matching-1-1"><a class="header" href="#pattern-matching-1-1">Pattern Matching</a></h3>
 <p>Result values are destructured with <code>match</code>:</p>
@@ -1921,8 +1921,8 @@ say is_err(result)  // false
 }
 
 match parse_number("42") {
-    Ok(n) =&gt; say "Parsed: {n}"
-    Err(msg) =&gt; say "Error: {msg}"
+    Ok(n) =&gt; println("Parsed: {n}")
+    Err(msg) =&gt; println("Error: {msg}")
 }
 </code></pre>
 <h3 id="unwrapping-1"><a class="header" href="#unwrapping-1">Unwrapping</a></h3>
@@ -1938,11 +1938,11 @@ match parse_number("42") {
 </table>
 </div>
 <pre><code class="language-forge">let result = Ok(42)
-say unwrap(result)          // 42
-say unwrap_or(result, 0)    // 42
+println(unwrap(result))          // 42
+println(unwrap_or(result, 0))    // 42
 
 let err = Err("failed")
-say unwrap_or(err, 0)       // 0
+println(unwrap_or(err, 0))       // 0
 </code></pre>
 <h2 id="the--operator"><a class="header" href="#the--operator">The <code>?</code> Operator</a></h2>
 <p>The <code>?</code> postfix operator provides concise error propagation. When applied to a <code>Result</code> value:</p>
@@ -1959,13 +1959,13 @@ say unwrap_or(err, 0)       // 0
 
 fn start_server() {
     let config = read_config("server.toml")?
-    say "Starting with config: {config}"
+    println("Starting with config: {config}")
     return Ok(true)
 }
 
 match start_server() {
-    Ok(_) =&gt; say "Server started"
-    Err(msg) =&gt; say "Failed: {msg}"
+    Ok(_) =&gt; println("Server started")
+    Err(msg) =&gt; println("Failed: {msg}")
 }
 </code></pre>
 <p>The <code>?</code> operator can only be used inside functions that return <code>Result</code>. It is syntactic sugar for:</p>
@@ -1984,7 +1984,7 @@ let config = unwrap(result)
 <p>The <code>safe</code> block catches any errors within its body and returns <code>null</code> instead of crashing:</p>
 <pre><code class="language-forge">safe {
     let result = risky_operation()
-    say result
+    println(result)
 }
 // If risky_operation() fails, execution continues here
 </code></pre>
@@ -2004,20 +2004,20 @@ let config = unwrap(result)
 <h2 id="conversion-functions"><a class="header" href="#conversion-functions">Conversion Functions</a></h2>
 <h3 id="strvalue--convert-to-string"><a class="header" href="#strvalue--convert-to-string"><code>str(value)</code> — Convert to String</a></h3>
 <p>Converts any value to its string representation.</p>
-<pre><code class="language-forge">say str(42)       // "42"
-say str(3.14)     // "3.14"
-say str(true)     // "true"
-say str(null)     // "null"
-say str([1, 2])   // "[1, 2]"
+<pre><code class="language-forge">println(str(42))       // "42"
+println(str(3.14))     // "3.14"
+println(str(true))     // "true"
+println(str(null))     // "null"
+println(str([1, 2]))   // "[1, 2]"
 </code></pre>
 <p><code>str()</code> never fails. Every Forge value has a string representation.</p>
 <h3 id="intvalue--convert-to-int"><a class="header" href="#intvalue--convert-to-int"><code>int(value)</code> — Convert to Int</a></h3>
 <p>Converts a value to a 64-bit signed integer.</p>
-<pre><code class="language-forge">say int("42")     // 42
-say int("100")    // 100
-say int(3.14)     // 3 (truncates toward zero)
-say int(true)     // 1
-say int(false)    // 0
+<pre><code class="language-forge">println(int("42"))     // 42
+println(int("100"))    // 100
+println(int(3.14))     // 3 (truncates toward zero)
+println(int(true))     // 1
+println(int(false))    // 0
 </code></pre>
 <p>If the input string cannot be parsed as an integer, <code>int()</code> produces a runtime error. Always validate user input before converting.</p>
 <div class="table-wrapper">
@@ -2036,10 +2036,10 @@ say int(false)    // 0
 </div>
 <h3 id="floatvalue--convert-to-float"><a class="header" href="#floatvalue--convert-to-float"><code>float(value)</code> — Convert to Float</a></h3>
 <p>Converts a value to a 64-bit floating-point number.</p>
-<pre><code class="language-forge">say float("3.14")  // 3.14
-say float(42)      // 42.0
-say float(true)    // 1.0
-say float(false)   // 0.0
+<pre><code class="language-forge">println(float("3.14"))  // 3.14
+println(float(42))      // 42.0
+println(float(true))    // 1.0
+println(float(false))   // 0.0
 </code></pre>
 <p>If the input string cannot be parsed as a float, <code>float()</code> produces a runtime error.</p>
 <div class="table-wrapper">
@@ -2059,51 +2059,51 @@ say float(false)   // 0.0
 <h2 id="type-inspection-functions"><a class="header" href="#type-inspection-functions">Type Inspection Functions</a></h2>
 <h3 id="typeofvalue--get-type-name"><a class="header" href="#typeofvalue--get-type-name"><code>typeof(value)</code> — Get Type Name</a></h3>
 <p>Returns a string describing the runtime type of a value.</p>
-<pre><code class="language-forge">say typeof(42)                  // Int
-say typeof(3.14)                // Float
-say typeof("hello")             // String
-say typeof(true)                // Bool
-say typeof(null)                // Null
-say typeof([1, 2, 3])           // Array
-say typeof({ name: "Alice" })   // Object
+<pre><code class="language-forge">println(typeof(42))                  // Int
+println(typeof(3.14))                // Float
+println(typeof("hello"))             // String
+println(typeof(true))                // Bool
+println(typeof(null))                // Null
+println(typeof([1, 2, 3]))           // Array
+println(typeof({ name: "Alice" }))   // Object
 </code></pre>
 <p>For struct instances, <code>typeof()</code> returns the struct name:</p>
 <pre><code class="language-forge">thing Point { x: Int, y: Int }
 let p = Point { x: 1, y: 2 }
-say typeof(p)   // Point
+println(typeof(p))   // Point
 </code></pre>
 <p>For functions:</p>
 <pre><code class="language-forge">fn f() { return 1 }
-say typeof(f)   // Function
+println(typeof(f))   // Function
 </code></pre>
 <h3 id="typevalue--alias-for-typeof"><a class="header" href="#typevalue--alias-for-typeof"><code>type(value)</code> — Alias for <code>typeof</code></a></h3>
 <p>The <code>type()</code> function is an alias for <code>typeof()</code>. Both return identical results:</p>
 <pre><code class="language-forge">let value = 3.14
 if type(value) == "Float" {
-    say "It's a float"
+    println("It's a float")
 }
 </code></pre>
 <h2 id="implicit-conversions"><a class="header" href="#implicit-conversions">Implicit Conversions</a></h2>
 <p>Forge performs very few implicit conversions:</p>
 <h3 id="int-to-float-promotion"><a class="header" href="#int-to-float-promotion">Int-to-Float Promotion</a></h3>
 <p>When an arithmetic operator has one <code>Int</code> operand and one <code>Float</code> operand, the integer is implicitly promoted to a float. The result is a <code>Float</code>:</p>
-<pre><code class="language-forge">say 5 + 2.0    // 7.0 (Int promoted to Float)
-say 10 / 3.0   // 3.3333333333333335
+<pre><code class="language-forge">println(5 + 2.0)    // 7.0 (Int promoted to Float)
+println(10 / 3.0)   // 3.3333333333333335
 </code></pre>
 <h3 id="string-interpolation-1"><a class="header" href="#string-interpolation-1">String Interpolation</a></h3>
 <p>Inside string interpolation (<code>{expr}</code>), the expression result is implicitly converted to a string using the same logic as <code>str()</code>:</p>
 <pre><code class="language-forge">let n = 42
-say "The answer is {n}"  // "The answer is 42"
+println("The answer is {n}")  // "The answer is 42"
 </code></pre>
 <h3 id="truthiness-2"><a class="header" href="#truthiness-2">Truthiness</a></h3>
 <p>When a value is used in a boolean context (e.g., <code>if</code> condition), it is evaluated for truthiness (see <a href="#types">Types</a>). This is not a type conversion — the value itself is not changed. It is a contextual interpretation.</p>
 <h2 id="no-other-implicit-coercion"><a class="header" href="#no-other-implicit-coercion">No Other Implicit Coercion</a></h2>
 <p>Operations between incompatible types (e.g., adding a string and an integer) produce a runtime error. Explicit conversion is required:</p>
 <pre><code class="language-forge">// Error: cannot add String and Int
-// say "age: " + 30
+// println("age: " + 30)
 
 // Correct: convert explicitly
-say "age: " + str(30)
+println("age: " + str(30))
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="expressions"><a class="header" href="#expressions">Expressions</a></h1>
@@ -2132,7 +2132,7 @@ say "age: " + str(30)
 <h3 id="identifier-expressions"><a class="header" href="#identifier-expressions">Identifier Expressions</a></h3>
 <p>An identifier evaluates to the value bound to that name in the current scope.</p>
 <pre><code class="language-forge">let x = 10
-say x       // evaluates to 10
+println(x)       // evaluates to 10
 </code></pre>
 <p>If the identifier is not in scope, evaluation produces a runtime error.</p>
 <h3 id="arithmetic-expressions"><a class="header" href="#arithmetic-expressions">Arithmetic Expressions</a></h3>
@@ -2144,32 +2144,32 @@ say x       // evaluates to 10
 <h3 id="field-access-expressions"><a class="header" href="#field-access-expressions">Field Access Expressions</a></h3>
 <p>Dot notation accesses fields on objects and struct instances. Embedded fields are resolved through delegation.</p>
 <pre><code class="language-forge">let user = { name: "Alice", age: 30 }
-say user.name   // "Alice"
+println(user.name)   // "Alice"
 </code></pre>
 <p>See <a href="#field-access-2">Field Access</a>.</p>
 <h3 id="index-expressions"><a class="header" href="#index-expressions">Index Expressions</a></h3>
 <p>Bracket notation accesses elements by position in arrays or by key in objects.</p>
 <pre><code class="language-forge">let items = [10, 20, 30]
-say items[0]    // 10
+println(items[0])    // 10
 
 let obj = { x: 1 }
-say obj["x"]    // 1
+println(obj["x"])    // 1
 </code></pre>
 <h3 id="method-call-expressions"><a class="header" href="#method-call-expressions">Method Call Expressions</a></h3>
 <p>Method calls use dot notation followed by a function call. Forge resolves methods through a multi-step dispatch chain: object fields, type method tables, embedded field delegation, then known built-in methods.</p>
 <pre><code class="language-forge">let names = ["Charlie", "Alice", "Bob"]
-say names.sort()    // ["Alice", "Bob", "Charlie"]
+println(names.sort())    // ["Alice", "Bob", "Charlie"]
 </code></pre>
 <p>See <a href="#method-calls">Method Calls</a>.</p>
 <h3 id="function-call-expressions"><a class="header" href="#function-call-expressions">Function Call Expressions</a></h3>
 <p>A function call evaluates a callable expression and applies it to a list of argument expressions.</p>
 <pre><code class="language-forge">fn square(n) { n * n }
-say square(5)   // 25
+println(square(5))   // 25
 </code></pre>
 <h3 id="closures-and-lambdas"><a class="header" href="#closures-and-lambdas">Closures and Lambdas</a></h3>
 <p>Anonymous functions that capture their enclosing environment.</p>
 <pre><code class="language-forge">let double = fn(x) { x * 2 }
-say double(5)   // 10
+println(double(5))   // 10
 </code></pre>
 <p>See <a href="#closures-and-lambdas-1">Closures and Lambdas</a>.</p>
 <h3 id="when-guard-expressions"><a class="header" href="#when-guard-expressions">When Guard Expressions</a></h3>
@@ -2184,16 +2184,16 @@ say double(5)   // 10
 <h3 id="match-expressions"><a class="header" href="#match-expressions">Match Expressions</a></h3>
 <p>Structural pattern matching with destructuring of algebraic data types.</p>
 <pre><code class="language-forge">match shape {
-    Circle(r) =&gt; say "radius: {r}",
-    Rect(w, h) =&gt; say "area: {w * h}",
-    _ =&gt; say "unknown"
+    Circle(r) =&gt; println("radius: {r}",)
+    Rect(w, h) =&gt; println("area: {w * h}",)
+    _ =&gt; println("unknown")
 }
 </code></pre>
 <p>See <a href="#match-expressions-1">Match Expressions</a>.</p>
 <h3 id="string-interpolation-expressions"><a class="header" href="#string-interpolation-expressions">String Interpolation Expressions</a></h3>
 <p>Double-quoted strings with embedded expressions in <code>{...}</code> delimiters.</p>
 <pre><code class="language-forge">let name = "world"
-say "hello, {name}!"   // "hello, world!"
+println("hello, {name}!")   // "hello, world!"
 </code></pre>
 <p>See <a href="#string-interpolation-2">String Interpolation</a>.</p>
 <h3 id="pipeline-expressions"><a class="header" href="#pipeline-expressions">Pipeline Expressions</a></h3>
@@ -2266,9 +2266,9 @@ let e = 10 % 3      // 1
 </code></pre>
 <h3 id="integer-division"><a class="header" href="#integer-division">Integer Division</a></h3>
 <p>Integer division truncates toward zero. The result is always an integer when both operands are integers.</p>
-<pre><code class="language-forge">say 7 / 2       // 3
-say -7 / 2      // -3
-say 7 / -2      // -3
+<pre><code class="language-forge">println(7 / 2)       // 3
+println(-7 / 2)      // -3
+println(7 / -2)      // -3
 </code></pre>
 <h2 id="float-arithmetic"><a class="header" href="#float-arithmetic">Float Arithmetic</a></h2>
 <p>Float arithmetic uses 64-bit IEEE 754 double-precision floating-point numbers (<code>f64</code>).</p>
@@ -2278,23 +2278,23 @@ let c = 2.5 % 1.0      // 0.5
 </code></pre>
 <h2 id="mixed-arithmetic"><a class="header" href="#mixed-arithmetic">Mixed Arithmetic</a></h2>
 <p>When one operand is <code>int</code> and the other is <code>float</code>, the integer is promoted to a float before the operation. The result is always <code>float</code>.</p>
-<pre><code class="language-forge">say 5 + 2.0      // 7.0
-say 10 / 3.0     // 3.3333333333333335
-say 3 * 1.5      // 4.5
+<pre><code class="language-forge">println(5 + 2.0)      // 7.0
+println(10 / 3.0)     // 3.3333333333333335
+println(3 * 1.5)      // 4.5
 </code></pre>
 <h2 id="string-concatenation"><a class="header" href="#string-concatenation">String Concatenation</a></h2>
 <p>The <code>+</code> operator concatenates two strings. If one operand is a string and the other is not, the non-string operand is converted to its string representation.</p>
-<pre><code class="language-forge">say "hello" + " " + "world"    // "hello world"
-say "count: " + str(42)        // "count: 42"
+<pre><code class="language-forge">println("hello" + " " + "world")    // "hello world"
+println("count: " + str(42))        // "count: 42"
 </code></pre>
 <p>For embedding expressions in strings, prefer <a href="#string-interpolation-2">string interpolation</a>:</p>
-<pre><code class="language-forge">say "count: {42}"              // "count: 42"
+<pre><code class="language-forge">println("count: {42}")              // "count: 42"
 </code></pre>
 <h2 id="unary-negation"><a class="header" href="#unary-negation">Unary Negation</a></h2>
 <p>The <code>-</code> prefix operator negates a numeric value.</p>
 <pre><code class="language-forge">let x = 5
-say -x          // -5
-say -3.14       // -3.14
+println(-x)          // -5
+println(-3.14)       // -3.14
 </code></pre>
 <h2 id="operator-precedence-1"><a class="header" href="#operator-precedence-1">Operator Precedence</a></h2>
 <p>Arithmetic operators follow standard mathematical precedence:</p>
@@ -2304,13 +2304,13 @@ say -3.14       // -3.14
 <li><code>+</code>, <code>-</code> (lowest among arithmetic)</li>
 </ol>
 <p>Parentheses override precedence:</p>
-<pre><code class="language-forge">say 2 + 3 * 4       // 14
-say (2 + 3) * 4     // 20
+<pre><code class="language-forge">println(2 + 3 * 4)       // 14
+println((2 + 3) * 4)     // 20
 </code></pre>
 <p>See the <a href="#operator-precedence-3">Operator Precedence</a> appendix for the full precedence table including all operator categories.</p>
 <h2 id="division-by-zero"><a class="header" href="#division-by-zero">Division by Zero</a></h2>
 <p>Dividing by zero produces a runtime error:</p>
-<pre><code class="language-forge">say 10 / 0      // runtime error: division by zero
+<pre><code class="language-forge">println(10 / 0)      // runtime error: division by zero
 </code></pre>
 <p>Float division by zero follows IEEE 754 rules and may produce infinity or NaN.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -2334,33 +2334,33 @@ say (2 + 3) * 4     // 20
 </div>
 <h3 id="equality"><a class="header" href="#equality">Equality</a></h3>
 <p>The <code>==</code> operator tests structural equality. Two values are equal if they have the same type and the same content.</p>
-<pre><code class="language-forge">say 1 == 1              // true
-say "abc" == "abc"      // true
-say [1, 2] == [1, 2]   // true
-say null == null        // true
-say 1 == 1.0            // true (numeric promotion)
-say 1 == "1"            // false (different types)
+<pre><code class="language-forge">println(1 == 1)              // true
+println("abc" == "abc")      // true
+println([1, 2] == [1, 2])   // true
+println(null == null)        // true
+println(1 == 1.0)            // true (numeric promotion)
+println(1 == "1")            // false (different types)
 </code></pre>
 <h3 id="numeric-comparison"><a class="header" href="#numeric-comparison">Numeric Comparison</a></h3>
 <p>Integers and floats can be compared directly. When comparing an <code>int</code> with a <code>float</code>, the integer is promoted to float.</p>
-<pre><code class="language-forge">say 3 &lt; 5           // true
-say 3.14 &gt; 2.71     // true
-say 10 &gt;= 10        // true
-say 5 &lt;= 3          // false
-say 1 &lt; 2.5         // true (int promoted to float)
+<pre><code class="language-forge">println(3 &lt; 5)           // true
+println(3.14 &gt; 2.71)     // true
+println(10 &gt;= 10)        // true
+println(5 &lt;= 3)          // false
+println(1 &lt; 2.5)         // true (int promoted to float)
 </code></pre>
 <h3 id="string-comparison-1"><a class="header" href="#string-comparison-1">String Comparison</a></h3>
 <p>Strings are compared lexicographically (by Unicode code points).</p>
-<pre><code class="language-forge">say "apple" &lt; "banana"      // true
-say "abc" == "abc"          // true
-say "a" &lt; "b"               // true
+<pre><code class="language-forge">println("apple" &lt; "banana")      // true
+println("abc" == "abc")          // true
+println("a" &lt; "b")               // true
 </code></pre>
 <h3 id="null-comparison"><a class="header" href="#null-comparison">Null Comparison</a></h3>
 <p>Only <code>null</code> is equal to <code>null</code>. Comparing <code>null</code> with any other value using <code>==</code> yields <code>false</code>.</p>
-<pre><code class="language-forge">say null == null        // true
-say null == 0           // false
-say null == ""          // false
-say null == false       // false
+<pre><code class="language-forge">println(null == null)        // true
+println(null == 0)           // false
+println(null == "")          // false
+println(null == false)       // false
 </code></pre>
 <h2 id="logical-operators-1"><a class="header" href="#logical-operators-1">Logical Operators</a></h2>
 <p>Forge supports two syntactic forms for each logical operator. Both forms are equivalent.</p>
@@ -2378,22 +2378,22 @@ say null == false       // false
 </div>
 <h3 id="logical-and"><a class="header" href="#logical-and">Logical AND</a></h3>
 <p>Returns <code>true</code> if both operands are truthy. Uses short-circuit evaluation: if the left operand is falsy, the right operand is not evaluated.</p>
-<pre><code class="language-forge">say true and true       // true
-say true and false      // false
-say false and true      // false (right side not evaluated)
+<pre><code class="language-forge">println(true and true)       // true
+println(true and false)      // false
+println(false and true)      // false (right side not evaluated)
 </code></pre>
 <h3 id="logical-or"><a class="header" href="#logical-or">Logical OR</a></h3>
 <p>Returns <code>true</code> if either operand is truthy. Uses short-circuit evaluation: if the left operand is truthy, the right operand is not evaluated.</p>
-<pre><code class="language-forge">say false or true       // true
-say true or false       // true (right side not evaluated)
-say false or false      // false
+<pre><code class="language-forge">println(false or true)       // true
+println(true or false)       // true (right side not evaluated)
+println(false or false)      // false
 </code></pre>
 <h3 id="logical-not"><a class="header" href="#logical-not">Logical NOT</a></h3>
 <p>Returns the boolean negation of the operand. Applies truthiness rules.</p>
-<pre><code class="language-forge">say not true        // false
-say not false       // true
-say !null           // true
-say not 0           // false (0 is truthy in Forge)
+<pre><code class="language-forge">println(not true)        // false
+println(not false)       // true
+println(!null)           // true
+println(not 0)           // false (0 is truthy in Forge)
 </code></pre>
 <h2 id="short-circuit-evaluation"><a class="header" href="#short-circuit-evaluation">Short-Circuit Evaluation</a></h2>
 <p>Short-circuit evaluation means the right operand of <code>and</code>/<code>&amp;&amp;</code> or <code>or</code>/<code>||</code> is only evaluated when necessary.</p>
@@ -2430,17 +2430,17 @@ x != null and x.name == "Alice"
 <li><code>{}</code> (empty object)</li>
 </ul>
 <pre><code class="language-forge">if 0 {
-    say "zero is truthy"    // this executes
+    println("zero is truthy")    // this executes
 }
 
 if "" {
-    say "empty string is truthy"    // this executes
+    println("empty string is truthy")    // this executes
 }
 
 if null {
-    say "unreachable"
+    println("unreachable")
 } otherwise {
-    say "null is falsy"     // this executes
+    println("null is falsy")     // this executes
 }
 </code></pre>
 <h2 id="operator-precedence-2"><a class="header" href="#operator-precedence-2">Operator Precedence</a></h2>
@@ -2452,8 +2452,8 @@ if null {
 <li><code>and</code> / <code>&amp;&amp;</code></li>
 <li><code>or</code> / <code>||</code></li>
 </ol>
-<pre><code class="language-forge">say true or false and false     // true (and binds tighter than or)
-say not false and true          // true (not binds tightest)
+<pre><code class="language-forge">println(true or false and false)     // true (and binds tighter than or)
+println(not false and true)          // true (not binds tightest)
 </code></pre>
 <p>See the <a href="#operator-precedence-3">Operator Precedence</a> appendix for the full table.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -2465,18 +2465,18 @@ say not false and true          // true (not binds tightest)
 <p>Any valid Forge expression may appear between the braces.</p>
 <h2 id="basic-usage"><a class="header" href="#basic-usage">Basic Usage</a></h2>
 <pre><code class="language-forge">let name = "Forge"
-say "Hello, {name}!"           // "Hello, Forge!"
+println("Hello, {name}!")           // "Hello, Forge!"
 
 let x = 10
 let y = 20
-say "{x} + {y} = {x + y}"     // "10 + 20 = 30"
+println("{x} + {y} = {x + y}")     // "10 + 20 = 30"
 </code></pre>
 <h2 id="arbitrary-expressions"><a class="header" href="#arbitrary-expressions">Arbitrary Expressions</a></h2>
 <p>The interpolated expression is not limited to identifiers. Any expression that produces a value is permitted, including function calls, arithmetic, method calls, and field access.</p>
-<pre><code class="language-forge">say "length: {len([1, 2, 3])}"             // "length: 3"
-say "upper: {"hello".upper()}"             // "upper: HELLO"
-say "sum: {1 + 2 + 3}"                     // "sum: 6"
-say "type: {typeof(42)}"                    // "type: int"
+<pre><code class="language-forge">println("length: {len([1, 2, 3])}")             // "length: 3"
+println("upper: {"hello".upper()}")             // "upper: HELLO"
+println("sum: {1 + 2 + 3}")                     // "sum: 6"
+println("type: {typeof(42)}")                    // "type: int"
 </code></pre>
 <h2 id="value-conversion"><a class="header" href="#value-conversion">Value Conversion</a></h2>
 <p>Interpolated values are converted to their string representation using the same rules as the <code>str()</code> builtin:</p>
@@ -2513,17 +2513,17 @@ say "type: {typeof(42)}"                    // "type: int"
 </table>
 </div>
 <p>To include a literal <code>{</code> character without triggering interpolation, escape it:</p>
-<pre><code class="language-forge">say "use \{braces\} for interpolation"
+<pre><code class="language-forge">println("use \{braces\} for interpolation")
 // Output: use {braces} for interpolation
 </code></pre>
 <h2 id="nesting"><a class="header" href="#nesting">Nesting</a></h2>
 <p>Interpolated expressions may themselves contain string literals with interpolation, though this is discouraged for readability:</p>
 <pre><code class="language-forge">let items = ["a", "b", "c"]
-say "result: {join(items, ", ")}"
+println("result: {join(items, ", ")}")
 </code></pre>
 <h2 id="non-interpolated-strings"><a class="header" href="#non-interpolated-strings">Non-Interpolated Strings</a></h2>
 <p>Single-quoted strings do not support interpolation. Use single quotes when the string contains braces that should be treated literally:</p>
-<pre><code class="language-forge">say 'no {interpolation} here'
+<pre><code class="language-forge">println('no {interpolation} here')
 // Output: no {interpolation} here
 </code></pre>
 <h2 id="empty-interpolation"><a class="header" href="#empty-interpolation">Empty Interpolation</a></h2>
@@ -2540,19 +2540,19 @@ say "result: {join(items, ", ")}"
 <h2 id="object-field-access"><a class="header" href="#object-field-access">Object Field Access</a></h2>
 <p>Objects are unordered collections of key-value pairs. Dot notation retrieves a value by key.</p>
 <pre><code class="language-forge">let user = { name: "Alice", age: 30 }
-say user.name       // "Alice"
-say user.age        // 30
+println(user.name)       // "Alice"
+println(user.age)        // 30
 </code></pre>
 <p>If the field does not exist on the object, a runtime error is produced:</p>
 <pre><code class="language-forge">let user = { name: "Alice" }
-say user.email      // runtime error: no field 'email' on object
+println(user.email)      // runtime error: no field 'email' on object
 </code></pre>
 <h2 id="struct-field-access"><a class="header" href="#struct-field-access">Struct Field Access</a></h2>
 <p>Struct instances (created from <code>thing</code>/<code>struct</code> definitions) are objects with a <code>__type__</code> field. Field access works identically.</p>
 <pre><code class="language-forge">thing Point { x: int, y: int }
 let p = Point { x: 10, y: 20 }
-say p.x     // 10
-say p.y     // 20
+println(p.x)     // 10
+println(p.y)     // 20
 </code></pre>
 <h2 id="embedded-field-delegation"><a class="header" href="#embedded-field-delegation">Embedded Field Delegation</a></h2>
 <p>When a struct uses <code>has</code> to embed another type, field access delegates to the embedded field if the field is not found directly on the outer object.</p>
@@ -2563,8 +2563,8 @@ thing Extended {
 }
 
 let e = Extended { base: Base { id: 1 }, name: "test" }
-say e.name      // "test" (direct)
-say e.id        // 1 (delegated to e.base.id)
+println(e.name)      // "test" (direct)
+println(e.id)        // 1 (delegated to e.base.id)
 </code></pre>
 <h3 id="resolution-order"><a class="header" href="#resolution-order">Resolution Order</a></h3>
 <p>Field access resolves in this order:</p>
@@ -2581,8 +2581,8 @@ say e.id        // 1 (delegated to e.base.id)
         port: 8080
     }
 }
-say config.server.host      // "localhost"
-say config.server.port      // 8080
+println(config.server.host)      // "localhost"
+println(config.server.port)      // 8080
 </code></pre>
 <h2 id="built-in-field-access-on-primitives"><a class="header" href="#built-in-field-access-on-primitives">Built-in Field Access on Primitives</a></h2>
 <p>Certain built-in fields are available on primitive types:</p>
@@ -2601,9 +2601,9 @@ say config.server.port      // 8080
 </table>
 </div>
 <pre><code class="language-forge">let s = "  Hello  "
-say s.len       // 9
-say s.upper     // "  HELLO  "
-say s.trim      // "Hello"
+println(s.len)       // 9
+println(s.upper)     // "  HELLO  "
+println(s.trim)      // "Hello"
 </code></pre>
 <h3 id="arrays"><a class="header" href="#arrays">Arrays</a></h3>
 <div class="table-wrapper">
@@ -2617,13 +2617,13 @@ say s.trim      // "Hello"
 </table>
 </div>
 <pre><code class="language-forge">let items = [1, 2, 3]
-say items.len   // 3
+println(items.len)   // 3
 </code></pre>
 <h2 id="index-based-access"><a class="header" href="#index-based-access">Index-Based Access</a></h2>
 <p>For dynamic key access, use bracket notation instead of dot notation:</p>
 <pre><code class="language-forge">let obj = { name: "Alice" }
 let key = "name"
-say obj[key]        // "Alice"
+println(obj[key])        // "Alice"
 </code></pre>
 <p>Bracket notation works on both objects (with string keys) and arrays (with integer indices).</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -2642,7 +2642,7 @@ say obj[key]        // "Alice"
 <pre><code class="language-forge">let obj = {
     greet: fn(name) { "hello, {name}" }
 }
-say obj.greet("world")      // "hello, world"
+println(obj.greet("world"))      // "hello, world"
 </code></pre>
 <h3 id="2-static-method-lookup"><a class="header" href="#2-static-method-lookup">2. Static Method Lookup</a></h3>
 <p>If the receiver is a struct type reference (not an instance), static methods registered via <code>give</code>/<code>impl</code> blocks are checked.</p>
@@ -2667,7 +2667,7 @@ give Circle {
 }
 
 let c = Circle { radius: 5.0 }
-say c.area()    // 78.53975
+println(c.area())    // 78.53975
 </code></pre>
 <h3 id="4-embedded-field-delegation"><a class="header" href="#4-embedded-field-delegation">4. Embedded Field Delegation</a></h3>
 <p>If the receiver is a typed object and no method is found in step 3, the interpreter checks embedded fields (declared with <code>has</code>). For each embedded field, the interpreter looks up the embedded type’s method table. If a match is found, the embedded sub-object is passed as <code>self</code> instead of the outer object.</p>
@@ -2682,7 +2682,7 @@ thing Pet {
 }
 
 let p = Pet { animal: Animal { name: "Rex" }, owner: "Alice" }
-say p.speak()   // "Rex speaks" (delegated to Animal.speak)
+println(p.speak())   // "Rex speaks" (delegated to Animal.speak)
 </code></pre>
 <h3 id="5-built-in-string-methods"><a class="header" href="#5-built-in-string-methods">5. Built-in String Methods</a></h3>
 <p>Strings have a small set of built-in methods that are resolved directly without going through the method table:</p>
@@ -2700,21 +2700,21 @@ say p.speak()   // "Rex speaks" (delegated to Animal.speak)
 </tbody>
 </table>
 </div>
-<pre><code class="language-forge">say "hello".upper()     // "HELLO"
-say "  hi  ".trim()     // "hi"
-say "abc".chars()       // ["a", "b", "c"]
+<pre><code class="language-forge">println("hello".upper())     // "HELLO"
+println("  hi  ".trim())     // "hi"
+println("abc".chars())       // ["a", "b", "c"]
 </code></pre>
 <h3 id="6-known-built-in-methods"><a class="header" href="#6-known-built-in-methods">6. Known Built-in Methods</a></h3>
 <p>If none of the above steps match, Forge checks a set of known built-in method names. If the method name matches, the call is rewritten as a function call with the receiver prepended to the argument list: <code>obj.method(args)</code> becomes <code>method(obj, args)</code>.</p>
 <p>This allows calling built-in functions with method syntax:</p>
 <pre><code class="language-forge">let nums = [3, 1, 2]
-say nums.sort()             // [1, 2, 3]
-say nums.map(fn(x) { x * 2 })  // [6, 2, 4]
-say nums.filter(fn(x) { x &gt; 1 })   // [3, 2]
+println(nums.sort())             // [1, 2, 3]
+println(nums.map(fn(x) { x * 2 }))  // [6, 2, 4]
+println(nums.filter(fn(x) { x &gt; 1 }))   // [3, 2]
 
 let text = "hello world"
-say text.split(" ")        // ["hello", "world"]
-say text.starts_with("hello")  // true
+println(text.split(" "))        // ["hello", "world"]
+println(text.starts_with("hello"))  // true
 </code></pre>
 <p>The full list of known built-in methods includes: <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>sort</code>, <code>reverse</code>, <code>push</code>, <code>pop</code>, <code>len</code>, <code>contains</code>, <code>keys</code>, <code>values</code>, <code>enumerate</code>, <code>split</code>, <code>join</code>, <code>replace</code>, <code>find</code>, <code>flat_map</code>, <code>has_key</code>, <code>get</code>, <code>pick</code>, <code>omit</code>, <code>merge</code>, <code>entries</code>, <code>from_entries</code>, <code>starts_with</code>, <code>ends_with</code>, <code>upper</code>, <code>lower</code>, <code>trim</code>, <code>substring</code>, <code>index_of</code>, <code>last_index_of</code>, <code>pad_start</code>, <code>pad_end</code>, <code>capitalize</code>, <code>title</code>, <code>repeat_str</code>, <code>count</code>, <code>sum</code>, <code>min_of</code>, <code>max_of</code>, <code>any</code>, <code>all</code>, <code>unique</code>, <code>zip</code>, <code>flatten</code>, <code>group_by</code>, <code>chunk</code>, <code>slice</code>, <code>slugify</code>, <code>snake_case</code>, <code>camel_case</code>, <code>sample</code>, <code>shuffle</code>, <code>partition</code>, <code>diff</code>.</p>
 <h2 id="self-parameter"><a class="header" href="#self-parameter">Self Parameter</a></h2>
@@ -2741,7 +2741,7 @@ give Rect {
 <h2 id="resolution-failure"><a class="header" href="#resolution-failure">Resolution Failure</a></h2>
 <p>If method resolution exhausts all steps without finding a match, a runtime error is produced:</p>
 <pre><code class="language-forge">let x = 42
-say x.nonexistent()     // runtime error: unknown method 'nonexistent'
+println(x.nonexistent())     // runtime error: unknown method 'nonexistent'
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="closures-and-lambdas-1"><a class="header" href="#closures-and-lambdas-1">Closures and Lambdas</a></h1>
@@ -2751,17 +2751,17 @@ say x.nonexistent()     // runtime error: unknown method 'nonexistent'
 </code></pre>
 <p>The keyword <code>fn</code> introduces a closure. Parameters are comma-separated identifiers enclosed in parentheses. The body is a block of statements.</p>
 <pre><code class="language-forge">let double = fn(x) { x * 2 }
-say double(5)       // 10
+println(double(5))       // 10
 </code></pre>
 <h2 id="no-parameter-closures"><a class="header" href="#no-parameter-closures">No-Parameter Closures</a></h2>
 <p>Closures with no parameters use empty parentheses:</p>
 <pre><code class="language-forge">let greet = fn() { "hello" }
-say greet()         // "hello"
+println(greet())         // "hello"
 </code></pre>
 <h2 id="implicit-return"><a class="header" href="#implicit-return">Implicit Return</a></h2>
 <p>The last expression in a closure body is its return value. An explicit <code>return</code> statement is also permitted but rarely needed.</p>
 <pre><code class="language-forge">let add = fn(a, b) { a + b }       // implicit return
-say add(3, 4)                       // 7
+println(add(3, 4))                       // 7
 
 let abs = fn(x) {
     if x &lt; 0 {
@@ -2777,18 +2777,18 @@ let increment = fn() {
     count = count + 1
     count
 }
-say increment()     // 1
-say increment()     // 2
-say count           // 2
+println(increment())     // 1
+println(increment())     // 2
+println(count)           // 2
 </code></pre>
 <h3 id="capture-at-definition-time"><a class="header" href="#capture-at-definition-time">Capture at Definition Time</a></h3>
 <p>The closure captures a reference to the variable’s binding, not its current value. The variable is resolved at the time the closure is called, not when it is defined.</p>
 <pre><code class="language-forge">let mut x = 10
 let get_x = fn() { x }
-say get_x()         // 10
+println(get_x())         // 10
 
 x = 20
-say get_x()         // 20
+println(get_x())         // 20
 </code></pre>
 <h2 id="higher-order-functions"><a class="header" href="#higher-order-functions">Higher-Order Functions</a></h2>
 <p>Closures enable higher-order programming patterns. A higher-order function either takes a function as an argument or returns one.</p>
@@ -2797,13 +2797,13 @@ say get_x()         // 20
 <pre><code class="language-forge">let nums = [1, 2, 3, 4, 5]
 
 let evens = filter(nums, fn(x) { x % 2 == 0 })
-say evens       // [2, 4]
+println(evens)       // [2, 4]
 
 let doubled = map(nums, fn(x) { x * 2 })
-say doubled     // [2, 4, 6, 8, 10]
+println(doubled)     // [2, 4, 6, 8, 10]
 
 let total = reduce(nums, 0, fn(acc, x) { acc + x })
-say total       // 15
+println(total)       // 15
 </code></pre>
 <h3 id="returning-closures"><a class="header" href="#returning-closures">Returning Closures</a></h3>
 <p>Functions can return closures, creating function factories:</p>
@@ -2812,14 +2812,14 @@ say total       // 15
 }
 
 let add5 = make_adder(5)
-say add5(10)    // 15
-say add5(20)    // 25
+println(add5(10))    // 15
+println(add5(20))    // 25
 </code></pre>
 <h2 id="closures-in-method-syntax"><a class="header" href="#closures-in-method-syntax">Closures in Method Syntax</a></h2>
 <p>Closures integrate naturally with method-style calls:</p>
 <pre><code class="language-forge">let names = ["Charlie", "Alice", "Bob"]
 let sorted = names.sort(fn(a, b) { a &lt; b })
-say sorted      // ["Alice", "Bob", "Charlie"]
+println(sorted)      // ["Alice", "Bob", "Charlie"]
 </code></pre>
 <h2 id="multi-statement-bodies"><a class="header" href="#multi-statement-bodies">Multi-Statement Bodies</a></h2>
 <p>Closure bodies can contain multiple statements. The last expression is the return value.</p>
@@ -2828,7 +2828,7 @@ say sorted      // ["Alice", "Bob", "Charlie"]
     let doubled = map(filtered, fn(x) { x * 2 })
     doubled
 }
-say process([-1, 2, -3, 4])    // [4, 8]
+println(process([-1, 2, -3, 4]))    // [4, 8]
 </code></pre>
 <h2 id="closures-vs-named-functions"><a class="header" href="#closures-vs-named-functions">Closures vs Named Functions</a></h2>
 <p>Closures and named functions (<code>fn name(...) { }</code> / <code>define name(...) { }</code>) differ in two ways:</p>
@@ -2843,7 +2843,7 @@ say process([-1, 2, -3, 4])    // [4, 8]
     if n &lt;= 1 { 1 }
     else { n * factorial(n - 1) }
 }
-say factorial(5)    // 120
+println(factorial(5))    // 120
 </code></pre>
 <h2 id="type-annotations-1"><a class="header" href="#type-annotations-1">Type Annotations</a></h2>
 <p>Closures do not currently support parameter or return type annotations. The types of parameters and the return value are inferred at runtime.</p>
@@ -2865,7 +2865,7 @@ say factorial(5)    // 120
     &lt; 65 -&gt; "adult",
     else -&gt; "senior"
 }
-say label
+println(label)
 </code></pre>
 <p>The scrutinee <code>age</code> is evaluated once. Each arm’s operator and value are applied to the scrutinee in order. The first arm whose comparison returns <code>true</code> provides the result.</p>
 <h2 id="comparison-operators-in-arms"><a class="header" href="#comparison-operators-in-arms">Comparison Operators in Arms</a></h2>
@@ -2904,7 +2904,7 @@ say label
 </ol>
 <h2 id="when-as-an-expression"><a class="header" href="#when-as-an-expression">When as an Expression</a></h2>
 <p><code>when</code> produces a value and can be used anywhere an expression is expected:</p>
-<pre><code class="language-forge">say when score {
+<pre><code class="language-forge">println(when score {)
     &gt;= 90 -&gt; "A",
     &gt;= 80 -&gt; "B",
     &gt;= 70 -&gt; "C",
@@ -2921,9 +2921,9 @@ let discount = when items {
 <h2 id="when-as-a-statement"><a class="header" href="#when-as-a-statement">When as a Statement</a></h2>
 <p><code>when</code> can also appear at the statement level:</p>
 <pre><code class="language-forge">when temperature {
-    &gt; 100 -&gt; say "boiling",
-    &lt; 0 -&gt; say "freezing",
-    else -&gt; say "normal"
+    &gt; 100 -&gt; println("boiling",)
+    &lt; 0 -&gt; println("freezing",)
+    else -&gt; println("normal")
 }
 </code></pre>
 <h2 id="arm-result-expressions"><a class="header" href="#arm-result-expressions">Arm Result Expressions</a></h2>
@@ -3175,16 +3175,16 @@ items.push(42)          // method call that appends to `items` in place
 <p>Forge does not require semicolons or other explicit statement terminators. Statements are separated by newlines. Multiple statements may appear on a single line if they are unambiguous to the parser.</p>
 <pre><code class="language-forge">let x = 10
 let y = 20
-say x + y
+println(x + y)
 </code></pre>
 <h2 id="blocks"><a class="header" href="#blocks">Blocks</a></h2>
 <p>A <strong>block</strong> is a sequence of statements enclosed in <code>{</code> and <code>}</code>. Blocks appear as the body of functions, loops, conditionals, and other compound statements. Blocks create a new scope: variables declared inside a block are not visible outside it.</p>
 <pre><code class="language-forge">let x = "outer"
 {
     let x = "inner"
-    say x           // "inner"
+    println(x)           // "inner"
 }
-say x               // "outer"
+println(x)               // "outer"
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="variable-declaration"><a class="header" href="#variable-declaration">Variable Declaration</a></h1>
@@ -3237,35 +3237,35 @@ let result = compute(x, y)
 <h4 id="classic-syntax-2"><a class="header" href="#classic-syntax-2">Classic Syntax</a></h4>
 <pre><code class="language-forge">let person = { name: "Alice", age: 30, city: "NYC" }
 let { name, age } = person
-say name    // "Alice"
-say age     // 30
+println(name)    // "Alice"
+println(age)     // 30
 </code></pre>
 <h4 id="natural-syntax-2"><a class="header" href="#natural-syntax-2">Natural Syntax</a></h4>
 <pre><code class="language-forge">let person = { name: "Alice", age: 30, city: "NYC" }
 unpack { name, age } from person
-say name    // "Alice"
-say age     // 30
+println(name)    // "Alice"
+println(age)     // 30
 </code></pre>
 <p>Object destructuring extracts the named fields from an object and binds them to variables with the same names.</p>
 <h3 id="array-destructuring"><a class="header" href="#array-destructuring">Array Destructuring</a></h3>
 <pre><code class="language-forge">let coords = [10, 20, 30]
 let [x, y, z] = coords
-say x   // 10
-say y   // 20
-say z   // 30
+println(x)   // 10
+println(y)   // 20
+println(z)   // 30
 </code></pre>
 <h4 id="rest-pattern"><a class="header" href="#rest-pattern">Rest Pattern</a></h4>
 <p>Array destructuring supports a rest pattern to capture remaining elements:</p>
 <pre><code class="language-forge">let items = [1, 2, 3, 4, 5]
 let [first, ...rest] = items
-say first   // 1
-say rest    // [2, 3, 4, 5]
+println(first)   // 1
+println(rest)    // [2, 3, 4, 5]
 </code></pre>
 <h2 id="scope-1"><a class="header" href="#scope-1">Scope</a></h2>
 <p>Variables are scoped to the block in which they are declared. A variable declared inside an <code>if</code> body, loop body, or function body is not accessible outside that block.</p>
 <pre><code class="language-forge">if true {
     let x = 42
-    say x       // 42
+    println(x)       // 42
 }
 // x is not accessible here
 </code></pre>
@@ -3273,9 +3273,9 @@ say rest    // [2, 3, 4, 5]
 <pre><code class="language-forge">let x = "outer"
 {
     let x = "inner"
-    say x           // "inner"
+    println(x)           // "inner"
 }
-say x               // "outer"
+println(x)               // "outer"
 </code></pre>
 <h2 id="multiple-declarations"><a class="header" href="#multiple-declarations">Multiple Declarations</a></h2>
 <p>Each <code>let</code>/<code>set</code> statement declares a single binding (or a destructuring pattern). To declare multiple variables, use separate statements:</p>
@@ -3290,12 +3290,12 @@ let z = 3
 <h3 id="classic-syntax-3"><a class="header" href="#classic-syntax-3">Classic Syntax</a></h3>
 <pre><code class="language-forge">let mut x = 10
 x = 20
-say x       // 20
+println(x)       // 20
 </code></pre>
 <h3 id="natural-syntax-3"><a class="header" href="#natural-syntax-3">Natural Syntax</a></h3>
 <pre><code class="language-forge">set mut x to 10
 change x to 20
-say x       // 20
+println(x)       // 20
 </code></pre>
 <p>Both forms evaluate the right-hand expression and store the result in the named variable.</p>
 <h2 id="mutability-requirement"><a class="header" href="#mutability-requirement">Mutability Requirement</a></h2>
@@ -3328,28 +3328,28 @@ count /= 3          // count is 3
 <p>Compound assignment with <code>+=</code> on strings performs concatenation:</p>
 <pre><code class="language-forge">let mut msg = "hello"
 msg += " world"
-say msg     // "hello world"
+println(msg)     // "hello world"
 </code></pre>
 <h2 id="field-assignment"><a class="header" href="#field-assignment">Field Assignment</a></h2>
 <p>Fields on objects and struct instances can be assigned using dot notation:</p>
 <pre><code class="language-forge">let mut user = { name: "Alice", age: 30 }
 user.age = 31
-say user.age    // 31
+println(user.age)    // 31
 </code></pre>
 <p>Nested field assignment is supported:</p>
 <pre><code class="language-forge">let mut config = { server: { port: 8080 } }
 config.server.port = 3000
-say config.server.port  // 3000
+println(config.server.port)  // 3000
 </code></pre>
 <h2 id="index-assignment"><a class="header" href="#index-assignment">Index Assignment</a></h2>
 <p>Array elements and object keys can be assigned using bracket notation:</p>
 <pre><code class="language-forge">let mut items = [10, 20, 30]
 items[1] = 99
-say items       // [10, 99, 30]
+println(items)       // [10, 99, 30]
 
 let mut obj = { a: 1, b: 2 }
 obj["a"] = 100
-say obj.a       // 100
+println(obj.a)       // 100
 </code></pre>
 <h2 id="assignment-is-not-an-expression"><a class="header" href="#assignment-is-not-an-expression">Assignment Is Not an Expression</a></h2>
 <p>In Forge, assignment is a statement, not an expression. Assignment does not produce a value and cannot be used in expression position:</p>
@@ -3370,7 +3370,7 @@ let y = x
 <h2 id="if-statements"><a class="header" href="#if-statements">If Statements</a></h2>
 <p>The <code>if</code> statement executes a block of code when a condition is truthy.</p>
 <pre><code class="language-forge">if temperature &gt; 100 {
-    say "boiling"
+    println("boiling")
 }
 </code></pre>
 <p>The condition is any expression. It is evaluated using Forge’s <a href="#truthiness-rules">truthiness rules</a>: <code>false</code> and <code>null</code> are falsy, everything else is truthy.</p>
@@ -3378,36 +3378,36 @@ let y = x
 <p>An <code>else</code> clause provides an alternative block when the condition is falsy. Forge supports three equivalent keywords for the else clause:</p>
 <h3 id="classic-else"><a class="header" href="#classic-else">Classic: <code>else</code></a></h3>
 <pre><code class="language-forge">if age &gt;= 18 {
-    say "adult"
+    println("adult")
 } else {
-    say "minor"
+    println("minor")
 }
 </code></pre>
 <h3 id="natural-otherwise"><a class="header" href="#natural-otherwise">Natural: <code>otherwise</code></a></h3>
 <pre><code class="language-forge">if age &gt;= 18 {
-    say "adult"
+    println("adult")
 } otherwise {
-    say "minor"
+    println("minor")
 }
 </code></pre>
 <h3 id="casual-nah"><a class="header" href="#casual-nah">Casual: <code>nah</code></a></h3>
 <pre><code class="language-forge">if age &gt;= 18 {
-    say "adult"
+    println("adult")
 } nah {
-    say "minor"
+    println("minor")
 }
 </code></pre>
 <p>All three forms are semantically identical. The else block executes when the condition is falsy.</p>
 <h2 id="if-else-if-chains"><a class="header" href="#if-else-if-chains">If-Else If Chains</a></h2>
 <p>Multiple conditions can be tested in sequence using <code>else if</code> (or <code>otherwise if</code> / <code>nah if</code>):</p>
 <pre><code class="language-forge">if score &gt;= 90 {
-    say "A"
+    println("A")
 } else if score &gt;= 80 {
-    say "B"
+    println("B")
 } else if score &gt;= 70 {
-    say "C"
+    println("C")
 } else {
-    say "F"
+    println("F")
 }
 </code></pre>
 <p>Conditions are tested top to bottom. The first truthy condition’s block is executed. If no condition is truthy and an <code>else</code> clause is present, its block executes.</p>
@@ -3415,19 +3415,19 @@ let y = x
 <p>If statements can be nested arbitrarily:</p>
 <pre><code class="language-forge">if user != null {
     if user.role == "admin" {
-        say "admin access"
+        println("admin access")
     } else {
-        say "regular access"
+        println("regular access")
     }
 } else {
-    say "not logged in"
+    println("not logged in")
 }
 </code></pre>
 <h2 id="block-scoping"><a class="header" href="#block-scoping">Block Scoping</a></h2>
 <p>Variables declared inside an <code>if</code> or <code>else</code> block are scoped to that block:</p>
 <pre><code class="language-forge">if true {
     let msg = "inside"
-    say msg     // "inside"
+    println(msg)     // "inside"
 }
 // msg is not accessible here
 </code></pre>
@@ -3444,23 +3444,23 @@ let label = when age {
 <h2 id="truthiness-in-conditions"><a class="header" href="#truthiness-in-conditions">Truthiness in Conditions</a></h2>
 <p>The condition in an <code>if</code> statement follows Forge’s truthiness rules:</p>
 <pre><code class="language-forge">if 0 {
-    say "zero is truthy"        // this executes
+    println("zero is truthy")        // this executes
 }
 
 if "" {
-    say "empty string is truthy"    // this executes
+    println("empty string is truthy")    // this executes
 }
 
 if null {
-    say "unreachable"
+    println("unreachable")
 } else {
-    say "null is falsy"         // this executes
+    println("null is falsy")         // this executes
 }
 
 if false {
-    say "unreachable"
+    println("unreachable")
 } else {
-    say "false is falsy"        // this executes
+    println("false is falsy")        // this executes
 }
 </code></pre>
 <p>See <a href="#truthiness-rules">Truthiness Rules</a> for the complete specification.</p>
@@ -3471,19 +3471,19 @@ if false {
 <p>The <code>for</code>-<code>in</code> loop iterates over elements of a collection.</p>
 <pre><code class="language-forge">let names = ["Alice", "Bob", "Charlie"]
 for name in names {
-    say "Hello, {name}"
+    println("Hello, {name}")
 }
 </code></pre>
 <h3 id="for-each-variant"><a class="header" href="#for-each-variant">For Each Variant</a></h3>
 <p>The <code>for each</code> form is equivalent to <code>for</code>-<code>in</code>:</p>
 <pre><code class="language-forge">for each name in names {
-    say "Hello, {name}"
+    println("Hello, {name}")
 }
 </code></pre>
 <h3 id="iterating-over-arrays"><a class="header" href="#iterating-over-arrays">Iterating Over Arrays</a></h3>
 <pre><code class="language-forge">let nums = [10, 20, 30]
 for n in nums {
-    say n
+    println(n)
 }
 // Output: 10, 20, 30
 </code></pre>
@@ -3491,21 +3491,21 @@ for n in nums {
 <p>When iterating over an object, the loop variable receives each key:</p>
 <pre><code class="language-forge">let user = { name: "Alice", age: 30 }
 for key in user {
-    say "{key}: {user[key]}"
+    println("{key}: {user[key]}")
 }
 </code></pre>
 <h3 id="iterating-with-index"><a class="header" href="#iterating-with-index">Iterating with Index</a></h3>
 <p>Use <code>enumerate</code> or a two-variable for loop to access both index and value:</p>
 <pre><code class="language-forge">let items = ["a", "b", "c"]
 for i, item in items {
-    say "{i}: {item}"
+    println("{i}: {item}")
 }
 // Output: 0: a, 1: b, 2: c
 </code></pre>
 <h3 id="iterating-over-ranges"><a class="header" href="#iterating-over-ranges">Iterating Over Ranges</a></h3>
 <p>The <code>range</code> function generates a sequence of integers:</p>
 <pre><code class="language-forge">for i in range(0, 5) {
-    say i
+    println(i)
 }
 // Output: 0, 1, 2, 3, 4
 </code></pre>
@@ -3514,7 +3514,7 @@ for i, item in items {
 <p>The <code>while</code> loop executes as long as its condition is truthy.</p>
 <pre><code class="language-forge">let mut count = 0
 while count &lt; 5 {
-    say count
+    println(count)
     count += 1
 }
 // Output: 0, 1, 2, 3, 4
@@ -3527,7 +3527,7 @@ loop {
     if n &gt;= 3 {
         break
     }
-    say n
+    println(n)
     n += 1
 }
 // Output: 0, 1, 2
@@ -3535,7 +3535,7 @@ loop {
 <h2 id="repeat-n-times"><a class="header" href="#repeat-n-times">Repeat N Times</a></h2>
 <p>The <code>repeat</code> loop executes a body a fixed number of times.</p>
 <pre><code class="language-forge">repeat 3 times {
-    say "hello"
+    println("hello")
 }
 // Output: hello, hello, hello
 </code></pre>
@@ -3546,7 +3546,7 @@ loop {
     if i == 5 {
         break
     }
-    say i
+    println(i)
 }
 // Output: 0, 1, 2, 3, 4
 </code></pre>
@@ -3557,7 +3557,7 @@ loop {
     if i == 2 {
         continue
     }
-    say i
+    println(i)
 }
 // Output: 0, 1, 3, 4
 </code></pre>
@@ -3568,7 +3568,7 @@ loop {
         if j == 1 {
             break       // exits inner loop only
         }
-        say "{i},{j}"
+        println("{i},{j}")
     }
 }
 // Output: 0,0  1,0  2,0
@@ -3577,7 +3577,7 @@ loop {
 <p>Variables declared inside a loop body are scoped to each iteration:</p>
 <pre><code class="language-forge">for i in range(0, 3) {
     let msg = "iteration {i}"
-    say msg
+    println(msg)
 }
 // msg is not accessible here
 </code></pre>
@@ -3585,7 +3585,7 @@ loop {
 <h2 id="wait-in-loops"><a class="header" href="#wait-in-loops">Wait in Loops</a></h2>
 <p>The <code>wait</code> statement can be used inside loops to introduce delays:</p>
 <pre><code class="language-forge">repeat 3 times {
-    say "tick"
+    println("tick")
     wait 1 second
 }
 </code></pre>
@@ -3595,12 +3595,12 @@ loop {
 <h2 id="basic-declaration"><a class="header" href="#basic-declaration">Basic Declaration</a></h2>
 <h3 id="classic-syntax-4"><a class="header" href="#classic-syntax-4">Classic Syntax</a></h3>
 <pre><code class="language-forge">fn greet(name) {
-    say "Hello, {name}!"
+    println("Hello, {name}!")
 }
 </code></pre>
 <h3 id="natural-syntax-4"><a class="header" href="#natural-syntax-4">Natural Syntax</a></h3>
 <pre><code class="language-forge">define greet(name) {
-    say "Hello, {name}!"
+    println("Hello, {name}!")
 }
 </code></pre>
 <p>Both forms are semantically identical. The function is bound to the given name in the current scope.</p>
@@ -3609,19 +3609,19 @@ loop {
 <pre><code class="language-forge">fn add(a, b) {
     a + b
 }
-say add(3, 4)   // 7
+println(add(3, 4))   // 7
 </code></pre>
 <h3 id="no-parameters"><a class="header" href="#no-parameters">No Parameters</a></h3>
 <p>Functions with no parameters use empty parentheses:</p>
 <pre><code class="language-forge">fn hello() {
-    say "hello"
+    println("hello")
 }
 hello()
 </code></pre>
 <h3 id="default-parameters"><a class="header" href="#default-parameters">Default Parameters</a></h3>
 <p>Parameters can have default values. Default values are used when the caller does not provide an argument for that position.</p>
 <pre><code class="language-forge">fn greet(name, greeting = "Hello") {
-    say "{greeting}, {name}!"
+    println("{greeting}, {name}!")
 }
 greet("Alice")              // "Hello, Alice!"
 greet("Bob", "Hi")          // "Hi, Bob!"
@@ -3632,7 +3632,7 @@ greet("Bob", "Hi")          // "Hi, Bob!"
 <pre><code class="language-forge">fn sum_all(numbers) {
     reduce(numbers, 0, fn(acc, n) { acc + n })
 }
-say sum_all([1, 2, 3, 4])  // 10
+println(sum_all([1, 2, 3, 4]))  // 10
 </code></pre>
 <h2 id="return-type-annotation"><a class="header" href="#return-type-annotation">Return Type Annotation</a></h2>
 <p>An optional return type annotation may follow the parameter list:</p>
@@ -3647,7 +3647,7 @@ say sum_all([1, 2, 3, 4])  // 10
 <pre><code class="language-forge">fn double(x) {
     x * 2
 }
-say double(5)   // 10
+println(double(5))   // 10
 </code></pre>
 <h3 id="explicit-return"><a class="header" href="#explicit-return">Explicit Return</a></h3>
 <p>The <code>return</code> keyword exits the function immediately with a value:</p>
@@ -3663,7 +3663,7 @@ say double(5)   // 10
     if x &lt;= 0 {
         return
     }
-    say "positive: {x}"
+    println("positive: {x}")
 }
 </code></pre>
 <p>See <a href="#return-break-continue">Return, Break, Continue</a> for details.</p>
@@ -3674,7 +3674,7 @@ say double(5)   // 10
 fn scale(x) {
     x * multiplier      // accesses 'multiplier' from outer scope
 }
-say scale(5)    // 50
+println(scale(5))    // 50
 </code></pre>
 <h2 id="recursion"><a class="header" href="#recursion">Recursion</a></h2>
 <p>Functions can call themselves recursively:</p>
@@ -3682,13 +3682,13 @@ say scale(5)    // 50
     if n &lt;= 1 { return 1 }
     n * factorial(n - 1)
 }
-say factorial(5)    // 120
+println(factorial(5))    // 120
 </code></pre>
 <pre><code class="language-forge">fn fib(n) {
     if n &lt;= 1 { return n }
     fib(n - 1) + fib(n - 2)
 }
-say fib(10)     // 55
+println(fib(10))     // 55
 </code></pre>
 <h2 id="async-functions-1"><a class="header" href="#async-functions-1">Async Functions</a></h2>
 <p>Async functions are declared with <code>async fn</code> (classic) or <code>forge</code> (natural):</p>
@@ -3708,7 +3708,7 @@ forge fetch_data(url) {
 <p>Functions can be declared inside other functions:</p>
 <pre><code class="language-forge">fn outer() {
     fn inner() {
-        say "inside"
+        println("inside")
     }
     inner()
 }
@@ -3721,8 +3721,8 @@ outer()     // "inside"
 fn sub(a, b) { a - b }
 
 let ops = [add, sub]
-say ops[0](10, 3)   // 13
-say ops[1](10, 3)   // 7
+println(ops[0](10, 3))   // 13
+println(ops[1](10, 3))   // 7
 </code></pre>
 <h2 id="parameter-type-annotations"><a class="header" href="#parameter-type-annotations">Parameter Type Annotations</a></h2>
 <p>Parameters can include optional type annotations:</p>
@@ -3740,7 +3740,7 @@ say ops[1](10, 3)   // 7
 <pre><code class="language-forge">fn square(x) {
     return x * x
 }
-say square(5)   // 25
+println(square(5))   // 25
 </code></pre>
 <h3 id="return-without-a-value"><a class="header" href="#return-without-a-value">Return without a Value</a></h3>
 <p>A bare <code>return</code> returns <code>null</code> from the function:</p>
@@ -3748,7 +3748,7 @@ say square(5)   // 25
     if x &lt;= 0 {
         return          // returns null
     }
-    say "value: {x}"
+    println("value: {x}")
 }
 </code></pre>
 <h3 id="implicit-return-2"><a class="header" href="#implicit-return-2">Implicit Return</a></h3>
@@ -3756,7 +3756,7 @@ say square(5)   // 25
 <pre><code class="language-forge">fn double(x) {
     x * 2           // implicit return
 }
-say double(5)   // 10
+println(double(5))   // 10
 </code></pre>
 <p>When using <code>if</code>-<code>else</code> as the last statement, the last expression in the executed branch becomes the return value:</p>
 <pre><code class="language-forge">fn abs(x) {
@@ -3766,7 +3766,7 @@ say double(5)   // 10
         x
     }
 }
-say abs(-3)     // 3
+println(abs(-3))     // 3
 </code></pre>
 <h3 id="return-in-nested-blocks"><a class="header" href="#return-in-nested-blocks">Return in Nested Blocks</a></h3>
 <p><code>return</code> exits the enclosing <strong>function</strong>, not just the current block:</p>
@@ -3778,7 +3778,7 @@ say abs(-3)     // 3
     }
     null
 }
-say find_first_negative([1, 2, -3, 4])  // -3
+println(find_first_negative([1, 2, -3, 4]))  // -3
 </code></pre>
 <h3 id="return-from-closures"><a class="header" href="#return-from-closures">Return from Closures</a></h3>
 <p>A <code>return</code> inside a closure exits the <strong>closure</strong>, not the outer function:</p>
@@ -3791,7 +3791,7 @@ say find_first_negative([1, 2, -3, 4])  // -3
     })
     results
 }
-say process([1, -2, 3])    // [2, 0, 6]
+println(process([1, -2, 3]))    // [2, 0, 6]
 </code></pre>
 <h2 id="break-1"><a class="header" href="#break-1">Break</a></h2>
 <p>The <code>break</code> statement exits the innermost enclosing loop immediately. Execution continues with the first statement after the loop.</p>
@@ -3800,10 +3800,10 @@ say process([1, -2, 3])    // [2, 0, 6]
     if i &gt;= 5 {
         break
     }
-    say i
+    println(i)
 }
 // Output: 0, 1, 2, 3, 4
-say "done"
+println("done")
 </code></pre>
 <h3 id="break-in-while-loops"><a class="header" href="#break-in-while-loops">Break in While Loops</a></h3>
 <pre><code class="language-forge">let mut n = 0
@@ -3811,7 +3811,7 @@ while true {
     if n &gt;= 3 {
         break
     }
-    say n
+    println(n)
     n += 1
 }
 // Output: 0, 1, 2
@@ -3825,7 +3825,7 @@ loop {
         break
     }
 }
-say count   // 6
+println(count)   // 6
 </code></pre>
 <h3 id="break-in-nested-loops"><a class="header" href="#break-in-nested-loops">Break in Nested Loops</a></h3>
 <p><code>break</code> only exits the innermost loop:</p>
@@ -3834,7 +3834,7 @@ say count   // 6
         if j &gt;= 2 {
             break       // exits inner loop only
         }
-        say "{i},{j}"
+        println("{i},{j}")
     }
     // continues with next i
 }
@@ -3848,7 +3848,7 @@ say count   // 6
     if i == 2 {
         continue        // skip i == 2
     }
-    say i
+    println(i)
 }
 // Output: 0, 1, 3, 4
 </code></pre>
@@ -3859,7 +3859,7 @@ while i &lt; 5 {
     if i % 2 == 0 {
         continue        // skip even numbers
     }
-    say i
+    println(i)
 }
 // Output: 1, 3, 5
 </code></pre>
@@ -3870,7 +3870,7 @@ while i &lt; 5 {
         if j == 1 {
             continue    // skips j == 1 in inner loop
         }
-        say "{i},{j}"
+        println("{i},{j}")
     }
 }
 // Output: 0,0  0,2  1,0  1,2  2,0  2,2
@@ -3923,8 +3923,8 @@ fn bump() {
 <pre><code class="language-forge">// main.fg
 import { bump } from "counter.fg"
 import { report } from "stats.fg"   // stats.fg also imports counter.fg
-say bump()                          // 1
-say report()                        // sees the same counter
+println(bump())                          // 1
+println(report())                        // sees the same counter
 </code></pre>
 <p>A <code>let</code> binding is copied when it is imported: the importer gets its value at the time of the import. Functions read the module’s current state.</p>
 <pre><code class="language-forge">// utils.fg
@@ -3934,15 +3934,15 @@ let PI = 3.14159
 </code></pre>
 <pre><code class="language-forge">// main.fg
 import "utils.fg"
-say double(5)       // 10
-say triple(5)       // 15
-say PI              // 3.14159
+println(double(5))       // 10
+println(triple(5))       // 15
+println(PI)              // 3.14159
 </code></pre>
 <h2 id="selective-imports"><a class="header" href="#selective-imports">Selective Imports</a></h2>
 <p>To import specific names from a file, list them after the path:</p>
 <pre><code class="language-forge">import { double, PI } from "utils.fg"
-say double(5)       // 10
-say PI              // 3.14159
+println(double(5))       // 10
+println(PI)              // 3.14159
 // triple is NOT imported
 </code></pre>
 <p>Only the listed names are bound in the current scope. A name the module does not define is error <code>E0019</code>.</p>
@@ -3951,8 +3951,8 @@ say PI              // 3.14159
 <pre><code class="language-forge">import { name as user_name } from "user.fg"
 import { name as team_name } from "team.fg"
 import { sqrt as root } from "math"
-say user_name()
-say root(16)        // 4.0
+println(user_name())
+println(root(16))        // 4.0
 </code></pre>
 <p>Only functions and variables can be renamed. Structs, <code>type</code> definitions, their variants and interfaces keep their name — their values, methods and <code>match</code> patterns refer to it — so <code>import { Point as P } from "geometry.fg"</code> is error <code>E0019</code>. <code>as</code> is not available in native imports (<code>import native "lib" as name</code> names the whole library instead).</p>
 <h2 id="namespace-imports"><a class="header" href="#namespace-imports">Namespace Imports</a></h2>
@@ -4014,14 +4014,14 @@ name.</li>
 // Error: 'math' is a built-in module — it's already available. Use it directly: math.function()
 </code></pre>
 <p>Built-in modules are accessed via dot notation:</p>
-<pre><code class="language-forge">say math.sqrt(16)       // 4.0
-say math.pi             // 3.141592653589793
+<pre><code class="language-forge">println(math.sqrt(16))       // 4.0
+println(math.pi)             // 3.141592653589793
 let data = fs.read("file.txt")
 </code></pre>
 <h2 id="module-level-execution"><a class="header" href="#module-level-execution">Module-Level Execution</a></h2>
 <p>When a file is imported, all of its top-level statements execute. This includes not just declarations but also expression statements and side effects:</p>
 <pre><code class="language-forge">// setup.fg
-say "setting up..."         // prints during import
+println("setting up...")         // prints during import
 let config = { debug: true }
 
 fn get_config() { config }
@@ -4029,7 +4029,7 @@ fn get_config() { config }
 <pre><code class="language-forge">// main.fg
 import "setup.fg"           // prints "setting up..."
 let c = get_config()
-say c.debug                 // true
+println(c.debug)                 // true
 </code></pre>
 <h2 id="circular-imports"><a class="header" href="#circular-imports">Circular Imports</a></h2>
 <p>A module that imports itself, directly or through other modules, is error <code>E0019</code> with the chain:</p>
@@ -4163,7 +4163,7 @@ let c = Config { port: 3000 }
 <p>The <code>__type__</code> field is a regular field and can be read like any other:</p>
 <pre><code class="language-forge">thing Dog { name: String }
 let d = Dog { name: "Rex" }
-say d.__type__    // "Dog"
+println(d.__type__)    // "Dog"
 </code></pre>
 <p>Manually setting <code>__type__</code> in the constructor is permitted but will be overwritten by the automatic insertion.</p>
 <h2 id="registration"><a class="header" href="#registration">Registration</a></h2>
@@ -4179,8 +4179,8 @@ say d.__type__    // "Dog"
 <pre><code class="language-forge">thing Person { name: String, age: Int }
 let p = Person { name: "Alice", age: 30 }
 
-say p.name    // "Alice"
-say p.age     // 30
+println(p.name)    // "Alice"
+println(p.age)     // 30
 </code></pre>
 <p>If the field does not exist on the object directly, the runtime checks embedded sub-objects before reporting an error. See <a href="#composition">Composition</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -4207,7 +4207,7 @@ InterfaceName    = Identifier
 
 give Person {
     define greet(it) {
-        say "Hello, I'm " + it.name
+        println("Hello, I'm " + it.name)
     }
 
     define birthday(it) {
@@ -4218,7 +4218,7 @@ give Person {
 <p>Classic syntax:</p>
 <pre><code class="language-forge">impl Person {
     fn greet(it) {
-        say "Hello, I'm " + it.name
+        println("Hello, I'm " + it.name)
     }
 }
 </code></pre>
@@ -4315,7 +4315,7 @@ give Car {
 
 give Car {
     define honk(it) {
-        say "Beep!"
+        println("Beep!")
     }
 }
 
@@ -4351,11 +4351,11 @@ c.honk()     // prints "Beep!"
 <p>Natural (<code>define</code>) and classic (<code>fn</code>) function syntax may be used interchangeably within <code>give</code> and <code>impl</code> blocks:</p>
 <pre><code class="language-forge">give Greeter {
     define hello(it) {
-        say "hi from " + it.name
+        println("hi from " + it.name)
     }
 
     fn goodbye(it) {
-        say "bye from " + it.name
+        println("bye from " + it.name)
     }
 }
 </code></pre>
@@ -4458,7 +4458,7 @@ give Dog the power Speakable {
 
 give Dog the power Trainable {
     define train(it, command) {
-        say it.name + " is learning " + command
+        println(it.name + " is learning " + command)
     }
 
     define obey(it, command) {
@@ -4563,7 +4563,7 @@ thing Car {
 
 give Engine {
     define rev(it) {
-        say "Vroom! " + str(it.horsepower) + "hp"
+        println("Vroom! " + str(it.horsepower) + "hp")
     }
 }
 
@@ -4640,7 +4640,7 @@ satisfies(r, Speakable)    // true
 
 give Printer {
     define print_line(it, text) {
-        say text
+        println(text)
     }
 }
 
@@ -4759,7 +4759,7 @@ thing Widget {
 change counter to 10
 
 let w = Widget {}
-say w.id    // 0, not 10 — default was captured at definition time
+println(w.id)    // 0, not 10 — default was captured at definition time
 </code></pre>
 <p>The default value is the result of evaluating the expression at the point where the struct is defined. Subsequent changes to variables referenced in the default expression do not affect the stored default.</p>
 <h2 id="application-during-construction"><a class="header" href="#application-during-construction">Application During Construction</a></h2>
@@ -4797,7 +4797,7 @@ thing Greeter {
 }
 
 let g = Greeter {}
-say g.greeting    // "Hello, World!"
+println(g.greeting)    // "Hello, World!"
 </code></pre>
 <p>Function calls, arithmetic, string concatenation, and other expressions are all valid defaults.</p>
 <h2 id="storage-1"><a class="header" href="#storage-1">Storage</a></h2>
@@ -4841,7 +4841,7 @@ give Person {
 
     // Instance method — first param IS `it`
     define greet(it) {
-        say "Hello, I'm " + it.name
+        println("Hello, I'm " + it.name)
     }
 }
 </code></pre>
@@ -4899,7 +4899,7 @@ give Color {
 }
 
 let c = Color.red()
-say c.display()    // "rgb(255, 0, 0)"
+println(c.display())    // "rgb(255, 0, 0)"
 </code></pre>
 <h2 id="additive-blocks-1"><a class="header" href="#additive-blocks-1">Additive Blocks</a></h2>
 <p>Like instance methods, static methods from multiple <code>give</code>/<code>impl</code> blocks are additive:</p>
@@ -5157,8 +5157,8 @@ typeof(Err("x"))  // "Result"
 </code></pre>
 <h2 id="display-format"><a class="header" href="#display-format">Display Format</a></h2>
 <p>Results are displayed as <code>Ok(value)</code> or <code>Err(value)</code>:</p>
-<pre><code class="language-forge">say Ok(42)              // Ok(42)
-say Err("not found")    // Err(not found)
+<pre><code class="language-forge">println(Ok(42))              // Ok(42)
+println(Err("not found"))    // Err(not found)
 </code></pre>
 <p>In JSON serialization, Results produce <code>{ "Ok": value }</code> or <code>{ "Err": value }</code>.</p>
 <h2 id="inspection-functions"><a class="header" href="#inspection-functions">Inspection Functions</a></h2>
@@ -5197,8 +5197,8 @@ unwrap_or(None, 0)         // 0
 <pre><code class="language-forge">let result = Ok(42)
 
 match result {
-    Ok(value) -&gt; say "Got: " + str(value),
-    Err(msg) -&gt; say "Error: " + msg
+    Ok(value) -&gt; println("Got: " + str(value),)
+    Err(msg) -&gt; println("Error: " + msg)
 }
 </code></pre>
 <h2 id="results-in-functions"><a class="header" href="#results-in-functions">Results in Functions</a></h2>
@@ -5212,7 +5212,7 @@ match result {
 
 let result = divide(10, 0)
 if is_err(result) {
-    say "Cannot divide: " + unwrap(Err("division by zero"))
+    println("Cannot divide: " + unwrap(Err("division by zero")))
 }
 </code></pre>
 <h2 id="equality-1"><a class="header" href="#equality-1">Equality</a></h2>
@@ -5297,6 +5297,9 @@ let config = read_config()?
 <p>To handle errors at the top level, use <code>is_ok</code>/<code>is_err</code> checks, <code>unwrap_or</code>, or <code>try</code>/<code>catch</code> blocks instead of <code>?</code>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="safe-and-must"><a class="header" href="#safe-and-must">Safe and Must</a></h1>
+<blockquote>
+<p><strong>Edition 2026 only.</strong> <code>safe</code> and <code>must</code> are edition 2026 forms. Edition 2027, the default since Forge 0.12, removed them (<code>try { } catch e { }</code> and <code>unwrap(expr)</code>); run this page’s examples with <code>forge --edition 2026</code>, and see <a href="https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md"><code>docs/editions/2027.md</code></a> for the replacements (<code>forge fix --edition 2027</code> rewrites old code).</p>
+</blockquote>
 <p><code>safe</code> and <code>must</code> provide two ends of the error handling spectrum: <code>safe</code> suppresses errors silently, while <code>must</code> crashes on error with a clear message.</p>
 <h2 id="safe-blocks"><a class="header" href="#safe-blocks">Safe Blocks</a></h2>
 <h3 id="syntax-16"><a class="header" href="#syntax-16">Syntax</a></h3>
@@ -5413,6 +5416,9 @@ apply_config(config)
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="check"><a class="header" href="#check">Check</a></h1>
+<blockquote>
+<p><strong>Edition 2026 only.</strong> The <code>check</code> statement is an edition 2026 form. Edition 2027, the default since Forge 0.12, removed it (<code>assert(condition, message)</code>); run this page’s examples with <code>forge --edition 2026</code>, and see <a href="https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md"><code>docs/editions/2027.md</code></a> for the replacements (<code>forge fix --edition 2027</code> rewrites old code).</p>
+</blockquote>
 <p>The <code>check</code> statement provides declarative validation with clear error messages. It evaluates a condition and raises a runtime error if the check fails.</p>
 <h2 id="syntax-17"><a class="header" href="#syntax-17">Syntax</a></h2>
 <pre><code>CheckStmt     = "check" Expression CheckKind
@@ -5566,7 +5572,7 @@ let result = await handle    // 42
 <h2 id="error-isolation"><a class="header" href="#error-isolation">Error Isolation</a></h2>
 <p>Errors in spawned tasks do not crash the parent task. If a spawned task encounters a runtime error, the error is printed to stderr and the task’s result is <code>null</code>:</p>
 <pre><code class="language-forge">spawn { let x = 1 / 0 }    // prints error to stderr, does not crash parent
-say "still running"          // executes normally
+println("still running")          // executes normally
 </code></pre>
 <h2 id="subsections-4"><a class="header" href="#subsections-4">Subsections</a></h2>
 <p>The following subsections define each concurrency mechanism in detail:</p>
@@ -5681,7 +5687,7 @@ spawn {
 // Consumer
 repeat 5 times {
     let val = receive(ch)
-    say "got: " + str(val)
+    println("got: " + str(val))
 }
 </code></pre>
 <h2 id="fan-out-pattern"><a class="header" href="#fan-out-pattern">Fan-Out Pattern</a></h2>
@@ -5755,9 +5761,9 @@ SpawnExpr = "spawn" Block
 <h2 id="statement-form-fire-and-forget"><a class="header" href="#statement-form-fire-and-forget">Statement Form (Fire-and-Forget)</a></h2>
 <p>When <code>spawn</code> is used as a statement, the block is executed concurrently and its result is discarded:</p>
 <pre><code class="language-forge">spawn {
-    say "running in background"
+    println("running in background")
 }
-say "continues immediately"
+println("continues immediately")
 </code></pre>
 <p>The parent does not wait for the spawned task to complete. The spawned block runs independently.</p>
 <h2 id="expression-form-task-handle"><a class="header" href="#expression-form-task-handle">Expression Form (Task Handle)</a></h2>
@@ -5795,10 +5801,10 @@ let result = await handle    // 42
 </ul>
 <pre><code class="language-forge">let x = 10
 spawn {
-    say x        // 10 — sees parent's x
+    println(x)        // 10 — sees parent's x
     let x = 20   // shadows, does not affect parent
 }
-say x            // 10 — parent's x unchanged
+println(x)            // 10 — parent's x unchanged
 </code></pre>
 <h2 id="return-values-2"><a class="header" href="#return-values-2">Return Values</a></h2>
 <p>The spawned block may use <code>return</code> to provide a result. This value is stored in the task handle’s result slot:</p>
@@ -5824,7 +5830,7 @@ let result = await h    // may be 2 or null depending on block signal
     let x = 1 / 0    // error: division by zero
 }
 // Parent continues normally
-say "still running"
+println("still running")
 </code></pre>
 <p>When the handle is awaited, the result is <code>null</code>:</p>
 <pre><code class="language-forge">let h = spawn {
@@ -5839,7 +5845,7 @@ let b = spawn { return 20 }
 
 let va = await a    // 10
 let vb = await b    // 20
-say va + vb         // 30
+println(va + vb)         // 30
 </code></pre>
 <p>Tasks run concurrently in separate threads. The order of completion is non-deterministic.</p>
 <h2 id="spawn-with-channels"><a class="header" href="#spawn-with-channels">Spawn with Channels</a></h2>
@@ -5959,7 +5965,7 @@ let va = await a    // 10
 let vb = await b    // 20
 let vc = await c    // 30
 
-say va + vb + vc    // 60
+println(va + vb + vc)    // 60
 </code></pre>
 <p>Each <code>await</code> blocks until its specific task completes. Tasks run concurrently, so the total time is approximately the duration of the slowest task, not the sum.</p>
 <h2 id="awaiting-errored-tasks"><a class="header" href="#awaiting-errored-tasks">Awaiting Errored Tasks</a></h2>
@@ -6012,7 +6018,7 @@ let hash = crypto.sha256("hello")
 </code></pre>
 <p>Each module is a first-class object. You can assign it to a variable:</p>
 <pre><code class="language-forge">let m = math
-say m.pi    // 3.141592653589793
+println(m.pi)    // 3.141592653589793
 </code></pre>
 <h2 id="module-index"><a class="header" href="#module-index">Module Index</a></h2>
 <div class="table-wrapper">
@@ -6060,8 +6066,8 @@ say m.pi    // 3.141592653589793
 </tbody>
 </table>
 </div>
-<pre><code class="language-forge">say math.pi    // 3.141592653589793
-say math.e     // 2.718281828459045
+<pre><code class="language-forge">println(math.pi)    // 3.141592653589793
+println(math.e)     // 2.718281828459045
 </code></pre>
 <h2 id="functions"><a class="header" href="#functions">Functions</a></h2>
 <h3 id="mathsqrtn---float"><a class="header" href="#mathsqrtn---float">math.sqrt(n) -&gt; float</a></h3>
@@ -6150,7 +6156,7 @@ math.clamp(15, 0, 10)   // 10
 <h3 id="fsreadpath---string"><a class="header" href="#fsreadpath---string">fs.read(path) -&gt; string</a></h3>
 <p>Reads the entire file at <code>path</code> and returns its contents as a string.</p>
 <pre><code class="language-forge">let content = fs.read("config.txt")
-say content
+println(content)
 </code></pre>
 <h3 id="fswritepath-content---null"><a class="header" href="#fswritepath-content---null">fs.write(path, content) -&gt; null</a></h3>
 <p>Writes <code>content</code> to the file at <code>path</code>, creating or overwriting the file.</p>
@@ -6163,7 +6169,7 @@ say content
 <h3 id="fsexistspath---bool"><a class="header" href="#fsexistspath---bool">fs.exists(path) -&gt; bool</a></h3>
 <p>Returns <code>true</code> if a file or directory exists at <code>path</code>.</p>
 <pre><code class="language-forge">if fs.exists("config.json") {
-    say "Config found"
+    println("Config found")
 }
 </code></pre>
 <h3 id="fslistpath---array"><a class="header" href="#fslistpath---array">fs.list(path) -&gt; array</a></h3>
@@ -6183,7 +6189,7 @@ fs.remove("build/")     // removes directory and all contents
 <h3 id="fscopysource-destination---int"><a class="header" href="#fscopysource-destination---int">fs.copy(source, destination) -&gt; int</a></h3>
 <p>Copies a file from <code>source</code> to <code>destination</code>. Returns the number of bytes copied.</p>
 <pre><code class="language-forge">let bytes = fs.copy("original.txt", "backup.txt")
-say bytes  // e.g. 1024
+println(bytes)  // e.g. 1024
 </code></pre>
 <h3 id="fsrenameold_path-new_path---null"><a class="header" href="#fsrenameold_path-new_path---null">fs.rename(old_path, new_path) -&gt; null</a></h3>
 <p>Renames or moves a file or directory.</p>
@@ -6192,7 +6198,7 @@ say bytes  // e.g. 1024
 <h3 id="fssizepath---int"><a class="header" href="#fssizepath---int">fs.size(path) -&gt; int</a></h3>
 <p>Returns the size of the file at <code>path</code> in bytes.</p>
 <pre><code class="language-forge">let s = fs.size("data.bin")
-say s  // e.g. 4096
+println(s)  // e.g. 4096
 </code></pre>
 <h3 id="fsextpath---string"><a class="header" href="#fsextpath---string">fs.ext(path) -&gt; string</a></h3>
 <p>Returns the file extension without the leading dot. Returns an empty string if none.</p>
@@ -6202,7 +6208,7 @@ fs.ext("Makefile")      // ""
 <h3 id="fsread_jsonpath---any"><a class="header" href="#fsread_jsonpath---any">fs.read_json(path) -&gt; any</a></h3>
 <p>Reads a JSON file and returns the parsed Forge value (object, array, etc.).</p>
 <pre><code class="language-forge">let config = fs.read_json("config.json")
-say config.name
+println(config.name)
 </code></pre>
 <h3 id="fswrite_jsonpath-value---null"><a class="header" href="#fswrite_jsonpath-value---null">fs.write_json(path, value) -&gt; null</a></h3>
 <p>Serializes <code>value</code> as pretty-printed JSON and writes it to <code>path</code>.</p>
@@ -6212,7 +6218,7 @@ fs.write_json("package.json", data)
 <h3 id="fslinespath---array"><a class="header" href="#fslinespath---array">fs.lines(path) -&gt; array</a></h3>
 <p>Reads a file and returns an array of strings, one per line.</p>
 <pre><code class="language-forge">let lines = fs.lines("data.csv")
-say len(lines)  // number of lines
+println(len(lines))  // number of lines
 </code></pre>
 <h3 id="fsdirnamepath---string"><a class="header" href="#fsdirnamepath---string">fs.dirname(path) -&gt; string</a></h3>
 <p>Returns the directory portion of <code>path</code>.</p>
@@ -6239,7 +6245,7 @@ fs.is_file("/tmp")      // false
 <h3 id="fstemp_dir---string"><a class="header" href="#fstemp_dir---string">fs.temp_dir() -&gt; string</a></h3>
 <p>Returns the path to the system temporary directory.</p>
 <pre><code class="language-forge">let tmp = fs.temp_dir()
-say tmp  // e.g. "/tmp"
+println(tmp)  // e.g. "/tmp"
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="crypto"><a class="header" href="#crypto">crypto</a></h1>
@@ -6304,7 +6310,7 @@ db.execute("INSERT INTO users VALUES (2, 'Bob', 'bob@example.com')")
 
 // Parameterized query
 let result = db.query("SELECT * FROM users WHERE id = ?", [1])
-say result[0].name  // "Alice"
+println(result[0].name)  // "Alice"
 </code></pre>
 <h3 id="dbclose---null"><a class="header" href="#dbclose---null">db.close() -&gt; null</a></h3>
 <p>Closes the current database connection.</p>
@@ -6328,10 +6334,10 @@ db.execute("INSERT INTO tasks (title) VALUES (?)", ["Deploy v2"])
 
 // Read
 let all_tasks = db.query("SELECT * FROM tasks")
-say all_tasks
+println(all_tasks)
 
 let pending = db.query("SELECT * FROM tasks WHERE done = ?", [0])
-say len(pending)  // 3
+println(len(pending))  // 3
 
 // Update
 db.execute("UPDATE tasks SET done = ? WHERE id = ?", [1, 1])
@@ -6341,7 +6347,7 @@ db.execute("DELETE FROM tasks WHERE id = ?", [3])
 
 // Verify
 let remaining = db.query("SELECT * FROM tasks")
-say remaining
+println(remaining)
 
 // Close
 db.close()
@@ -6363,13 +6369,13 @@ db.close()
 <p>Executes a SQL SELECT query and returns an array of objects. Each object maps column names to values.</p>
 <pre><code class="language-forge">let users = pg.query("SELECT id, name, email FROM users")
 for user in users {
-    say user.name
+    println(user.name)
 }
 </code></pre>
 <h3 id="pgexecutesql---int"><a class="header" href="#pgexecutesql---int">pg.execute(sql) -&gt; int</a></h3>
 <p>Executes a SQL statement that does not return rows. Returns the number of rows affected.</p>
 <pre><code class="language-forge">let count = pg.execute("UPDATE users SET active = true WHERE last_login &gt; now() - interval '30 days'")
-say count  // number of rows updated
+println(count)  // number of rows updated
 </code></pre>
 <h3 id="pgclose---null"><a class="header" href="#pgclose---null">pg.close() -&gt; null</a></h3>
 <p>Closes the current PostgreSQL connection.</p>
@@ -6389,7 +6395,7 @@ pg.execute("INSERT INTO products (name, price) VALUES ('Gadget', 24.99)")
 
 let products = pg.query("SELECT * FROM products ORDER BY price")
 for p in products {
-    say p.name + " - $" + str(p.price)
+    println(p.name + " - $" + str(p.price))
 }
 
 pg.close()
@@ -6421,7 +6427,7 @@ let users = mysql.query(conn, "SELECT * FROM users")
 // Parameterized query (prevents SQL injection)
 let users = mysql.query(conn, "SELECT * FROM users WHERE age &gt; ? AND city = ?", [21, "Portland"])
 for user in users {
-    say user.name + " (age " + str(user.age) + ")"
+    println(user.name + " (age " + str(user.age) + ")")
 }
 </code></pre>
 <h3 id="mysqlexecuteconn-sql-params---int"><a class="header" href="#mysqlexecuteconn-sql-params---int">mysql.execute(conn, sql, params?) -&gt; int</a></h3>
@@ -6429,7 +6435,7 @@ for user in users {
 <pre><code class="language-forge">mysql.execute(conn, "INSERT INTO users (name, age) VALUES (?, ?)", ["Alice", 30])
 
 let affected = mysql.execute(conn, "UPDATE users SET age = ? WHERE name = ?", [31, "Alice"])
-say affected  // 1
+println(affected)  // 1
 
 mysql.execute(conn, "DELETE FROM users WHERE id = ?", [5])
 </code></pre>
@@ -6457,14 +6463,14 @@ mysql.execute(conn, "INSERT INTO products (name, price) VALUES (?, ?)", ["Gizmo"
 // Query with parameters
 let cheap = mysql.query(conn, "SELECT * FROM products WHERE price &lt; ? ORDER BY price", [20.0])
 for p in cheap {
-    say p.name + " - $" + str(p.price)
+    println(p.name + " - $" + str(p.price))
 }
 // Widget - $9.99
 // Gizmo - $14.50
 
 // Update
 let updated = mysql.execute(conn, "UPDATE products SET price = ? WHERE name = ?", [12.99, "Widget"])
-say "Updated " + str(updated) + " row(s)"
+println("Updated " + str(updated) + " row(s)")
 
 // Clean up
 mysql.execute(conn, "DROP TABLE products")
@@ -6542,22 +6548,22 @@ mysql.close(analytics)
 <h3 id="jwtverifytoken-secret---object"><a class="header" href="#jwtverifytoken-secret---object">jwt.verify(token, secret) -&gt; object</a></h3>
 <p>Verifies the token signature and expiration, then returns the decoded claims as an object. Returns an error if the token is expired, has an invalid signature, or is malformed.</p>
 <pre><code class="language-forge">let claims = jwt.verify(token, "my-secret")
-say claims.user_id  // 123
-say claims.role     // "admin"
+println(claims.user_id)  // 123
+println(claims.role)     // "admin"
 </code></pre>
 <h3 id="jwtdecodetoken---object"><a class="header" href="#jwtdecodetoken---object">jwt.decode(token) -&gt; object</a></h3>
 <p>Decodes the token <strong>without</strong> verifying the signature. Useful for debugging or inspecting tokens in middleware. Returns an object with <code>header</code> and <code>payload</code> fields.</p>
 <pre><code class="language-forge">let decoded = jwt.decode(token)
-say decoded.header.alg      // "HS256"
-say decoded.header.typ      // "JWT"
-say decoded.payload.user_id // 123
+println(decoded.header.alg)      // "HS256"
+println(decoded.header.typ)      // "JWT"
+println(decoded.payload.user_id) // 123
 </code></pre>
 <h3 id="jwtvalidtoken-secret---bool"><a class="header" href="#jwtvalidtoken-secret---bool">jwt.valid(token, secret) -&gt; bool</a></h3>
 <p>Convenience function that returns <code>true</code> if the token is valid, <code>false</code> otherwise. Never throws an error.</p>
 <pre><code class="language-forge">if jwt.valid(token, "secret") {
-    say "Token is valid"
+    println("Token is valid")
 } else {
-    say "Token is invalid or expired"
+    println("Token is invalid or expired")
 }
 </code></pre>
 <h2 id="example-2"><a class="header" href="#example-2">Example</a></h2>
@@ -6573,20 +6579,20 @@ let token = jwt.sign({
     issuer: "forge-app"
 })
 
-say "Token: " + token
+println("Token: " + token)
 
 // Verify and extract claims
 let claims = jwt.verify(token, secret)
-say "User: " + claims.name    // Alice
-say "Role: " + claims.role    // admin
+println("User: " + claims.name)    // Alice
+println("Role: " + claims.role)    // admin
 
 // Decode without verification (for debugging)
 let decoded = jwt.decode(token)
-say "Algorithm: " + decoded.header.alg  // HS256
+println("Algorithm: " + decoded.header.alg)  // HS256
 
 // Quick validity check
-say jwt.valid(token, secret)         // true
-say jwt.valid(token, "wrong-key")    // false
+println(jwt.valid(token, secret))         // true
+println(jwt.valid(token, "wrong-key"))    // false
 </code></pre>
 <h2 id="supported-algorithms"><a class="header" href="#supported-algorithms">Supported Algorithms</a></h2>
 <div class="table-wrapper">
@@ -6621,28 +6627,28 @@ say jwt.valid(token, "wrong-key")    // false
 <h3 id="jsonparsestring---any"><a class="header" href="#jsonparsestring---any">json.parse(string) -&gt; any</a></h3>
 <p>Parses a JSON string and returns the corresponding Forge value. Objects become Forge objects, arrays become Forge arrays, and JSON primitives map to their Forge equivalents.</p>
 <pre><code class="language-forge">let data = json.parse('{"name": "Forge", "version": 3}')
-say data.name     // "Forge"
-say data.version   // 3
+println(data.name)     // "Forge"
+println(data.version)   // 3
 
 let arr = json.parse("[1, 2, 3]")
-say arr[0]  // 1
+println(arr[0])  // 1
 </code></pre>
 <h3 id="jsonstringifyvalue---string"><a class="header" href="#jsonstringifyvalue---string">json.stringify(value) -&gt; string</a></h3>
 <p>Serializes a Forge value into a compact JSON string (no extra whitespace).</p>
 <pre><code class="language-forge">let obj = { name: "Forge", tags: ["fast", "fun"] }
 let s = json.stringify(obj)
-say s  // {"name": "Forge", "tags": ["fast", "fun"]}
+println(s)  // {"name": "Forge", "tags": ["fast", "fun"]}
 </code></pre>
 <h3 id="jsonprettyvalue-indent---string"><a class="header" href="#jsonprettyvalue-indent---string">json.pretty(value, indent?) -&gt; string</a></h3>
 <p>Serializes a Forge value into a pretty-printed JSON string. The optional <code>indent</code> parameter specifies the number of spaces per indentation level (default: 2).</p>
 <pre><code class="language-forge">let obj = { name: "Forge", version: 3 }
-say json.pretty(obj)
+println(json.pretty(obj))
 // {
 //   "name": "Forge",
 //   "version": 3
 // }
 
-say json.pretty(obj, 4)
+println(json.pretty(obj, 4))
 // {
 //     "name": "Forge",
 //     "version": 3
@@ -6695,9 +6701,9 @@ character as <code>\u00XX</code>; every other character is written as is (UTF-8)
 <p>Unquoted fields that are exactly an integer (<code>42</code>, <code>-7</code>), a decimal (<code>3.25</code>) or <code>true</code>/<code>false</code> are converted to <code>int</code>, <code>float</code> or <code>bool</code>; everything else stays a string, so no information is lost: <code>02134</code>, <code>+1</code>, <code>-0</code>, <code>1e5</code>, <code>.5</code>, integers beyond 64 bits and every quoted field are strings.</p>
 <p><code>options</code> is an object: <code>header: false</code> returns each record as an array of fields, <code>types: false</code> keeps every field a string.</p>
 <pre><code class="language-forge">let data = csv.parse("name,age,active\nAlice,30,true\nBob,25,false")
-say data[0].name    // "Alice"
-say data[0].age     // 30
-say data[1].active  // false
+println(data[0].name)    // "Alice"
+println(data[0].age)     // 30
+println(data[1].active)  // false
 </code></pre>
 <h3 id="csvstringifyrows---string"><a class="header" href="#csvstringifyrows---string">csv.stringify(rows) -&gt; string</a></h3>
 <p>Converts an array of objects into a CSV string. Headers are derived from the keys of the first object.</p>
@@ -6706,7 +6712,7 @@ say data[1].active  // false
     { name: "Bob", age: 25 }
 ]
 let output = csv.stringify(rows)
-say output
+println(output)
 // name,age
 // Alice,30
 // Bob,25
@@ -6716,7 +6722,7 @@ say output
 <p>Reads a CSV file from disk and parses it into an array of objects. Equivalent to <code>csv.parse(fs.read(path), options)</code>.</p>
 <pre><code class="language-forge">let users = csv.read("users.csv")
 for user in users {
-    say user.name + ": " + str(user.email)
+    println(user.name + ": " + str(user.email))
 }
 </code></pre>
 <h3 id="csvwritepath-rows---null"><a class="header" href="#csvwritepath-rows---null">csv.write(path, rows) -&gt; null</a></h3>
@@ -6796,10 +6802,10 @@ regex.split("hello   world  foo", "\\s+")
 <h3 id="envgetkey-default---string--null"><a class="header" href="#envgetkey-default---string--null">env.get(key, default?) -&gt; string | null</a></h3>
 <p>Returns the value of the environment variable <code>key</code>. Returns <code>null</code> if the variable is not set, or <code>default</code> if provided.</p>
 <pre><code class="language-forge">let home = env.get("HOME")
-say home  // "/Users/alice"
+println(home)  // "/Users/alice"
 
 let port = env.get("PORT", "8080")
-say port  // "8080" if PORT is not set
+println(port)  // "8080" if PORT is not set
 </code></pre>
 <h3 id="envsetkey-value---null"><a class="header" href="#envsetkey-value---null">env.set(key, value) -&gt; null</a></h3>
 <p>Sets the environment variable <code>key</code> to <code>value</code> for the current process.</p>
@@ -6808,13 +6814,13 @@ say port  // "8080" if PORT is not set
 <h3 id="envhaskey---bool"><a class="header" href="#envhaskey---bool">env.has(key) -&gt; bool</a></h3>
 <p>Returns <code>true</code> if the environment variable <code>key</code> is set.</p>
 <pre><code class="language-forge">if env.has("DATABASE_URL") {
-    say "Database configured"
+    println("Database configured")
 }
 </code></pre>
 <h3 id="envkeys---array"><a class="header" href="#envkeys---array">env.keys() -&gt; array</a></h3>
 <p>Returns an array of all environment variable names.</p>
 <pre><code class="language-forge">let all_keys = env.keys()
-say len(all_keys)
+println(len(all_keys))
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="log"><a class="header" href="#log">log</a></h1>
@@ -6857,14 +6863,14 @@ say len(all_keys)
 <h3 id="termyellowtext---string"><a class="header" href="#termyellowtext---string">term.yellow(text) -&gt; string</a></h3>
 <h3 id="termcyantext---string"><a class="header" href="#termcyantext---string">term.cyan(text) -&gt; string</a></h3>
 <h3 id="termmagentatext---string"><a class="header" href="#termmagentatext---string">term.magenta(text) -&gt; string</a></h3>
-<pre><code class="language-forge">say term.red("Error!")
-say term.green("Success!")
-say term.blue("Info")
+<pre><code class="language-forge">println(term.red("Error!"))
+println(term.green("Success!"))
+println(term.blue("Info"))
 </code></pre>
 <h3 id="termboldtext---string"><a class="header" href="#termboldtext---string">term.bold(text) -&gt; string</a></h3>
 <h3 id="termdimtext---string"><a class="header" href="#termdimtext---string">term.dim(text) -&gt; string</a></h3>
-<pre><code class="language-forge">say term.bold("Important")
-say term.dim("subtle note")
+<pre><code class="language-forge">println(term.bold("Important"))
+println(term.dim("subtle note"))
 </code></pre>
 <h2 id="display-functions"><a class="header" href="#display-functions">Display Functions</a></h2>
 <h3 id="termtablerows---null"><a class="header" href="#termtablerows---null">term.table(rows) -&gt; null</a></h3>
@@ -6908,11 +6914,11 @@ term.hr(20, "=")  // ====================
 <h3 id="termsparklinenumbers---string"><a class="header" href="#termsparklinenumbers---string">term.sparkline(numbers) -&gt; string</a></h3>
 <p>Returns a sparkline string from an array of numbers using Unicode block characters.</p>
 <pre><code class="language-forge">let spark = term.sparkline([1, 5, 3, 8, 2, 7, 4, 6])
-say spark  // ▁▅▃█▂▇▃▆
+println(spark)  // ▁▅▃█▂▇▃▆
 </code></pre>
 <h3 id="termgradienttext---string"><a class="header" href="#termgradienttext---string">term.gradient(text) -&gt; string</a></h3>
 <p>Returns text with a rainbow gradient using 256-color ANSI codes.</p>
-<pre><code class="language-forge">say term.gradient("Hello, Forge!")
+<pre><code class="language-forge">println(term.gradient("Hello, Forge!"))
 </code></pre>
 <h3 id="termsuccessmessage---null"><a class="header" href="#termsuccessmessage---null">term.success(message) -&gt; null</a></h3>
 <p>Prints a green success message with a checkmark.</p>
@@ -6943,7 +6949,7 @@ say spark  // ▁▅▃█▂▇▃▆
 <h3 id="termmenuoptions-prompt---any"><a class="header" href="#termmenuoptions-prompt---any">term.menu(options, prompt?) -&gt; any</a></h3>
 <p>Displays a numbered menu and returns the selected item.</p>
 <pre><code class="language-forge">let choice = term.menu(["New Project", "Open Project", "Quit"])
-say choice
+println(choice)
 </code></pre>
 <h3 id="termcountdownseconds---null"><a class="header" href="#termcountdownseconds---null">term.countdown(seconds?) -&gt; null</a></h3>
 <p>Displays an animated countdown. Default is 3 seconds.</p>
@@ -6955,9 +6961,9 @@ say choice
 </code></pre>
 <h3 id="termemojiname---string"><a class="header" href="#termemojiname---string">term.emoji(name) -&gt; string</a></h3>
 <p>Returns an emoji by name. Use <code>term.emojis()</code> to list all available names.</p>
-<pre><code class="language-forge">say term.emoji("rocket")  // 🚀
-say term.emoji("check")   // ✅
-say term.emoji("fire")    // 🔥
+<pre><code class="language-forge">println(term.emoji("rocket"))  // 🚀
+println(term.emoji("check"))   // ✅
+println(term.emoji("fire"))    // 🔥
 </code></pre>
 <h3 id="termbeep---null"><a class="header" href="#termbeep---null">term.beep() -&gt; null</a></h3>
 <p>Plays the terminal bell sound.</p>
@@ -6985,15 +6991,15 @@ say term.emoji("fire")    // 🔥
 <h3 id="httpgeturl-options---object"><a class="header" href="#httpgeturl-options---object">http.get(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP GET request.</p>
 <pre><code class="language-forge">let resp = http.get("https://api.example.com/users")
-say resp.status  // 200
-say resp.json    // [{id: 1, name: "Alice"}, ...]
+println(resp.status)  // 200
+println(resp.json)    // [{id: 1, name: "Alice"}, ...]
 </code></pre>
 <h3 id="httpposturl-options---object"><a class="header" href="#httpposturl-options---object">http.post(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP POST request.</p>
 <pre><code class="language-forge">let resp = http.post("https://api.example.com/users", {
     body: { name: "Alice", email: "alice@example.com" }
 })
-say resp.status  // 201
+println(resp.status)  // 201
 </code></pre>
 <h3 id="httpputurl-options---object"><a class="header" href="#httpputurl-options---object">http.put(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP PUT request.</p>
@@ -7004,7 +7010,7 @@ say resp.status  // 201
 <h3 id="httpdeleteurl-options---object"><a class="header" href="#httpdeleteurl-options---object">http.delete(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP DELETE request.</p>
 <pre><code class="language-forge">let resp = http.delete("https://api.example.com/users/1")
-say resp.status  // 204
+println(resp.status)  // 204
 </code></pre>
 <h3 id="httppatchurl-options---object"><a class="header" href="#httppatchurl-options---object">http.patch(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP PATCH request.</p>
@@ -7015,7 +7021,7 @@ say resp.status  // 204
 <h3 id="httpheadurl-options---object"><a class="header" href="#httpheadurl-options---object">http.head(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP HEAD request (headers only, no body).</p>
 <pre><code class="language-forge">let resp = http.head("https://example.com")
-say resp.status
+println(resp.status)
 </code></pre>
 <h3 id="options-object"><a class="header" href="#options-object">Options Object</a></h3>
 <div class="table-wrapper">
@@ -7064,7 +7070,7 @@ say resp.status
 <h3 id="httpdownloadurl-destination---object"><a class="header" href="#httpdownloadurl-destination---object">http.download(url, destination?) -&gt; object</a></h3>
 <p>Downloads a file from <code>url</code> and saves it to <code>destination</code>. If no destination is provided, the filename is derived from the URL. Returns an object with <code>path</code>, <code>size</code>, and <code>status</code>.</p>
 <pre><code class="language-forge">let result = http.download("https://example.com/data.zip", "data.zip")
-say result.size  // bytes downloaded
+println(result.size)  // bytes downloaded
 </code></pre>
 <h3 id="httpcrawlurl---object"><a class="header" href="#httpcrawlurl---object">http.crawl(url) -&gt; object</a></h3>
 <p>Fetches a web page and extracts structured data. Returns an object with:</p>
@@ -7085,8 +7091,8 @@ say result.size  // bytes downloaded
 </table>
 </div>
 <pre><code class="language-forge">let page = http.crawl("https://example.com")
-say page.title
-say len(page.links)
+println(page.title)
+println(len(page.links))
 </code></pre>
 <h3 id="httpresponsestatus-body-headers---object"><a class="header" href="#httpresponsestatus-body-headers---object">http.response(status, body?, headers?) -&gt; object</a></h3>
 <p>Builds the response an HTTP handler returns when it needs a status code other than 200, response headers, or a body that is not JSON (see <a href="#server-decorators">Server Decorators</a>).</p>
@@ -7200,7 +7206,7 @@ fn webhook(raw_body, headers, body) {
 <h3 id="ioprompttext---string"><a class="header" href="#ioprompttext---string">io.prompt(text?) -&gt; string</a></h3>
 <p>Displays <code>text</code> and reads a line of input from stdin. Returns the input with trailing newline removed.</p>
 <pre><code class="language-forge">let name = io.prompt("What is your name? ")
-say "Hello, " + name
+println("Hello, " + name)
 </code></pre>
 <h3 id="ioprintargs---null"><a class="header" href="#ioprintargs---null">io.print(…args) -&gt; null</a></h3>
 <p>Prints arguments to stdout without a trailing newline. Arguments are joined with spaces.</p>
@@ -7214,15 +7220,15 @@ io.print(".\n")
 <p>Returns the program’s command line: the script path as given to <code>forge run</code>, then every argument after it. Everything after the file goes to the program, flags included, so forge’s own flags (<code>--interp</code>, <code>--allow-read</code>, …) must come before the file and never appear here. A standalone binary built with <code>forge build</code> sees its own path and arguments. A sandboxed run (<code>forge mcp</code>’s <code>run_forge</code>, <code>Sandbox</code>) sees only what its host passes (<code>run_forge</code>’s <code>args</code>), never the host process’s command line. In the REPL, under <code>forge -e</code> and in <code>forge test</code> it is empty.</p>
 <pre><code class="language-forge">// forge --interp run script.fg --verbose data.txt
 let args = io.args()
-say args                         // ["script.fg", "--verbose", "data.txt"]
-say slice(args, 1, len(args))    // ["--verbose", "data.txt"]
+println(args)                         // ["script.fg", "--verbose", "data.txt"]
+println(slice(args, 1, len(args)))    // ["--verbose", "data.txt"]
 </code></pre>
 <h3 id="ioargs_parse---object"><a class="header" href="#ioargs_parse---object">io.args_parse() -&gt; object</a></h3>
 <p>Parses the program’s arguments (after the script path, up to a <code>--</code>) into an object. Flags starting with <code>--</code> become keys. If a flag is followed by a non-flag value, that value is used; otherwise the flag is set to <code>true</code>.</p>
 <pre><code class="language-forge">// forge run script.fg --port 3000 --verbose
 let opts = io.args_parse()
-say opts["--port"]     // "3000"
-say opts["--verbose"]  // true
+println(opts["--port"])     // "3000"
+println(opts["--verbose"])  // true
 </code></pre>
 <h3 id="ioargs_getflag---string--bool--null"><a class="header" href="#ioargs_getflag---string--bool--null">io.args_get(flag) -&gt; string | bool | null</a></h3>
 <p>Returns the value of a specific command-line flag (a string). Returns <code>true</code> if the flag exists but has no value, or <code>null</code> if the flag is not present. Arguments after a <code>--</code> are not flags.</p>
@@ -7256,14 +7262,14 @@ let verbose = io.args_get("--verbose")  // true or null
 </table>
 </div>
 <pre><code class="language-forge">let result = run_command("ls -la")
-say result.stdout
-say result.ok      // true
+println(result.stdout)
+println(result.ok)      // true
 
 let git = run_command("git status")
 if git.ok {
-    say git.stdout
+    println(git.stdout)
 } else {
-    say "Git error: " + git.stderr
+    println("Git error: " + git.stderr)
 }
 </code></pre>
 <h2 id="notes-5"><a class="header" href="#notes-5">Notes</a></h2>
@@ -7302,30 +7308,30 @@ if git.ok {
 <h3 id="timenowtimezone---object"><a class="header" href="#timenowtimezone---object">time.now(timezone?) -&gt; object</a></h3>
 <p>Returns the current time as a time object. Defaults to UTC. Pass a timezone string for a specific zone.</p>
 <pre><code class="language-forge">let now = time.now()
-say now.iso   // "2026-03-02T14:30:00+00:00"
-say now.year  // 2026
+println(now.iso)   // "2026-03-02T14:30:00+00:00"
+println(now.year)  // 2026
 
 let tokyo = time.now("Asia/Tokyo")
-say tokyo.hour
+println(tokyo.hour)
 </code></pre>
 <h3 id="timelocal---object"><a class="header" href="#timelocal---object">time.local() -&gt; object</a></h3>
 <p>Returns the current time in the system’s local timezone.</p>
 <pre><code class="language-forge">let local = time.local()
-say local.timezone  // "Local"
+println(local.timezone)  // "Local"
 </code></pre>
 <h3 id="timeunix---int"><a class="header" href="#timeunix---int">time.unix() -&gt; int</a></h3>
 <p>Returns the current Unix timestamp in seconds.</p>
 <pre><code class="language-forge">let ts = time.unix()
-say ts  // e.g. 1772618400
+println(ts)  // e.g. 1772618400
 </code></pre>
 <h3 id="timetoday---string"><a class="header" href="#timetoday---string">time.today() -&gt; string</a></h3>
 <p>Returns today’s date as a <code>"YYYY-MM-DD"</code> string.</p>
-<pre><code class="language-forge">say time.today()  // "2026-03-02"
+<pre><code class="language-forge">println(time.today())  // "2026-03-02"
 </code></pre>
 <h3 id="timedateyear-month-day---object"><a class="header" href="#timedateyear-month-day---object">time.date(year, month, day) -&gt; object</a></h3>
 <p>Creates a time object for a specific date at midnight UTC.</p>
 <pre><code class="language-forge">let christmas = time.date(2026, 12, 25)
-say christmas.weekday  // "Friday"
+println(christmas.weekday)  // "Friday"
 </code></pre>
 <h3 id="timeparseinput-timezone---object"><a class="header" href="#timeparseinput-timezone---object">time.parse(input, timezone?) -&gt; object</a></h3>
 <p>Parses a date/time string or Unix timestamp into a time object. Supports multiple formats:</p>
@@ -7340,22 +7346,22 @@ say christmas.weekday  // "Friday"
 <li><code>1772618400</code> (Unix timestamp as integer)</li>
 </ul>
 <pre><code class="language-forge">let t = time.parse("2026-03-02")
-say t.weekday  // "Monday"
+println(t.weekday)  // "Monday"
 
 let t2 = time.parse(1772618400)
-say t2.iso
+println(t2.iso)
 </code></pre>
 <h3 id="timeformattime_obj-format_str---string"><a class="header" href="#timeformattime_obj-format_str---string">time.format(time_obj, format_str?) -&gt; string</a></h3>
 <p>Formats a time object using a strftime-style format string. Defaults to <code>"%Y-%m-%d %H:%M:%S"</code>.</p>
 <pre><code class="language-forge">let now = time.now()
-say time.format(now)                    // "2026-03-02 14:30:00"
-say time.format(now, "%B %d, %Y")      // "March 02, 2026"
-say time.format(now, "%H:%M")          // "14:30"
+println(time.format(now))                    // "2026-03-02 14:30:00"
+println(time.format(now, "%B %d, %Y"))      // "March 02, 2026"
+println(time.format(now, "%H:%M"))          // "14:30"
 </code></pre>
 <h3 id="timefrom_unixtimestamp---object"><a class="header" href="#timefrom_unixtimestamp---object">time.from_unix(timestamp) -&gt; object</a></h3>
 <p>Converts a Unix timestamp (seconds) to a time object.</p>
 <pre><code class="language-forge">let t = time.from_unix(0)
-say t.iso  // "1970-01-01T00:00:00+00:00"
+println(t.iso)  // "1970-01-01T00:00:00+00:00"
 </code></pre>
 <h3 id="timedifft1-t2---object"><a class="header" href="#timedifft1-t2---object">time.diff(t1, t2) -&gt; object</a></h3>
 <p>Returns the difference between two time objects.</p>
@@ -7377,8 +7383,8 @@ say t.iso  // "1970-01-01T00:00:00+00:00"
 <pre><code class="language-forge">let a = time.parse("2026-03-01")
 let b = time.parse("2026-03-15")
 let d = time.diff(b, a)
-say d.days   // 14.0
-say d.human  // "14d 0h 0m 0s"
+println(d.days)   // 14.0
+println(d.human)  // "14d 0h 0m 0s"
 </code></pre>
 <h3 id="timeaddtime_obj-duration---object"><a class="header" href="#timeaddtime_obj-duration---object">time.add(time_obj, duration) -&gt; object</a></h3>
 <p>Adds a duration to a time object. Duration can be an object with time unit fields or an integer (seconds).</p>
@@ -7396,7 +7402,7 @@ let yesterday = time.sub(now, { days: 1 })
 <p>Converts a time object to a different timezone.</p>
 <pre><code class="language-forge">let utc = time.now()
 let eastern = time.zone(utc, "America/New_York")
-say eastern.hour
+println(eastern.hour)
 </code></pre>
 <h3 id="timezonesfilter---array"><a class="header" href="#timezonesfilter---array">time.zones(filter?) -&gt; array</a></h3>
 <p>Returns an array of all available timezone names. Optionally filter by substring.</p>
@@ -7411,7 +7417,7 @@ let us = time.zones("America")
 <p>Returns the start of the given unit: <code>"day"</code>, <code>"hour"</code>, <code>"minute"</code>, <code>"week"</code>, <code>"month"</code>, <code>"year"</code>.</p>
 <pre><code class="language-forge">let now = time.now()
 let start_of_day = time.start_of(now, "day")
-say start_of_day.hour  // 0
+println(start_of_day.hour)  // 0
 </code></pre>
 <h3 id="timeend_oftime_obj-unit---object"><a class="header" href="#timeend_oftime_obj-unit---object">time.end_of(time_obj, unit) -&gt; object</a></h3>
 <p>Returns the end of the given unit (23:59:59 for days, etc.).</p>
@@ -7425,7 +7431,7 @@ time.sleep(0.5)   // sleep 500ms
 <pre><code class="language-forge">let start = time.elapsed()
 // ... do work ...
 let duration = time.elapsed() - start
-say "Took " + str(duration) + "ms"
+println("Took " + str(duration) + "ms")
 </code></pre>
 <h3 id="timeis_weekendtime_obj---bool"><a class="header" href="#timeis_weekendtime_obj---bool">time.is_weekend(time_obj?) -&gt; bool</a></h3>
 <p>Returns <code>true</code> if the time falls on Saturday or Sunday. Defaults to now.</p>
@@ -7449,27 +7455,27 @@ time.is_leap_year(2025)  // false
 <h2 id="functions-15"><a class="header" href="#functions-15">Functions</a></h2>
 <h3 id="npcname---string"><a class="header" href="#npcname---string">npc.name() -&gt; string</a></h3>
 <p>Returns a random full name (first + last).</p>
-<pre><code class="language-forge">say npc.name()  // e.g. "Luna Nakamura"
+<pre><code class="language-forge">println(npc.name())  // e.g. "Luna Nakamura"
 </code></pre>
 <h3 id="npcfirst_name---string"><a class="header" href="#npcfirst_name---string">npc.first_name() -&gt; string</a></h3>
 <p>Returns a random first name from a diverse, gender-neutral pool.</p>
-<pre><code class="language-forge">say npc.first_name()  // e.g. "Phoenix"
+<pre><code class="language-forge">println(npc.first_name())  // e.g. "Phoenix"
 </code></pre>
 <h3 id="npclast_name---string"><a class="header" href="#npclast_name---string">npc.last_name() -&gt; string</a></h3>
 <p>Returns a random last name from a globally diverse pool.</p>
-<pre><code class="language-forge">say npc.last_name()  // e.g. "Patel"
+<pre><code class="language-forge">println(npc.last_name())  // e.g. "Patel"
 </code></pre>
 <h3 id="npcemail---string"><a class="header" href="#npcemail---string">npc.email() -&gt; string</a></h3>
 <p>Returns a random email address.</p>
-<pre><code class="language-forge">say npc.email()  // e.g. "luna.garcia42@proton.me"
+<pre><code class="language-forge">println(npc.email())  // e.g. "luna.garcia42@proton.me"
 </code></pre>
 <h3 id="npcusername---string"><a class="header" href="#npcusername---string">npc.username() -&gt; string</a></h3>
 <p>Returns a random username in the format <code>adjective_noun123</code>.</p>
-<pre><code class="language-forge">say npc.username()  // e.g. "turbo_wizard847"
+<pre><code class="language-forge">println(npc.username())  // e.g. "turbo_wizard847"
 </code></pre>
 <h3 id="npcphone---string"><a class="header" href="#npcphone---string">npc.phone() -&gt; string</a></h3>
 <p>Returns a random US-format phone number.</p>
-<pre><code class="language-forge">say npc.phone()  // e.g. "(555) 234-5678"
+<pre><code class="language-forge">println(npc.phone())  // e.g. "(555) 234-5678"
 </code></pre>
 <h3 id="npcnumbermin-max---int"><a class="header" href="#npcnumbermin-max---int">npc.number(min?, max?) -&gt; int</a></h3>
 <p>Returns a random integer. Defaults to range 0-100.</p>
@@ -7480,40 +7486,40 @@ npc.number(1000, 9999)  // 4-digit number
 <h3 id="npcpickarray---any"><a class="header" href="#npcpickarray---any">npc.pick(array) -&gt; any</a></h3>
 <p>Returns a random element from the given array.</p>
 <pre><code class="language-forge">let color = npc.pick(["red", "green", "blue"])
-say color  // e.g. "green"
+println(color)  // e.g. "green"
 </code></pre>
 <h3 id="npcbool---bool"><a class="header" href="#npcbool---bool">npc.bool() -&gt; bool</a></h3>
 <p>Returns a random boolean.</p>
-<pre><code class="language-forge">say npc.bool()  // true or false
+<pre><code class="language-forge">println(npc.bool())  // true or false
 </code></pre>
 <h3 id="npcsentenceword_count---string"><a class="header" href="#npcsentenceword_count---string">npc.sentence(word_count?) -&gt; string</a></h3>
 <p>Returns a random sentence. Default word count is 5-12.</p>
-<pre><code class="language-forge">say npc.sentence()    // e.g. "The quick data flows through every node."
-say npc.sentence(5)   // exactly 5 words
+<pre><code class="language-forge">println(npc.sentence())    // e.g. "The quick data flows through every node."
+println(npc.sentence(5))   // exactly 5 words
 </code></pre>
 <h3 id="npcword---string"><a class="header" href="#npcword---string">npc.word() -&gt; string</a></h3>
 <p>Returns a single random word.</p>
-<pre><code class="language-forge">say npc.word()  // e.g. "algorithms"
+<pre><code class="language-forge">println(npc.word())  // e.g. "algorithms"
 </code></pre>
 <h3 id="npcid---string"><a class="header" href="#npcid---string">npc.id() -&gt; string</a></h3>
 <p>Returns a random UUID-like identifier (format: <code>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</code>).</p>
-<pre><code class="language-forge">say npc.id()  // e.g. "a3b2f1c8-d4e5-f6a7-b8c9-d0e1f2a3b4c5"
+<pre><code class="language-forge">println(npc.id())  // e.g. "a3b2f1c8-d4e5-f6a7-b8c9-d0e1f2a3b4c5"
 </code></pre>
 <h3 id="npccolor---string"><a class="header" href="#npccolor---string">npc.color() -&gt; string</a></h3>
 <p>Returns a random hex color code.</p>
-<pre><code class="language-forge">say npc.color()  // e.g. "#3a7fb2"
+<pre><code class="language-forge">println(npc.color())  // e.g. "#3a7fb2"
 </code></pre>
 <h3 id="npcip---string"><a class="header" href="#npcip---string">npc.ip() -&gt; string</a></h3>
 <p>Returns a random IPv4 address.</p>
-<pre><code class="language-forge">say npc.ip()  // e.g. "192.168.45.12"
+<pre><code class="language-forge">println(npc.ip())  // e.g. "192.168.45.12"
 </code></pre>
 <h3 id="npcurl---string"><a class="header" href="#npcurl---string">npc.url() -&gt; string</a></h3>
 <p>Returns a random URL.</p>
-<pre><code class="language-forge">say npc.url()  // e.g. "https://techflow.io/dashboard"
+<pre><code class="language-forge">println(npc.url())  // e.g. "https://techflow.io/dashboard"
 </code></pre>
 <h3 id="npccompany---string"><a class="header" href="#npccompany---string">npc.company() -&gt; string</a></h3>
 <p>Returns a random company name.</p>
-<pre><code class="language-forge">say npc.company()  // e.g. "QuantumLeap"
+<pre><code class="language-forge">println(npc.company())  // e.g. "QuantumLeap"
 </code></pre>
 <h2 id="example-seeding-a-database"><a class="header" href="#example-seeding-a-database">Example: Seeding a Database</a></h2>
 <pre><code class="language-forge">db.open(":memory:")
@@ -7572,7 +7578,7 @@ say "The answer is", 42
 <ul>
 <li><code>print</code> and <code>println</code> are classic-style. <code>say</code>, <code>yell</code>, and <code>whisper</code> are Forge-style.</li>
 <li><code>print</code>, <code>println</code>, <code>say</code>, <code>yell</code> and <code>whisper</code> write to stdout; <code>eprint</code> and <code>eprintln</code> write the same text to stderr. <code>log.*</code> also writes to stderr, as structured events with a timestamp and level.</li>
-<li><code>eprint</code> and <code>eprintln</code> exist in every edition (edition 2027 removes <code>say</code>, <code>yell</code> and <code>whisper</code>).</li>
+<li><code>eprint</code> and <code>eprintln</code> exist in every edition. <code>say</code>, <code>yell</code> and <code>whisper</code> are edition 2026 only: edition 2027, the default, removed them (write <code>println(x)</code>, <code>println(upper(x))</code>, <code>println(lower(x))</code>).</li>
 <li>Arguments of any type are auto-converted to their string representation.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -7658,12 +7664,12 @@ println(pop(fixed))  // 5 (fixed is unchanged)
 <h2 id="keysobject---array"><a class="header" href="#keysobject---array">keys(object) -&gt; array</a></h2>
 <p>Returns an array of the object’s keys as strings.</p>
 <pre><code class="language-forge">let obj = { name: "Alice", age: 30 }
-say keys(obj)  // ["name", "age"]
+println(keys(obj))  // ["name", "age"]
 </code></pre>
 <h2 id="valuesobject---array"><a class="header" href="#valuesobject---array">values(object) -&gt; array</a></h2>
 <p>Returns an array of the object’s values.</p>
 <pre><code class="language-forge">let obj = { name: "Alice", age: 30 }
-say values(obj)  // ["Alice", 30]
+println(values(obj))  // ["Alice", 30]
 </code></pre>
 <h2 id="containscollection-item---bool"><a class="header" href="#containscollection-item---bool">contains(collection, item) -&gt; bool</a></h2>
 <p>Checks if a collection contains an item.</p>
@@ -7687,7 +7693,7 @@ range(5, 0, -1)    // [5, 4, 3, 2, 1]
 <p>Returns an array of <code>[index, value]</code> pairs.</p>
 <pre><code class="language-forge">let names = ["Alice", "Bob", "Charlie"]
 for pair in enumerate(names) {
-    say str(pair[0]) + ": " + pair[1]
+    println(str(pair[0]) + ": " + pair[1])
 }
 // 0: Alice
 // 1: Bob
@@ -7727,8 +7733,8 @@ sum([1.5, 2.5])       // 4.0
     { name: "Charlie", dept: "eng" }
 ]
 let groups = group_by(people, fn(p) { p.dept })
-say keys(groups)  // ["eng", "sales"]
-say groups.eng    // [{name: "Alice", dept: "eng"}, {name: "Charlie", dept: "eng"}]
+println(keys(groups))  // ["eng", "sales"]
+println(groups.eng)    // [{name: "Alice", dept: "eng"}, {name: "Charlie", dept: "eng"}]
 </code></pre>
 <h2 id="chunkarray-size---array"><a class="header" href="#chunkarray-size---array">chunk(array, size) -&gt; array</a></h2>
 <p>Splits an array into chunks of the given size.</p>
@@ -7744,8 +7750,8 @@ slice([1, 2, 3, 4, 5], 2)     // [3, 4, 5]
 <p>Splits an array into two arrays: elements where <code>fn</code> returns truthy, and elements where it returns falsy.</p>
 <pre><code class="language-forge">let nums = [1, 2, 3, 4, 5, 6]
 let result = partition(nums, fn(n) { n % 2 == 0 })
-say result[0]  // [2, 4, 6]  (even)
-say result[1]  // [1, 3, 5]  (odd)
+println(result[0])  // [2, 4, 6]  (even)
+println(result[1])  // [1, 3, 5]  (odd)
 </code></pre>
 <h2 id="functional-operations-1"><a class="header" href="#functional-operations-1">Functional Operations</a></h2>
 <h3 id="maparray-fn---array"><a class="header" href="#maparray-fn---array">map(array, fn) -&gt; array</a></h3>
@@ -8061,37 +8067,37 @@ diff(old, new_val)
 <h2 id="shcommand---string"><a class="header" href="#shcommand---string">sh(command) -&gt; string</a></h2>
 <p>Executes a shell command and returns stdout as a string. Errors if the command fails.</p>
 <pre><code class="language-forge">let files = sh("ls -la")
-say files
+println(files)
 
 let count = sh("wc -l &lt; data.txt")
-say count
+println(count)
 </code></pre>
 <h2 id="shellcommand---object"><a class="header" href="#shellcommand---object">shell(command) -&gt; object</a></h2>
 <p>Executes a shell command and returns a detailed result object with <code>stdout</code>, <code>stderr</code>, <code>status</code>, and <code>ok</code> fields.</p>
 <pre><code class="language-forge">let result = shell("git status")
 if result.ok {
-    say result.stdout
+    println(result.stdout)
 } else {
-    say "Error: " + result.stderr
+    println("Error: " + result.stderr)
 }
 </code></pre>
 <h2 id="sh_linescommand---array"><a class="header" href="#sh_linescommand---array">sh_lines(command) -&gt; array</a></h2>
 <p>Executes a shell command and returns stdout split into an array of lines.</p>
 <pre><code class="language-forge">let files = sh_lines("ls *.fg")
 for file in files {
-    say "Found: " + file
+    println("Found: " + file)
 }
 </code></pre>
 <h2 id="sh_jsoncommand---any"><a class="header" href="#sh_jsoncommand---any">sh_json(command) -&gt; any</a></h2>
 <p>Executes a shell command and parses stdout as JSON.</p>
 <pre><code class="language-forge">let config = sh_json("cat package.json")
-say config.name
-say config.version
+println(config.name)
+println(config.version)
 </code></pre>
 <h2 id="sh_okcommand---bool"><a class="header" href="#sh_okcommand---bool">sh_ok(command) -&gt; bool</a></h2>
 <p>Executes a shell command and returns <code>true</code> if the exit code is 0.</p>
 <pre><code class="language-forge">if sh_ok("which python3") {
-    say "Python 3 is installed"
+    println("Python 3 is installed")
 }
 </code></pre>
 <h2 id="whichprogram---string--null"><a class="header" href="#whichprogram---string--null">which(program) -&gt; string | null</a></h2>
@@ -8101,17 +8107,17 @@ which("foobar")  // null
 </code></pre>
 <h2 id="cwd---string"><a class="header" href="#cwd---string">cwd() -&gt; string</a></h2>
 <p>Returns the current working directory as a string.</p>
-<pre><code class="language-forge">say cwd()  // "/home/alice/project"
+<pre><code class="language-forge">println(cwd())  // "/home/alice/project"
 </code></pre>
 <h2 id="cdpath---null"><a class="header" href="#cdpath---null">cd(path) -&gt; null</a></h2>
 <p>Changes the current working directory.</p>
 <pre><code class="language-forge">cd("/tmp")
-say cwd()  // "/tmp"
+println(cwd())  // "/tmp"
 </code></pre>
 <h2 id="pipe_tocommand-input---string"><a class="header" href="#pipe_tocommand-input---string">pipe_to(command, input) -&gt; string</a></h2>
 <p>Pipes <code>input</code> as stdin to the given command and returns stdout.</p>
 <pre><code class="language-forge">let sorted = pipe_to("sort", "banana\napple\ncherry")
-say sorted
+println(sorted)
 // apple
 // banana
 // cherry
@@ -8162,6 +8168,9 @@ assert(satisfies(u, Printable))
 <p>See the <a href="#interface-types">Type System</a> chapter for more details on interface satisfaction.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="genz-debug-kit"><a class="header" href="#genz-debug-kit">GenZ Debug Kit</a></h1>
+<blockquote>
+<p><strong>Edition 2026 only.</strong> These builtins exist in edition 2026. Edition 2027, the default since Forge 0.12, removed them (<code>assert</code>, <code>assert_eq</code>, <code>eprintln</code> cover the same ground); run this page’s examples with <code>forge --edition 2026</code>, and see <a href="https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md"><code>docs/editions/2027.md</code></a> for the replacements (<code>forge fix --edition 2027</code> rewrites old code).</p>
+</blockquote>
 <p>A set of debugging and assertion functions with personality. These are fully functional tools with expressive error messages – not just jokes.</p>
 <h2 id="susvalue---value"><a class="header" href="#susvalue---value">sus(value) -&gt; value</a></h2>
 <p>Inspects a value and prints its type and content to stderr, then returns the value unchanged. Works like Rust’s <code>dbg!</code> macro – you can wrap any expression without changing program behavior.</p>
@@ -8202,6 +8211,9 @@ ick(false)  // passes, returns true
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="execution-helpers"><a class="header" href="#execution-helpers">Execution Helpers</a></h1>
+<blockquote>
+<p><strong>Edition 2026 only.</strong> These builtins exist in edition 2026. Edition 2027, the default since Forge 0.12, removed them (time code with <code>time.now()</code>, handle errors with <code>try</code>/<code>catch</code>); run this page’s examples with <code>forge --edition 2026</code>, and see <a href="https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md"><code>docs/editions/2027.md</code></a> for the replacements (<code>forge fix --edition 2027</code> rewrites old code).</p>
+</blockquote>
 <p>Higher-order functions for profiling, error handling, and benchmarking.</p>
 <h2 id="cookfn---any"><a class="header" href="#cookfn---any">cook(fn) -&gt; any</a></h2>
 <p>Executes <code>fn</code>, measures its execution time, and prints a performance report to stderr. Returns the function’s return value.</p>
@@ -8269,6 +8281,9 @@ say stats.result   // 1048576
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="dual-syntax-philosophy"><a class="header" href="#dual-syntax-philosophy">Dual Syntax Philosophy</a></h1>
+<blockquote>
+<p><strong>Edition 2026 only.</strong> The natural syntax described here belongs to edition 2026. Edition 2027, the default since Forge 0.12, removed it; run this page’s examples with <code>forge --edition 2026</code>, and see <a href="https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md"><code>docs/editions/2027.md</code></a> for the replacements (<code>forge fix --edition 2027</code> rewrites old code).</p>
+</blockquote>
 <h2 id="principle"><a class="header" href="#principle">Principle</a></h2>
 <p>Every construct in Forge has two spellings: a <strong>classic</strong> form familiar to programmers coming from C, Rust, or JavaScript, and a <strong>natural</strong> form that reads closer to English. Both forms compile to the exact same AST and execute identically. There is no performance difference, no feature difference, and no hidden cost.</p>
 <h2 id="why-dual-syntax"><a class="header" href="#why-dual-syntax">Why Dual Syntax?</a></h2>
@@ -8310,6 +8325,9 @@ if is_adult(age) {
 <p>When in doubt, use whichever form your team agrees on. For library code shared publicly, classic syntax is conventional. For scripts, tutorials, and learning materials, natural syntax often reads better.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="syntax-mapping"><a class="header" href="#syntax-mapping">Syntax Mapping</a></h1>
+<blockquote>
+<p><strong>Edition 2026 only.</strong> The natural column of this table belongs to edition 2026. Edition 2027, the default since Forge 0.12, removed it (the classic column is the one syntax); run this page’s examples with <code>forge --edition 2026</code>, and see <a href="https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md"><code>docs/editions/2027.md</code></a> for the replacements (<code>forge fix --edition 2027</code> rewrites old code).</p>
+</blockquote>
 <p>Complete mapping between classic and natural forms. Both compile to identical AST nodes.</p>
 <h2 id="variables"><a class="header" href="#variables">Variables</a></h2>
 <div class="table-wrapper">
@@ -8927,7 +8945,7 @@ fn list_users() {
 <p>Registers a function as a POST handler.</p>
 <pre><code class="language-forge">@post("/users")
 fn create_user(body) {
-    say "Creating: " + body.name
+    println("Creating: " + body.name)
     return { ok: true }
 }
 </code></pre>
@@ -8974,9 +8992,9 @@ fn get_user(id) {
 </div>
 <pre><code class="language-forge">@post("/search")
 fn search(body, query, req) {
-    say "Search body: " + str(body)
-    say "Query params: " + str(query)
-    say "Method: " + req.method
+    println("Search body: " + str(body))
+    println("Query params: " + str(query))
+    println("Method: " + req.method)
     return { results: [] }
 }
 </code></pre>

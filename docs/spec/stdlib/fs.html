@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -187,7 +187,7 @@
 <h3 id="fsreadpath---string"><a class="header" href="#fsreadpath---string">fs.read(path) -&gt; string</a></h3>
 <p>Reads the entire file at <code>path</code> and returns its contents as a string.</p>
 <pre><code class="language-forge">let content = fs.read("config.txt")
-say content
+println(content)
 </code></pre>
 <h3 id="fswritepath-content---null"><a class="header" href="#fswritepath-content---null">fs.write(path, content) -&gt; null</a></h3>
 <p>Writes <code>content</code> to the file at <code>path</code>, creating or overwriting the file.</p>
@@ -200,7 +200,7 @@ say content
 <h3 id="fsexistspath---bool"><a class="header" href="#fsexistspath---bool">fs.exists(path) -&gt; bool</a></h3>
 <p>Returns <code>true</code> if a file or directory exists at <code>path</code>.</p>
 <pre><code class="language-forge">if fs.exists("config.json") {
-    say "Config found"
+    println("Config found")
 }
 </code></pre>
 <h3 id="fslistpath---array"><a class="header" href="#fslistpath---array">fs.list(path) -&gt; array</a></h3>
@@ -220,7 +220,7 @@ fs.remove("build/")     // removes directory and all contents
 <h3 id="fscopysource-destination---int"><a class="header" href="#fscopysource-destination---int">fs.copy(source, destination) -&gt; int</a></h3>
 <p>Copies a file from <code>source</code> to <code>destination</code>. Returns the number of bytes copied.</p>
 <pre><code class="language-forge">let bytes = fs.copy("original.txt", "backup.txt")
-say bytes  // e.g. 1024
+println(bytes)  // e.g. 1024
 </code></pre>
 <h3 id="fsrenameold_path-new_path---null"><a class="header" href="#fsrenameold_path-new_path---null">fs.rename(old_path, new_path) -&gt; null</a></h3>
 <p>Renames or moves a file or directory.</p>
@@ -229,7 +229,7 @@ say bytes  // e.g. 1024
 <h3 id="fssizepath---int"><a class="header" href="#fssizepath---int">fs.size(path) -&gt; int</a></h3>
 <p>Returns the size of the file at <code>path</code> in bytes.</p>
 <pre><code class="language-forge">let s = fs.size("data.bin")
-say s  // e.g. 4096
+println(s)  // e.g. 4096
 </code></pre>
 <h3 id="fsextpath---string"><a class="header" href="#fsextpath---string">fs.ext(path) -&gt; string</a></h3>
 <p>Returns the file extension without the leading dot. Returns an empty string if none.</p>
@@ -239,7 +239,7 @@ fs.ext("Makefile")      // ""
 <h3 id="fsread_jsonpath---any"><a class="header" href="#fsread_jsonpath---any">fs.read_json(path) -&gt; any</a></h3>
 <p>Reads a JSON file and returns the parsed Forge value (object, array, etc.).</p>
 <pre><code class="language-forge">let config = fs.read_json("config.json")
-say config.name
+println(config.name)
 </code></pre>
 <h3 id="fswrite_jsonpath-value---null"><a class="header" href="#fswrite_jsonpath-value---null">fs.write_json(path, value) -&gt; null</a></h3>
 <p>Serializes <code>value</code> as pretty-printed JSON and writes it to <code>path</code>.</p>
@@ -249,7 +249,7 @@ fs.write_json("package.json", data)
 <h3 id="fslinespath---array"><a class="header" href="#fslinespath---array">fs.lines(path) -&gt; array</a></h3>
 <p>Reads a file and returns an array of strings, one per line.</p>
 <pre><code class="language-forge">let lines = fs.lines("data.csv")
-say len(lines)  // number of lines
+println(len(lines))  // number of lines
 </code></pre>
 <h3 id="fsdirnamepath---string"><a class="header" href="#fsdirnamepath---string">fs.dirname(path) -&gt; string</a></h3>
 <p>Returns the directory portion of <code>path</code>.</p>
@@ -276,7 +276,7 @@ fs.is_file("/tmp")      // false
 <h3 id="fstemp_dir---string"><a class="header" href="#fstemp_dir---string">fs.temp_dir() -&gt; string</a></h3>
 <p>Returns the path to the system temporary directory.</p>
 <pre><code class="language-forge">let tmp = fs.temp_dir()
-say tmp  // e.g. "/tmp"
+println(tmp)  // e.g. "/tmp"
 </code></pre>
 
                     </main>

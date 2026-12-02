@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -202,7 +202,7 @@ let users = mysql.query(conn, "SELECT * FROM users")
 // Parameterized query (prevents SQL injection)
 let users = mysql.query(conn, "SELECT * FROM users WHERE age &gt; ? AND city = ?", [21, "Portland"])
 for user in users {
-    say user.name + " (age " + str(user.age) + ")"
+    println(user.name + " (age " + str(user.age) + ")")
 }
 </code></pre>
 <h3 id="mysqlexecuteconn-sql-params---int"><a class="header" href="#mysqlexecuteconn-sql-params---int">mysql.execute(conn, sql, params?) -&gt; int</a></h3>
@@ -210,7 +210,7 @@ for user in users {
 <pre><code class="language-forge">mysql.execute(conn, "INSERT INTO users (name, age) VALUES (?, ?)", ["Alice", 30])
 
 let affected = mysql.execute(conn, "UPDATE users SET age = ? WHERE name = ?", [31, "Alice"])
-say affected  // 1
+println(affected)  // 1
 
 mysql.execute(conn, "DELETE FROM users WHERE id = ?", [5])
 </code></pre>
@@ -238,14 +238,14 @@ mysql.execute(conn, "INSERT INTO products (name, price) VALUES (?, ?)", ["Gizmo"
 // Query with parameters
 let cheap = mysql.query(conn, "SELECT * FROM products WHERE price &lt; ? ORDER BY price", [20.0])
 for p in cheap {
-    say p.name + " - $" + str(p.price)
+    println(p.name + " - $" + str(p.price))
 }
 // Widget - $9.99
 // Gizmo - $14.50
 
 // Update
 let updated = mysql.execute(conn, "UPDATE products SET price = ? WHERE name = ?", [12.99, "Widget"])
-say "Updated " + str(updated) + " row(s)"
+println("Updated " + str(updated) + " row(s)")
 
 // Clean up
 mysql.execute(conn, "DROP TABLE products")
