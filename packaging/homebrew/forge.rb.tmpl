@@ -51,13 +51,13 @@ class Forge < Formula
 
     (testpath/"hello.fg").write <<~EOS
       let xs = [1, 2, 3]
-      say "sum " + str(sum(xs))
+      println("sum " + str(sum(xs)))
     EOS
     assert_equal "sum 6", shell_output("#{bin}/forge run #{testpath}/hello.fg").strip
 
     # Shell access is denied unless granted with --allow-run: exit status 1.
     (testpath/"denied.fg").write <<~EOS
-      say sh("echo ran")
+      println(sh("echo ran"))
     EOS
     output = shell_output("#{bin}/forge run #{testpath}/denied.fg 2>&1", 1)
     assert_match "permission denied: run", output

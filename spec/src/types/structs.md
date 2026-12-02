@@ -40,17 +40,17 @@ thing Config {
 }
 
 set cfg to craft Config {}
-say cfg.host   // localhost
-say cfg.port   // 8080
-say cfg.debug  // false
+println(cfg.host)   // localhost
+println(cfg.port)   // 8080
+println(cfg.debug)  // false
 ```
 
 Fields without defaults are required — omitting them during construction produces a runtime error.
 
 ```forge
 set prod to craft Config { host: "api.example.com", port: 443 }
-say prod.host   // api.example.com
-say prod.debug  // false (default)
+println(prod.host)   // api.example.com
+println(prod.debug)  // false (default)
 ```
 
 ## Construction
@@ -81,8 +81,8 @@ Fields are accessed with dot notation:
 
 ```forge
 let p = Point { x: 3, y: 4 }
-say p.x  // 3
-say p.y  // 4
+println(p.x)  // 3
+println(p.y)  // 4
 ```
 
 ## The `__type__` Field
@@ -91,7 +91,7 @@ Every struct instance has an internal `__type__` field containing the struct nam
 
 ```forge
 let p = Point { x: 3, y: 4 }
-say typeof(p)  // Point
+println(typeof(p))  // Point
 ```
 
 ## Methods
@@ -106,7 +106,7 @@ give Point {
 }
 
 let p = Point { x: 3, y: 4 }
-say p.distance()  // 5.0
+println(p.distance())  // 5.0
 ```
 
 The first parameter `it` is the receiver. When `p.distance()` is called, `p` is automatically bound to `it`.
@@ -177,8 +177,8 @@ set emp to craft Employee {
     addr: craft Address { street: "123 Main St", city: "Portland" }
 }
 
-say emp.city     // Portland (delegated)
-say emp.full()   // 123 Main St, Portland (delegated)
+println(emp.city)     // Portland (delegated)
+println(emp.full())   // 123 Main St, Portland (delegated)
 ```
 
 The explicit path (`emp.addr.city`) also works and produces the same result.

@@ -43,7 +43,7 @@ give Person {
 
     // Instance method — first param IS `it`
     define greet(it) {
-        say "Hello, I'm " + it.name
+        println("Hello, I'm " + it.name)
     }
 }
 ```
@@ -110,7 +110,7 @@ give Color {
 }
 
 let c = Color.red()
-say c.display()    // "rgb(255, 0, 0)"
+println(c.display())    // "rgb(255, 0, 0)"
 ```
 
 ## Additive Blocks

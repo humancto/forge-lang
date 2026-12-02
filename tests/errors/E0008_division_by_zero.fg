@@ -1,2 +1,2 @@
 let count = 0
-say 10 / count
+println(10 / count)

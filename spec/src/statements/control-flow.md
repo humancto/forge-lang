@@ -8,7 +8,7 @@ The `if` statement executes a block of code when a condition is truthy.
 
 ```forge
 if temperature > 100 {
-    say "boiling"
+    println("boiling")
 }
 ```
 
@@ -22,9 +22,9 @@ An `else` clause provides an alternative block when the condition is falsy. Forg
 
 ```forge
 if age >= 18 {
-    say "adult"
+    println("adult")
 } else {
-    say "minor"
+    println("minor")
 }
 ```
 
@@ -32,9 +32,9 @@ if age >= 18 {
 
 ```forge
 if age >= 18 {
-    say "adult"
+    println("adult")
 } otherwise {
-    say "minor"
+    println("minor")
 }
 ```
 
@@ -42,9 +42,9 @@ if age >= 18 {
 
 ```forge
 if age >= 18 {
-    say "adult"
+    println("adult")
 } nah {
-    say "minor"
+    println("minor")
 }
 ```
 
@@ -56,13 +56,13 @@ Multiple conditions can be tested in sequence using `else if` (or `otherwise if`
 
 ```forge
 if score >= 90 {
-    say "A"
+    println("A")
 } else if score >= 80 {
-    say "B"
+    println("B")
 } else if score >= 70 {
-    say "C"
+    println("C")
 } else {
-    say "F"
+    println("F")
 }
 ```
 
@@ -75,12 +75,12 @@ If statements can be nested arbitrarily:
 ```forge
 if user != null {
     if user.role == "admin" {
-        say "admin access"
+        println("admin access")
     } else {
-        say "regular access"
+        println("regular access")
     }
 } else {
-    say "not logged in"
+    println("not logged in")
 }
 ```
 
@@ -91,7 +91,7 @@ Variables declared inside an `if` or `else` block are scoped to that block:
 ```forge
 if true {
     let msg = "inside"
-    say msg     // "inside"
+    println(msg)     // "inside"
 }
 // msg is not accessible here
 ```
@@ -118,23 +118,23 @@ The condition in an `if` statement follows Forge's truthiness rules:
 
 ```forge
 if 0 {
-    say "zero is truthy"        // this executes
+    println("zero is truthy")        // this executes
 }
 
 if "" {
-    say "empty string is truthy"    // this executes
+    println("empty string is truthy")    // this executes
 }
 
 if null {
-    say "unreachable"
+    println("unreachable")
 } else {
-    say "null is falsy"         // this executes
+    println("null is falsy")         // this executes
 }
 
 if false {
-    say "unreachable"
+    println("unreachable")
 } else {
-    say "false is falsy"        // this executes
+    println("false is falsy")        // this executes
 }
 ```
 

@@ -26,8 +26,8 @@ const sb = new Sandbox({
   maxOutput: 64_000,               // bytes
 });
 
-const { stdout } = await sb.run('say "hi"', { signal: AbortSignal.timeout(10_000) });
-sb.runSync('say "hi"');            // blocking variant for scripts and tests
+const { stdout } = await sb.run('println("hi")', { signal: AbortSignal.timeout(10_000) });
+sb.runSync('println("hi")');            // blocking variant for scripts and tests
 check("let y = (");                // Diagnostic[] — same as Python's check()
 ```
 

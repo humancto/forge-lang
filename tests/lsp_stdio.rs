@@ -239,8 +239,8 @@ fn workspace() -> (std::path::PathBuf, String, String) {
 const MAIN: &str = "import \"lib.fg\"\n\
 let total = helper(21)\n\
 fn shadow(total) { return total }\n\
-say total + shadow(1)\n\
-say totl\n";
+println(total + shadow(1))\n\
+println(totl)\n";
 
 fn at(uri: &str, line: u32, character: u32) -> Value {
     json!({"textDocument": {"uri": uri}, "position": {"line": line, "character": character}})
@@ -274,9 +274,12 @@ fn lsp_semantic_features_across_files() {
     assert_eq!(diags[0]["code"], "T0006");
     assert_eq!(
         diags[0]["range"]["start"],
-        json!({"line": 4, "character": 4})
+        json!({"line": 4, "character": 8})
     );
-    assert_eq!(diags[0]["range"]["end"], json!({"line": 4, "character": 8}));
+    assert_eq!(
+        diags[0]["range"]["end"],
+        json!({"line": 4, "character": 12})
+    );
 
     // Hover: inferred type of a variable, and an imported function.
     server.send(request(2, "textDocument/hover", at(&main, 1, 5)));
@@ -370,14 +373,14 @@ fn lsp_semantic_features_across_files() {
         10,
         "textDocument/codeAction",
         json!({"textDocument": {"uri": main},
-               "range": {"start": {"line": 4, "character": 5}, "end": {"line": 4, "character": 5}},
+               "range": {"start": {"line": 4, "character": 9}, "end": {"line": 4, "character": 9}},
                "context": {"diagnostics": []}}),
     ));
     let actions = response_for(&server, 10);
     assert_eq!(actions[0]["title"], "Change to 'total'", "{}", actions);
     let fix = &actions[0]["edit"]["changes"][&main][0];
     assert_eq!(fix["newText"], "total");
-    assert_eq!(fix["range"]["start"], json!({"line": 4, "character": 4}));
+    assert_eq!(fix["range"]["start"], json!({"line": 4, "character": 8}));
 
     // Inlay hint with the inferred type after `total`.
     server.send(request(
@@ -434,7 +437,7 @@ fn lsp_follows_renamed_imports() {
         "fn helper(x: Int) -> Int { return x * 2 }\n",
     )
     .unwrap();
-    let alias_src = "import { helper as twice } from \"lib.fg\"\nlet x = twice(2)\nsay x\n";
+    let alias_src = "import { helper as twice } from \"lib.fg\"\nlet x = twice(2)\nprintln(x)\n";
     std::fs::write(dir.join("alias.fg"), alias_src).unwrap();
     let lib = format!("file://{}", dir.join("lib.fg").display());
     let main = format!("file://{}", dir.join("alias.fg").display());

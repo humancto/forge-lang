@@ -2,10 +2,10 @@
 // Forge v0.4.0
 // Requires a running MySQL server. Set MYSQL_URL env var or edit connection below.
 
-say "=== MySQL CRUD Demo ==="
-say "Note: This demo requires a running MySQL server."
-say "Set MYSQL_URL environment variable or edit the connection string."
-say ""
+println("=== MySQL CRUD Demo ===")
+println("Note: This demo requires a running MySQL server.")
+println("Set MYSQL_URL environment variable or edit the connection string.")
+println("")
 
 // Example connection (uncomment to use):
 //
@@ -42,4 +42,4 @@ say ""
 // mysql.execute(conn, "DROP TABLE users")
 // mysql.close(conn)
 
-say "=== Demo Complete ==="
+println("=== Demo Complete ===")

@@ -41,18 +41,24 @@ without breaking existing code. A project chooses its edition in
 ```toml
 [project]
 name = "my-app"
-edition = "2026"
+edition = "2027"
 ```
 
-* Projects without the key use the default edition, `2026`. `forge new`
-  writes the key explicitly.
-* Only one edition exists today. `forge run`, `forge test`, `forge check`
-  and `forge mcp` validate the key and refuse an unknown edition (for
-  example a project written for a newer Forge) instead of running it under
-  the wrong rules.
+* Code without the key (a single file, `forge -e`, the REPL, an embedder
+  that names no edition) uses the default edition. The default is `2027`
+  since Forge 0.12; it was `2026` before. Before 1.0 the default may move
+  to a newer edition in a minor release, with a changelog entry and a
+  migration command; from 1.0 on it moves only in a major release.
+  `forge new` writes the key explicitly, so a project never depends on the
+  default.
+* `forge run`, `forge test`, `forge check` and `forge mcp` validate the key
+  and refuse an unknown edition (for example a project written for a newer
+  Forge) instead of running it under the wrong rules.
 * Every edition stays supported by every later Forge release. Upgrading the
-  toolchain never changes a program's meaning; changing the `edition` key
-  may, and the release notes for the edition list exactly what changes.
+  toolchain never changes the meaning of a program that names its edition;
+  changing the `edition` key may, and the release notes for the edition
+  list exactly what changes. Edition 2026 code runs unchanged with
+  `edition = "2026"` or `forge --edition 2026`.
 * Editions are per project; a project can depend on packages written for
   other editions, and each package is compiled under its own edition.
 
@@ -73,7 +79,8 @@ How a future breaking change is gated:
 
 | Edition | Status | Changes |
 | --- | --- | --- |
-| `2026` | current, default | The language as of Forge 0.9 / 1.0. |
+| `2026` | supported | The language as of Forge 0.9: classic and natural syntax, implicit String conversion in `+`, advisory annotations, the GenZ builtins. |
+| `2027` | current, default (since 0.12) | One syntax, strict `+`, enforced annotations, pure `push`; see [docs/editions/2027.md](editions/2027.md). `forge fix --edition 2027` migrates 2026 code. |
 
 ## Deprecation policy
 

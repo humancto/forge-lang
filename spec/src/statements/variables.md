@@ -85,8 +85,8 @@ Forge supports destructuring assignment for objects and arrays.
 ```forge
 let person = { name: "Alice", age: 30, city: "NYC" }
 let { name, age } = person
-say name    // "Alice"
-say age     // 30
+println(name)    // "Alice"
+println(age)     // 30
 ```
 
 #### Natural Syntax
@@ -94,8 +94,8 @@ say age     // 30
 ```forge
 let person = { name: "Alice", age: 30, city: "NYC" }
 unpack { name, age } from person
-say name    // "Alice"
-say age     // 30
+println(name)    // "Alice"
+println(age)     // 30
 ```
 
 Object destructuring extracts the named fields from an object and binds them to variables with the same names.
@@ -105,9 +105,9 @@ Object destructuring extracts the named fields from an object and binds them to 
 ```forge
 let coords = [10, 20, 30]
 let [x, y, z] = coords
-say x   // 10
-say y   // 20
-say z   // 30
+println(x)   // 10
+println(y)   // 20
+println(z)   // 30
 ```
 
 #### Rest Pattern
@@ -117,8 +117,8 @@ Array destructuring supports a rest pattern to capture remaining elements:
 ```forge
 let items = [1, 2, 3, 4, 5]
 let [first, ...rest] = items
-say first   // 1
-say rest    // [2, 3, 4, 5]
+println(first)   // 1
+println(rest)    // [2, 3, 4, 5]
 ```
 
 ## Scope
@@ -128,7 +128,7 @@ Variables are scoped to the block in which they are declared. A variable declare
 ```forge
 if true {
     let x = 42
-    say x       // 42
+    println(x)       // 42
 }
 // x is not accessible here
 ```
@@ -139,9 +139,9 @@ Inner scopes can shadow variables from outer scopes:
 let x = "outer"
 {
     let x = "inner"
-    say x           // "inner"
+    println(x)           // "inner"
 }
-say x               // "outer"
+println(x)               // "outer"
 ```
 
 ## Multiple Declarations

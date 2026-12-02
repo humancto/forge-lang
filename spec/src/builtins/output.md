@@ -68,5 +68,5 @@ whisper "QUIET PLEASE"
 
 - `print` and `println` are classic-style. `say`, `yell`, and `whisper` are Forge-style.
 - `print`, `println`, `say`, `yell` and `whisper` write to stdout; `eprint` and `eprintln` write the same text to stderr. `log.*` also writes to stderr, as structured events with a timestamp and level.
-- `eprint` and `eprintln` exist in every edition (edition 2027 removes `say`, `yell` and `whisper`).
+- `eprint` and `eprintln` exist in every edition. `say`, `yell` and `whisper` are edition 2026 only: edition 2027, the default, removed them (write `println(x)`, `println(upper(x))`, `println(lower(x))`).
 - Arguments of any type are auto-converted to their string representation.

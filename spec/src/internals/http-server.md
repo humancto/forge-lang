@@ -57,7 +57,7 @@ Registers a function as a POST handler.
 ```forge
 @post("/users")
 fn create_user(body) {
-    say "Creating: " + body.name
+    println("Creating: " + body.name)
     return { ok: true }
 }
 ```
@@ -117,9 +117,9 @@ Handler functions receive arguments based on their parameter names (`runtime::se
 ```forge
 @post("/search")
 fn search(body, query, req) {
-    say "Search body: " + str(body)
-    say "Query params: " + str(query)
-    say "Method: " + req.method
+    println("Search body: " + str(body))
+    println("Query params: " + str(query))
+    println("Method: " + req.method)
     return { results: [] }
 }
 ```

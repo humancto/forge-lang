@@ -2,7 +2,7 @@
 
 ## What Is This?
 
-Forge is an internet-native programming language built in Rust (60k+ lines; run `find src -name '*.rs' | xargs wc -l` for the current figure). Dual syntax (classic + natural language). Built-in HTTP, database, crypto, AI, CSV, terminal UI, shell integration, NPC fake data, GenZ debug kit, and 30 interactive tutorials.
+Forge is an internet-native programming language built in Rust (60k+ lines; run `find src -name '*.rs' | xargs wc -l` for the current figure). One syntax, declared types enforced (edition 2027, the default; edition 2026 keeps the older natural syntax and GenZ builtins). Built-in HTTP, database, crypto, AI, CSV, terminal UI, shell integration, NPC fake data, and 30 interactive tutorials.
 
 ## Architecture
 
@@ -23,16 +23,18 @@ For a compact, verified description of canonical Forge (written for AI models), 
 cargo build
 forge learn                  # 30 interactive tutorials
 forge run examples/hello.fg  # run a program
-forge -e 'say "hello!"'     # eval inline
+forge -e 'println("hello!")' # eval inline
 forge new my-app             # scaffold project
 forge test                   # run tests
 forge chat                   # AI chat mode
 forge fmt                    # format code
 ```
 
-## Dual Syntax (Classic + Natural)
+## Editions: 2027 is the default
 
-Edition 2026 only: edition 2027 (`--edition 2027`, `rfcs/0008-edition-2027.md`) removes every natural form in this table (E0035, `src/parser/removed.rs`; the lexer stops reserving the words, `lexer::token::REMOVED_IN_2027`) and the builtins `say`/`yell`/`whisper` and the GenZ kit (`builtins_registry::REMOVED`, filtered per edition by `globals_in`). `forge fix --edition 2027` (`src/fix.rs`) rewrites 2026 code. Destructuring is `let {a, b: c} = obj` / `let [x, ...rest] = arr` in every edition.
+`Edition::DEFAULT` is `E2027` (`src/semantics/edition.rs`): code that names no edition (a bare file, `-e`, the REPL, `Sandbox`, `forge mcp`, the Python/wasm bindings, `forge learn`) runs under 2027. Write new code, tests, examples and docs in the Classic column only. Edition 2026 stays supported and tested: name it with `--edition 2026` / `edition = "2026"` / `edition::scope(Some(Edition::E2026))`. Its tests live in `tests/edition2026/` (run with `forge --edition 2026 --allow-run test tests/edition2026`), its example in `examples/edition2026/`, and Rust tests of a 2026-only form start with a `// Tests an edition 2026 form.` edition scope; error fixtures use a `// forge-args: --edition 2026` header. Bytecode older than format 1.4 has no edition byte and is always 2026.
+
+The Forge-Unique column below is edition 2026 only: edition 2027 (`rfcs/0008-edition-2027.md`) removes every natural form in this table (E0035, `src/parser/removed.rs`; the lexer stops reserving the words, `lexer::token::REMOVED_IN_2027`) and the builtins `say`/`yell`/`whisper` and the GenZ kit (`builtins_registry::REMOVED`, filtered per edition by `globals_in`). `forge fix --edition 2027` (`src/fix.rs`) rewrites 2026 code. Destructuring is `let {a, b: c} = obj` / `let [x, ...rest] = arr` in every edition.
 
 | Feature     | Classic            | Forge-Unique                |
 | ----------- | ------------------ | --------------------------- |
@@ -51,9 +53,9 @@ Edition 2026 only: edition 2027 (`--edition 2027`, `rfcs/0008-edition-2027.md`) 
 ## Innovation Keywords (unique to Forge)
 
 - `when age { < 13 -> "kid", else -> "senior" }` -- when guards
-- `must expr` -- crash on error with clear message
-- `safe { risky_code() }` -- null-safe execution (statement only)
-- `check name is not empty` -- declarative validation
+- `must expr` -- crash on error with clear message (edition 2026; 2027: `unwrap(expr)`)
+- `safe { risky_code() }` -- null-safe execution, statement only (edition 2026; 2027: `try { } catch e { }`)
+- `check name is not empty` -- declarative validation (edition 2026; 2027: `assert(...)`)
 - `retry 3 times { }` -- automatic retry
 - `timeout 5 seconds { }` -- time-limited execution (experimental)
 - `schedule every 5 minutes { }` -- cron tasks
@@ -61,7 +63,7 @@ Edition 2026 only: edition 2027 (`--edition 2027`, `rfcs/0008-edition-2027.md`) 
 - `ask "prompt"` -- AI/LLM calls
 - `download "url" to "file"` -- file download
 - `crawl "url"` -- web scraping
-- `repeat 5 times { }` -- counted loop
+- `repeat 5 times { }` -- counted loop (edition 2026; 2027: `for _ in range(5) { }`)
 - `wait 2 seconds` -- sleep with units
 
 ## CLI Commands
@@ -104,7 +106,7 @@ Source of truth: `src/stdlib/`. Globals on both engines (registered from `src/bu
 
 ## Core Builtins (beyond modules)
 
-- Output: print, println, eprint, eprintln (stderr), say, yell, whisper
+- Output: print, println, eprint, eprintln (stderr); edition 2026 only: say, yell, whisper
 - Types: str, int, float, type, typeof
 - Collections: len, push, pop, keys, values, contains, range, enumerate, sum, min_of, max_of, unique, zip, flatten, group_by, chunk, slice, partition
 - Functional: map, filter, reduce, sort (with custom comparator), reverse, find, flat_map, any, all, sample, shuffle
@@ -117,16 +119,16 @@ Source of truth: `src/stdlib/`. Globals on both engines (registered from `src/bu
 - Shell: sh, shell, sh_lines, sh_json, sh_ok, which, cwd, cd, pipe_to
 - System: time, uuid, exit, input, wait, run_command
 - Validation: assert, assert_eq, assert_ne, assert_throws, satisfies
-- GenZ Debug Kit: sus (inspect), bruh (panic), bet (assert), no_cap (assert_eq), ick (assert-false)
-- Execution: cook (profiling), yolo (fire-and-forget), ghost (silent exec), slay (benchmarking)
+- Edition 2026 only (removed in 2027, `builtins_registry::REMOVED`): GenZ Debug Kit sus (inspect), bruh (panic), bet (assert), no_cap (assert_eq), ick (assert-false); cook (profiling), yolo (fire-and-forget), ghost (silent exec), slay (benchmarking)
 - Concurrency: channel, send, receive, try_send, try_receive, select, close
 
 ## Build & Test
 
 ```bash
 cargo build          # 0 errors
-cargo test           # 1,600+ Rust tests pass
-forge --allow-run test --engine both # 640+ Forge tests on VM and interpreter (shell tests need --allow-run)
+cargo test           # 4,700+ Rust tests pass
+forge --allow-run test --engine both # 840+ Forge tests on VM and interpreter (shell tests need --allow-run)
+forge --edition 2026 --allow-run test tests/edition2026 --engine both # the edition 2026 forms
 forge test --coverage # with line coverage report
 tools/bench.sh [--json]    # wall-clock benchmarks (release build); PRs are gated by perf.yml: >15% slower fails unless labelled perf-regression-ok (docs/BENCHMARKS.md)
 ```

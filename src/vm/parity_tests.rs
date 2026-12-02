@@ -371,7 +371,7 @@ fn cross_backend_parity_object_destructure() {
     assert_cross_backend_value(
         r#"
         let point = { x: 20, y: 22 }
-        unpack { x, y } from point
+        let { x, y } = point
         fn add(a, b) { return a + b }
         add(x, y)
         "#,
@@ -384,7 +384,7 @@ fn cross_backend_parity_array_destructure_without_rest() {
     assert_cross_backend_value(
         r#"
         let values = [10, 32]
-        unpack [left, right] from values
+        let [left, right] = values
         left + right
         "#,
         "42",
@@ -396,7 +396,7 @@ fn cross_backend_parity_array_destructure_with_rest() {
     assert_cross_backend_value(
         r#"
         let values = [1, 2, 3]
-        unpack [first, ...rest] from values
+        let [first, ...rest] = values
         [first, rest[0], rest[1]]
         "#,
         "[1, 2, 3]",
@@ -449,6 +449,9 @@ fn cross_backend_parity_try_catch_after_loop_continue() {
 
 #[test]
 fn cross_backend_parity_safe_block_swallows_error() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     assert_cross_backend_value(
         r#"
         let mut status = "ok"
@@ -1076,12 +1079,18 @@ fn vm_diff_equal() {
 
 #[test]
 fn vm_genz_debug() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     // sus outputs to stderr — just verify it doesn't crash and returns the value
     assert_eq!(run_on_vm_value("sus(42)"), "42");
 }
 
 #[test]
 fn vm_bet_no_cap() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     // bet(true) and no_cap(1, 1) should not crash
     run_on_vm("bet(true)");
     run_on_vm("no_cap(1, 1)");
@@ -1148,11 +1157,11 @@ fn parity_bool_ordering_is_error() {
 
 #[test]
 fn parity_yield_is_a_runtime_error_not_dropped() {
-    assert_cross_backend_error_contains("emit 1\n3", "yield/emit is not supported yet");
+    assert_cross_backend_error_contains("yield 1\n3", "yield/emit is not supported yet");
     // Inside a hot function (the eager JIT tier sees it on the first call):
     // the error must surface, never be swallowed by native code.
     assert_cross_backend_error_contains(
-        "fn gen(n) {\n    emit n\n    return n\n}\nlet mut i = 0\nwhile i < 50 {\n    gen(i)\n    i = i + 1\n}\n3",
+        "fn gen(n) {\n    yield n\n    return n\n}\nlet mut i = 0\nwhile i < 50 {\n    gen(i)\n    i = i + 1\n}\n3",
         "yield/emit is not supported yet",
     );
 }
@@ -1265,6 +1274,9 @@ fn parity_return_inside_if_expression_returns_from_function() {
 
 #[test]
 fn parity_check_between_bounds() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     assert_cross_backend_value(
         "let x = 5\ncheck x between 1 && 10\ncheck x between 1 and 10\ncheck x between 1.0 and 10.0\ncheck 2.5 between 1 and 10\ncheck x between 0 - 1 and 2 * 5\n\"ok\"",
         "ok",
@@ -1371,6 +1383,9 @@ fn parity_stdlib_modules_exist_on_both_engines() {
 
 #[test]
 fn parity_check_statement_is_enforced() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     assert_cross_backend_error_contains(
         "let name = \"\"\ncheck name is not empty\n1",
         "check failed",
@@ -1388,6 +1403,9 @@ fn parity_immutable_reassign_is_catchable() {
 
 #[test]
 fn parity_native_callers_observe_errors_before_outer_try() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     // yolo/assert_throws swallow errors from the closure they call; an
     // enclosing try must not intercept them first.
     assert_cross_backend_value(
@@ -1454,6 +1472,9 @@ fn vm_many_try_blocks_reuse_registers() {
 
 #[test]
 fn registry_globals_and_modules_exist_on_both_engines() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     use crate::interpreter::Value as IV;
     let interp = Interpreter::new();
     let vm = VM::new();

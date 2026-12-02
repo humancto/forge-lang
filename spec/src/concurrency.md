@@ -43,7 +43,7 @@ Errors in spawned tasks do not crash the parent task. If a spawned task encounte
 
 ```forge
 spawn { let x = 1 / 0 }    // prints error to stderr, does not crash parent
-say "still running"          // executes normally
+println("still running")          // executes normally
 ```
 
 ## Subsections

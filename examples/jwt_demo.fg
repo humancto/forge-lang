@@ -1,7 +1,7 @@
 // JWT Demo — Authentication with JSON Web Tokens
 // Forge v0.4.0
 
-say "=== JWT Authentication Demo ==="
+println("=== JWT Authentication Demo ===")
 
 // 1. Sign a token (classic syntax)
 let secret = "my-super-secret-key-2024"
@@ -16,25 +16,25 @@ let token = jwt.sign({
 // The token embeds issue/expiry timestamps, so print only its fixed header
 // segment (keeps the example's output deterministic).
 let parts = split(token, ".")
-say "Token: " + parts[0] + ".<payload>.<signature> (" + str(len(parts)) + " parts)"
+println("Token: " + parts[0] + ".<payload>.<signature> (" + str(len(parts)) + " parts)")
 
 // 2. Verify the token (natural syntax)
-set claims to jwt.verify(token, secret)
-say "User: " + claims.name
-say "Role: " + claims.role
-say "Issuer: " + claims.iss
+let claims = jwt.verify(token, secret)
+println("User: " + claims.name)
+println("Role: " + claims.role)
+println("Issuer: " + claims.iss)
 
 // 3. Decode without verification (for debugging)
-set decoded to jwt.decode(token)
-say "Algorithm: " + decoded.header.alg
-say "Payload keys: " + str(keys(decoded.payload))
+let decoded = jwt.decode(token)
+println("Algorithm: " + decoded.header.alg)
+println("Payload keys: " + str(keys(decoded.payload)))
 
 // 4. Check validity (returns bool)
-say "Valid with correct secret: " + str(jwt.valid(token, secret))
-say "Valid with wrong secret: " + str(jwt.valid(token, "wrong"))
+println("Valid with correct secret: " + str(jwt.valid(token, secret)))
+println("Valid with wrong secret: " + str(jwt.valid(token, "wrong")))
 
 // 5. Token with nested claims
-set api_token to jwt.sign({
+let api_token = jwt.sign({
     user: {
         id: 42,
         roles: ["read", "write", "admin"]
@@ -48,8 +48,8 @@ set api_token to jwt.sign({
     subject: "api-access"
 })
 
-set api_claims to jwt.verify(api_token, secret)
-say "API User ID: " + str(api_claims.user.id)
-say "Permissions: " + str(api_claims.permissions)
+let api_claims = jwt.verify(api_token, secret)
+println("API User ID: " + str(api_claims.user.id))
+println("Permissions: " + str(api_claims.permissions))
 
-say "=== Demo Complete ==="
+println("=== Demo Complete ===")

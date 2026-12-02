@@ -30,7 +30,7 @@ A bare carriage return (`\r` without a following `\n`) is not treated as a line 
 A Forge source file consists of a sequence of top-level statements executed in order. There is no required `main` function, module declaration, or package header. The simplest valid Forge program is:
 
 ```forge
-say "hello"
+println("hello")
 ```
 
 Forge programs are executed from the first statement to the last, top to bottom. Functions and type definitions are hoisted conceptually in that they can be referenced before their textual position, but side effects in top-level statements execute in source order.

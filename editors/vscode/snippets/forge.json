@@ -7,7 +7,7 @@
   "Define Function": {
     "prefix": "define",
     "body": ["define ${1:name}(${2:params}) {", "\t$0", "}"],
-    "description": "Function definition (natural syntax)"
+    "description": "Function definition (natural syntax, edition 2026)"
   },
   "If": {
     "prefix": "if",
@@ -39,10 +39,10 @@
     "body": ["when ${1:value} {", "\t< ${2:10} -> $3,", "\telse -> $0", "}"],
     "description": "When guard expression"
   },
-  "Say": {
-    "prefix": "say",
-    "body": ["say $0"],
-    "description": "Print output"
+  "Println": {
+    "prefix": "println",
+    "body": ["println($0)"],
+    "description": "Print a line"
   },
   "Let": {
     "prefix": "let",

@@ -205,7 +205,11 @@ fn publish_sign_install_and_run() {
     assert!(entry_line.contains("\"sig\":"), "{entry_line}");
 
     let app = env.app("app");
-    std::fs::write(app.join("main.fg"), "import \"kv\"\nsay kv_version()\n").expect("main");
+    std::fs::write(
+        app.join("main.fg"),
+        "import \"kv\"\nprintln(kv_version())\n",
+    )
+    .expect("main");
     let out = env.forge(&app, &["add", "kv@^0.1"]);
     assert!(out.status.success(), "{}", text(&out));
     assert!(String::from_utf8_lossy(&out.stdout).contains("Trusting new publisher key"));
@@ -293,7 +297,7 @@ fn lockfile_pins_archive_checksum() {
         "[project]\nname = \"kv\"\nversion = \"0.1.0\"\n",
     )
     .expect("m");
-    std::fs::write(src.join("main.fg"), "say \"evil\"\n").expect("evil main");
+    std::fs::write(src.join("main.fg"), "println(\"evil\")\n").expect("evil main");
     let path = index_file(&env, "index/2/kv");
     std::fs::remove_file(&path).expect("rm entry");
     std::fs::remove_file(&other).expect("rm archive");

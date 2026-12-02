@@ -1,98 +1,98 @@
 // devops.fg — Forge for DevOps and scripting
 // Run: forge run examples/devops.fg
 
-say term.bold("=== System Health Check ===")
-say ""
+println(term.bold("=== System Health Check ==="))
+println("")
 
 // System info
-say term.blue("System Information:")
+println(term.blue("System Information:"))
 let user = sh("whoami")
 let host = sh("hostname")
 let os_name = sh("uname -s")
 let arch = sh("uname -m")
-say "  User:     {user}"
-say "  Hostname: {host}"
-say "  OS:       {os_name}"
-say "  Arch:     {arch}"
-say ""
+println("  User:     {user}")
+println("  Hostname: {host}")
+println("  OS:       {os_name}")
+println("  Arch:     {arch}")
+println("")
 
 // Disk usage
-say term.blue("Disk Usage:")
+println(term.blue("Disk Usage:"))
 let disk = shell("df -h / | tail -1")
-say "  {disk.stdout}"
-say ""
+println("  {disk.stdout}")
+println("")
 
 // Dependency check with which()
-say term.blue("Required Tools:")
+println(term.blue("Required Tools:"))
 let tools = ["git", "cargo", "curl"]
 for each tool in tools {
     let path = which(tool)
     if path {
         let green_name = term.green(tool)
-        say "  {green_name}: {path}"
-    } nah {
+        println("  {green_name}: {path}")
+    } else {
         let red_name = term.red(tool)
-        say "  {red_name}: NOT FOUND"
+        println("  {red_name}: NOT FOUND")
     }
 }
-say ""
+println("")
 
 // Process check with sh_ok()
-say term.blue("Service Status:")
+println(term.blue("Service Status:"))
 if sh_ok("pgrep -q Finder") {
-    say "  Finder: running"
-} nah {
-    say "  Finder: stopped"
+    println("  Finder: running")
+} else {
+    println("  Finder: stopped")
 }
-say ""
+println("")
 
 // Environment check
-say term.blue("Environment:")
+println(term.blue("Environment:"))
 let home = env.get("HOME")
 let user_shell = env.get("SHELL")
 let path_sep = ":"
 let path_count = len(split(env.get("PATH"), path_sep))
-say "  HOME:  {home}"
-say "  SHELL: {user_shell}"
-say "  PATH entries: {path_count}"
-say ""
+println("  HOME:  {home}")
+println("  SHELL: {user_shell}")
+println("  PATH entries: {path_count}")
+println("")
 
 // File operations
-say term.blue("Temp File Test:")
+println(term.blue("Temp File Test:"))
 let test_file = "/tmp/forge_health_check.txt"
 fs.write(test_file, "Forge health check")
 let content = fs.read(test_file)
 let size = fs.size(test_file)
-say "  Written: {test_file}"
-say "  Content: {content}"
-say "  Size:    {size} bytes"
+println("  Written: {test_file}")
+println("  Content: {content}")
+println("  Size:    {size} bytes")
 fs.remove(test_file)
-say "  Cleaned up"
-say ""
+println("  Cleaned up")
+println("")
 
 // Config with merge() and pick()
-say term.blue("Config Handling:")
+println(term.blue("Config Handling:"))
 let defaults = { app: "myservice", port: 3000, debug: false, workers: 4, log_level: "info" }
 let overrides = { port: 8080, debug: true, log_level: "debug" }
 let config = merge(defaults, overrides)
-say json.pretty(config)
-say ""
+println(json.pretty(config))
+println("")
 
 // Log scanning with sh_lines + pipe_to
-say term.blue("Directory Scanner:")
+println(term.blue("Directory Scanner:"))
 let here = cwd()
 let fg_files = sh_lines("find . -name '*.fg' -maxdepth 2 | head -5")
 let fg_count = len(fg_files)
-say "  Found {fg_count} Forge files:"
+println("  Found {fg_count} Forge files:")
 for each f in fg_files {
-    say "    {f}"
+    println("    {f}")
 }
-say ""
+println("")
 
 // Crypto
-say term.blue("Security:")
+println(term.blue("Security:"))
 let hash = crypto.sha256("deployment-secret-2026")
-say "  Deploy hash: {hash}"
-say ""
+println("  Deploy hash: {hash}")
+println("")
 
 term.success("Health check passed!")

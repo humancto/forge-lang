@@ -17,9 +17,9 @@ When `spawn` is used as a statement, the block is executed concurrently and its 
 
 ```forge
 spawn {
-    say "running in background"
+    println("running in background")
 }
-say "continues immediately"
+println("continues immediately")
 ```
 
 The parent does not wait for the spawned task to complete. The spawned block runs independently.
@@ -64,10 +64,10 @@ The spawned task receives a clone of the parent's environment at the point of th
 ```forge
 let x = 10
 spawn {
-    say x        // 10 — sees parent's x
+    println(x)        // 10 — sees parent's x
     let x = 20   // shadows, does not affect parent
 }
-say x            // 10 — parent's x unchanged
+println(x)            // 10 — parent's x unchanged
 ```
 
 ## Return Values
@@ -103,7 +103,7 @@ spawn {
     let x = 1 / 0    // error: division by zero
 }
 // Parent continues normally
-say "still running"
+println("still running")
 ```
 
 When the handle is awaited, the result is `null`:
@@ -125,7 +125,7 @@ let b = spawn { return 20 }
 
 let va = await a    // 10
 let vb = await b    // 20
-say va + vb         // 30
+println(va + vb)         // 30
 ```
 
 Tasks run concurrently in separate threads. The order of completion is non-deterministic.

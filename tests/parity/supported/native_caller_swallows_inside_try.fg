@@ -1,10 +1,10 @@
-// expect: swallowed:None
+// expect: swallowed
 // A builtin that swallows errors from the closure it calls sees the error
 // before an enclosing try/catch does.
 let mut out = "none"
 try {
-    let r = yolo(fn() { return 1 / 0 })
-    out = "swallowed:" + str(r)
+    assert_throws(fn() { return 1 / 0 })
+    out = "swallowed"
 } catch e {
     out = "caught"
 }

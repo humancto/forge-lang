@@ -1,21 +1,21 @@
 // testing_framework_test.fg — Test framework features
 
 @test
-define test_assert_ne() {
+fn test_assert_ne() {
     assert_ne(1, 2)
     assert_ne("hello", "world")
     assert_ne(true, false)
 }
 
 @test
-define test_assert_throws() {
+fn test_assert_throws() {
     assert_throws(fn() {
         let x = 1 / 0
     })
 }
 
 @test
-define test_assert_throws_with_error() {
+fn test_assert_throws_with_error() {
     assert_throws(fn() {
         assert(false)
     })
@@ -23,12 +23,12 @@ define test_assert_throws_with_error() {
 
 @test
 @skip
-define test_this_is_skipped() {
+fn test_this_is_skipped() {
     assert(false, "this should never run")
 }
 
 @test
-define test_structured_error() {
+fn test_structured_error() {
     let mut err_msg = ""
     let mut err_type = ""
     try {
@@ -42,7 +42,7 @@ define test_structured_error() {
 }
 
 @test
-define test_error_type_classification() {
+fn test_error_type_classification() {
     let mut caught_type = ""
     try {
         let x = undefined_var_xyz

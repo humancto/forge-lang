@@ -1,5 +1,7 @@
 # Syntax Mapping
 
+> **Edition 2026 only.** The natural column of this table belongs to edition 2026. Edition 2027, the default since Forge 0.12, removed it (the classic column is the one syntax); run this page's examples with `forge --edition 2026`, and see [`docs/editions/2027.md`](https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md) for the replacements (`forge fix --edition 2027` rewrites old code).
+
 Complete mapping between classic and natural forms. Both compile to identical AST nodes.
 
 ## Variables

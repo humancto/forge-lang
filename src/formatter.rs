@@ -903,6 +903,9 @@ mod tests {
 
     #[test]
     fn joins_else_and_catch_onto_the_closing_brace() {
+        // Tests an edition 2026 form.
+        let _edition =
+            crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
         assert_eq!(
             fmt("if x {\nsay 1\n}\nelse {\nsay 2\n}\n"),
             "if x {\n    say 1\n} else {\n    say 2\n}\n"

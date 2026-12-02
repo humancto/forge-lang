@@ -438,8 +438,8 @@ class Task:
             return None
 
     def applies_to(self, edition):
-        """Whether the task is scored under `edition` (None: the default, 2026)."""
-        return (edition or "2026") in self.editions
+        """Whether the task is scored under `edition` (None: the default, 2027)."""
+        return (edition or "2027") in self.editions
 
     def reference(self, lang):
         return os.path.join(self.dir, "reference." + LANGS[lang]["ext"])
@@ -1539,7 +1539,8 @@ def validation_configs(forge, task, quick, python_cfg=None):
         pairs = [("vm", eds[0]), ("interp", eds[-1])]
     else:
         pairs = [(engine, ed) for ed in eds for engine in ("vm", "interp")]
-    configs = [RunConfig("forge", forge, engine, None if ed == "2026" else ed)
+    # The default edition (2027) runs without a flag; 2026 is named.
+    configs = [RunConfig("forge", forge, engine, None if ed == "2027" else ed)
                for engine, ed in pairs]
     if python_cfg is not None:
         configs.append(python_cfg)
@@ -2053,7 +2054,7 @@ def cmd_score(args):
     if skipped:
         report["skipped"] = skipped
         print("skipped (not scored in edition {}): {}".format(
-            args.edition or "2026", ", ".join(skipped)))
+            args.edition or "2027", ", ".join(skipped)))
     name = args.report_name
     with open(os.path.join(run, name + ".json"), "w") as f:
         json.dump(report, f, indent=2)
@@ -2110,7 +2111,7 @@ def build_report(meta, cfg, results):
         "settings": {
             "lang": cfg.lang,
             "engine": cfg.engine if cfg.lang == "forge" else None,
-            "edition": (cfg.edition or "2026") if cfg.lang == "forge" else None,
+            "edition": (cfg.edition or "2027") if cfg.lang == "forge" else None,
             "scored": datetime.datetime.now().isoformat(timespec="seconds"),
         },
         "summary": summary,
@@ -2423,16 +2424,17 @@ def selftest_v2_features(forge, args, expect):
         # Edition pinning.
         pinned = make_selftest_task(root, "typed", {
             "id": "st_pinned", "editions": ["2027"], "expected_stdout": "1\n"}, {})
-        check(not pinned.applies_to(None) and pinned.applies_to("2027"), "applies_to")
+        check(pinned.applies_to(None) and pinned.applies_to("2027")
+              and not pinned.applies_to("2026"), "applies_to")
         labels = [c.label() for c in validation_configs(forge, pinned, False)]
-        check(labels == ["forge-vm-2027", "forge-interp-2027"], "pinned configs {}".format(labels))
+        check(labels == ["forge-vm", "forge-interp"], "pinned configs {}".format(labels))
         labels = [c.label() for c in validation_configs(forge, pinned, True)]
-        check(labels == ["forge-vm-2027", "forge-interp-2027"], "pinned quick configs")
+        check(labels == ["forge-vm", "forge-interp"], "pinned quick configs")
         check("--edition 2027" in user_prompt(pinned, "forge")
               and user_prompt(pinned, "python") == "selftest", "pinned prompt note")
         both = make_selftest_task(root, "data", {"id": "st_both", "expected_stdout": ""}, {})
         labels = [c.label() for c in validation_configs(forge, both, True)]
-        check(labels == ["forge-vm", "forge-interp-2027"], "quick configs unchanged")
+        check(labels == ["forge-vm-2026", "forge-interp"], "quick configs unchanged")
 
         # Timing-sensitive tasks run alone, after the others, in order.
         timed = make_selftest_task(root, "parallel", {"id": "st_timed", "expected_stdout": ""}, {})

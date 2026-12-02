@@ -12,7 +12,7 @@ pip install forge-lang
 ```python
 from forge_lang import Sandbox
 
-print(Sandbox().run('say "hello from Forge"').stdout)   # hello from Forge
+print(Sandbox().run('println("hello from Forge")').stdout)   # hello from Forge
 ```
 
 Wheels are `abi3` (one wheel per platform for CPython 3.9+) for Linux,
@@ -45,7 +45,7 @@ sb = Sandbox(
 
 result = sb.run(f'''
 fs.write("{work}/notes.txt", "remember the milk")
-say fs.read("{work}/notes.txt")
+println(fs.read("{work}/notes.txt"))
 ''')
 print(result.stdout)                   # remember the milk
 ```
@@ -95,7 +95,7 @@ program.
 from forge_lang import Sandbox, ForgePermissionError
 
 try:
-    Sandbox().run('say "listing..."\nsay sh("ls /")')
+    Sandbox().run('println("listing...")\nprintln(sh("ls /"))')
 except ForgePermissionError as e:
     print(e)          # permission denied: run ...
     print(e.stdout)   # listing...
@@ -180,7 +180,7 @@ A program the model might send:
 let repos = http.get("https://api.github.com/orgs/rust-lang/repos").json
 let names = map(repos, fn(r) { return r.name })
 fs.write("./workspace/out/repos.txt", join(names, "\n"))
-say "saved {len(names)} repos"
+println("saved {len(names)} repos")
 ```
 
 `llms.txt` at the root of the Forge repository is a compact language

@@ -35,10 +35,10 @@ const storage = {
 const DEFAULT_CODE = `// Welcome to the Forge playground!
 // Press Run (Ctrl/⌘ + Enter). Take the tour for a guided start.
 
-set name to "World"
-say "Hello, {name}!"
+let name = "World"
+println("Hello, {name}!")
 
-define fizzbuzz(n) {
+fn fizzbuzz(n) {
     return when n % 15 {
         == 0 -> "FizzBuzz",
         else -> when n % 3 {
@@ -49,7 +49,7 @@ define fizzbuzz(n) {
 }
 
 for i in range(1, 16) {
-    say fizzbuzz(i)
+    println(fizzbuzz(i))
 }
 `;
 

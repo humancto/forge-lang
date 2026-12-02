@@ -28,27 +28,27 @@ def fs_path(p: pathlib.Path) -> str:
 
 
 def test_run_captures_stdout():
-    res = Sandbox().run('say "hi"\nprint("a")\nprintln(1 + 2)')
+    res = Sandbox().run('println("hi")\nprint("a")\nprintln(1 + 2)')
     assert isinstance(res, forge_lang.Result)
     assert res.stdout == "hi\na3\n"
 
 
-def test_natural_syntax_and_functions():
+def test_functions_and_loops():
     code = """
-define square(n) { return n * n }
-set mut total to 0
+fn square(n) { return n * n }
+let mut total = 0
 for x in [1, 2, 3] { total = total + square(x) }
-say "total: {total}"
+println("total: {total}")
 """
     assert Sandbox().run(code).stdout == "total: 14\n"
 
 
 def test_sandbox_is_reusable_and_runs_are_isolated():
     sb = Sandbox()
-    assert sb.run("let x = 41\nsay x + 1").stdout == "42\n"
+    assert sb.run("let x = 41\nprintln(x + 1)").stdout == "42\n"
     # A fresh interpreter per run: `x` from the previous run is gone.
     with pytest.raises(ForgeRuntimeError):
-        sb.run("say x")
+        sb.run("println(x)")
 
 
 def test_version_and_capabilities():
@@ -69,7 +69,7 @@ def test_repr():
 @pytest.mark.parametrize("engine", ["vm", "interp"])
 def test_both_engines_run_contained(engine):
     sb = forge_lang.Sandbox(engine=engine, max_time=5)
-    assert sb.run('say 6 * 7').stdout == "42\n"
+    assert sb.run('println(6 * 7)').stdout == "42\n"
     with pytest.raises(forge_lang.ForgePermissionError):
         sb.run('sh("echo escaped")')
     assert f"engine='{engine}'" in repr(sb)
@@ -117,7 +117,7 @@ def test_syntax_error():
 
 def test_runtime_error_keeps_prior_output_and_line():
     with pytest.raises(ForgeRuntimeError) as exc:
-        Sandbox().run('say "before"\nlet x = 1 / 0')
+        Sandbox().run('println("before")\nlet x = 1 / 0')
     e = exc.value
     assert e.kind == "runtime"
     assert e.stdout == "before\n"
@@ -127,7 +127,7 @@ def test_runtime_error_keeps_prior_output_and_line():
 
 def test_permission_error_is_default():
     with pytest.raises(ForgePermissionError) as exc:
-        Sandbox().run('say "start"\nsay env.get("HOME")')
+        Sandbox().run('println("start")\nprintln(env.get("HOME"))')
     e = exc.value
     assert e.kind == "permission_denied"
     assert str(e).startswith("permission denied: env")
@@ -151,7 +151,7 @@ def test_every_capability_is_denied_by_default(code, cap):
 
 def test_grant_by_name():
     out = Sandbox(allow=["env"]).run(
-        'env.set("FORGE_PY_T", "1")\nsay env.get("FORGE_PY_T")'
+        'env.set("FORGE_PY_T", "1")\nprintln(env.get("FORGE_PY_T"))'
     )
     assert out.stdout == "1\n"
 
@@ -159,7 +159,7 @@ def test_grant_by_name():
 def test_timeout_of_infinite_loop():
     start = time.monotonic()
     with pytest.raises(ForgeTimeoutError) as exc:
-        Sandbox(max_time=0.3).run('say "start"\nwhile true { }')
+        Sandbox(max_time=0.3).run('println("start")\nwhile true { }')
     elapsed = time.monotonic() - start
     e = exc.value
     assert e.kind == "timeout"
@@ -177,25 +177,25 @@ def test_timeout_does_not_wait_for_blocking_sleep():
 
 def test_output_limit():
     with pytest.raises(ForgeOutputLimitError) as exc:
-        Sandbox(max_output=1000, max_time=20).run('while true { say "spam spam" }')
+        Sandbox(max_output=1000, max_time=20).run('while true { println("spam spam") }')
     e = exc.value
     assert e.kind == "output_limit"
     assert e.limit == 1000
     assert len(e.stdout) <= 1000
     assert e.stdout.startswith("spam")
     # Under the limit is fine.
-    assert Sandbox(max_output=10).run('say "ok"').stdout == "ok\n"
+    assert Sandbox(max_output=10).run('println("ok")').stdout == "ok\n"
 
 
 @pytest.mark.parametrize("engine", ["vm", "interp"])
 def test_stderr_and_logs_are_captured(engine):
     res = Sandbox(engine=engine).run(
-        'say "out"\neprintln("err")\nlog.warn("disk low")\n'
+        'println("out")\neprintln("err")\nlog.warn("disk low")\n'
         'let h = spawn { eprintln("from task") }\nawait h'
     )
     assert res.stdout == "out\n"
     assert res.stderr == "err\n[warn] disk low\nfrom task\n"
-    assert Sandbox(engine=engine).run('say "x"').stderr == ""
+    assert Sandbox(engine=engine).run('println("x")').stderr == ""
 
 
 @pytest.mark.parametrize("engine", ["vm", "interp"])
@@ -214,7 +214,7 @@ def test_errors_carry_stderr_and_stderr_counts_against_max_output(engine):
 
 def test_fuel_limit_is_deterministic():
     with pytest.raises(forge_lang.ForgeFuelExhaustedError) as exc:
-        Sandbox(max_fuel=10_000).run('say "start"\nwhile true { }')
+        Sandbox(max_fuel=10_000).run('println("start")\nwhile true { }')
     e = exc.value
     assert isinstance(e, ForgeError)
     assert e.kind == "fuel_exhausted"
@@ -222,7 +222,7 @@ def test_fuel_limit_is_deterministic():
     assert e.stdout == "start\n"
     assert e.code is None
     # The same program and budget stop at the same step: same output.
-    count = "let mut i = 0\nwhile true { i = i + 1\n if i % 100 == 0 { say i } }"
+    count = "let mut i = 0\nwhile true { i = i + 1\n if i % 100 == 0 { println(i) } }"
     outs = set()
     for _ in range(3):
         with pytest.raises(forge_lang.ForgeFuelExhaustedError) as again:
@@ -230,11 +230,11 @@ def test_fuel_limit_is_deterministic():
         outs.add(again.value.stdout)
     assert len(outs) == 1
     # Enough fuel: the run completes.
-    assert Sandbox(max_fuel=1_000_000).run('say "ok"').stdout == "ok\n"
+    assert Sandbox(max_fuel=1_000_000).run('println("ok")').stdout == "ok\n"
 
 
 def test_fuel_exhaustion_cannot_be_caught():
-    code = 'try {\n  while true { }\n} catch e {\n  say "caught"\n}'
+    code = 'try {\n  while true { }\n} catch e {\n  println("caught")\n}'
     with pytest.raises(forge_lang.ForgeFuelExhaustedError) as exc:
         Sandbox(max_fuel=10_000).run(code)
     assert "caught" not in exc.value.stdout
@@ -248,7 +248,7 @@ def test_memory_limit():
     e = exc.value
     assert e.kind == "memory_limit"
     assert e.limit == 8 * 1024 * 1024
-    assert Sandbox(max_memory=64 * 1024 * 1024).run("say 1 + 1").stdout == "2\n"
+    assert Sandbox(max_memory=64 * 1024 * 1024).run("println(1 + 1)").stdout == "2\n"
 
 
 @pytest.mark.parametrize("kwargs", [{"max_fuel": 0}, {"max_memory": 0}])
@@ -298,7 +298,7 @@ def test_cancel_token_from_another_thread():
     start = time.monotonic()
     try:
         with pytest.raises(ForgeCancelledError) as exc:
-            Sandbox().run('say "started"\nwhile true { }', cancel=token)
+            Sandbox().run('println("started")\nwhile true { }', cancel=token)
     finally:
         timer.cancel()
     assert exc.value.kind == "cancelled"
@@ -307,7 +307,7 @@ def test_cancel_token_from_another_thread():
     assert time.monotonic() - start < 5
     # An already-cancelled token never starts the program.
     with pytest.raises(ForgeCancelledError):
-        Sandbox().run('say "never"', cancel=token)
+        Sandbox().run('println("never")', cancel=token)
 
 
 def test_keyboard_interrupt_stops_the_run():
@@ -330,7 +330,7 @@ def test_keyboard_interrupt_stops_the_run():
 def test_fs_denied_without_grant(tmp_path):
     (tmp_path / "in.txt").write_text("hello")
     with pytest.raises(ForgePermissionError, match="permission denied: fs.read"):
-        Sandbox().run(f'say fs.read("{fs_path(tmp_path / "in.txt")}")')
+        Sandbox().run(f'println(fs.read("{fs_path(tmp_path / "in.txt")}"))')
     with pytest.raises(ForgePermissionError, match="permission denied: fs.write"):
         Sandbox().run(f'fs.write("{fs_path(tmp_path / "out.txt")}", "x")')
     assert not (tmp_path / "out.txt").exists()
@@ -346,12 +346,12 @@ def test_fs_scoped_to_temp_dir(tmp_path):
     d = fs_path(data)
     out = sb.run(
         f'fs.write("{d}/out.txt", fs.read("{d}/in.txt") + "!")\n'
-        f'say fs.read("{d}/out.txt")'
+        f'println(fs.read("{d}/out.txt"))'
     )
     assert out.stdout == "hello!\n"
     assert (data / "out.txt").read_text() == "hello!"
     with pytest.raises(ForgePermissionError, match="fs.read"):
-        sb.run(f'say fs.read("{d}/../secret.txt")')
+        sb.run(f'println(fs.read("{d}/../secret.txt"))')
     with pytest.raises(ForgePermissionError, match="fs.write"):
         sb.run(f'fs.write("{fs_path(tmp_path)}/x.txt", "x")')
     assert not (tmp_path / "x.txt").exists()
@@ -367,8 +367,8 @@ def test_read_only_grant_does_not_allow_writes(tmp_path):
 
 
 def test_check_clean_program():
-    assert forge_lang.check('say "fine"') == []
-    assert Sandbox().check('say "fine"') == []
+    assert forge_lang.check('println("fine")') == []
+    assert Sandbox().check('println("fine")') == []
 
 
 def test_check_reports_parse_error_with_location():
@@ -408,7 +408,7 @@ def test_concurrent_runs_from_many_threads():
 
     def worker(i):
         try:
-            code = f"let mut s = 0\nfor k in range(0, 2000) {{ s = s + k }}\nsay {i} + s"
+            code = f"let mut s = 0\nfor k in range(0, 2000) {{ s = s + k }}\nprintln({i} + s)"
             results[i] = sb.run(code).stdout
         except Exception as e:  # pragma: no cover - reported below
             errors.append(e)
@@ -431,7 +431,7 @@ def test_policies_do_not_leak_between_concurrent_sandboxes():
     def run(sb, name):
         for _ in range(20):
             try:
-                sb.run('say env.has("PATH")')
+                sb.run('println(env.has("PATH"))')
                 outcomes.append((name, "ok"))
             except ForgePermissionError:
                 outcomes.append((name, "denied"))
@@ -493,12 +493,12 @@ def test_code_mode_tool_handler(tmp_path):
     ok = run_forge(
         f'let names = split(fs.read("{w}/names.txt"), "\\n")\n'
         f'fs.write("{w}/out/upper.txt", join(map(names, fn(n) {{ return upper(n) }}), ","))\n'
-        'say "wrote {len(names)} names"'
+        'println("wrote {len(names)} names")'
     )
     assert ok == {"ok": True, "stdout": "wrote 3 names\n"}
     assert (out_dir / "upper.txt").read_text() == "ADA,GRACE,LINUS"
 
     assert run_forge("let y = (")["error"] == "syntax"
-    denied = run_forge(f'say "hi"\nfs.write("{w}/escape.txt", "x")')
+    denied = run_forge(f'println("hi")\nfs.write("{w}/escape.txt", "x")')
     assert denied["error"] == "permission_denied"
     assert denied["stdout"] == "hi\n"

@@ -9,11 +9,11 @@ Forge is dynamically typed and does not perform implicit type coercion between i
 Converts any value to its string representation.
 
 ```forge
-say str(42)       // "42"
-say str(3.14)     // "3.14"
-say str(true)     // "true"
-say str(null)     // "null"
-say str([1, 2])   // "[1, 2]"
+println(str(42))       // "42"
+println(str(3.14))     // "3.14"
+println(str(true))     // "true"
+println(str(null))     // "null"
+println(str([1, 2]))   // "[1, 2]"
 ```
 
 `str()` never fails. Every Forge value has a string representation.
@@ -23,11 +23,11 @@ say str([1, 2])   // "[1, 2]"
 Converts a value to a 64-bit signed integer.
 
 ```forge
-say int("42")     // 42
-say int("100")    // 100
-say int(3.14)     // 3 (truncates toward zero)
-say int(true)     // 1
-say int(false)    // 0
+println(int("42"))     // 42
+println(int("100"))    // 100
+println(int(3.14))     // 3 (truncates toward zero)
+println(int(true))     // 1
+println(int(false))    // 0
 ```
 
 If the input string cannot be parsed as an integer, `int()` produces a runtime error. Always validate user input before converting.
@@ -45,10 +45,10 @@ If the input string cannot be parsed as an integer, `int()` produces a runtime e
 Converts a value to a 64-bit floating-point number.
 
 ```forge
-say float("3.14")  // 3.14
-say float(42)      // 42.0
-say float(true)    // 1.0
-say float(false)   // 0.0
+println(float("3.14"))  // 3.14
+println(float(42))      // 42.0
+println(float(true))    // 1.0
+println(float(false))   // 0.0
 ```
 
 If the input string cannot be parsed as a float, `float()` produces a runtime error.
@@ -68,13 +68,13 @@ If the input string cannot be parsed as a float, `float()` produces a runtime er
 Returns a string describing the runtime type of a value.
 
 ```forge
-say typeof(42)                  // Int
-say typeof(3.14)                // Float
-say typeof("hello")             // String
-say typeof(true)                // Bool
-say typeof(null)                // Null
-say typeof([1, 2, 3])           // Array
-say typeof({ name: "Alice" })   // Object
+println(typeof(42))                  // Int
+println(typeof(3.14))                // Float
+println(typeof("hello"))             // String
+println(typeof(true))                // Bool
+println(typeof(null))                // Null
+println(typeof([1, 2, 3]))           // Array
+println(typeof({ name: "Alice" }))   // Object
 ```
 
 For struct instances, `typeof()` returns the struct name:
@@ -82,14 +82,14 @@ For struct instances, `typeof()` returns the struct name:
 ```forge
 thing Point { x: Int, y: Int }
 let p = Point { x: 1, y: 2 }
-say typeof(p)   // Point
+println(typeof(p))   // Point
 ```
 
 For functions:
 
 ```forge
 fn f() { return 1 }
-say typeof(f)   // Function
+println(typeof(f))   // Function
 ```
 
 ### `type(value)` — Alias for `typeof`
@@ -99,7 +99,7 @@ The `type()` function is an alias for `typeof()`. Both return identical results:
 ```forge
 let value = 3.14
 if type(value) == "Float" {
-    say "It's a float"
+    println("It's a float")
 }
 ```
 
@@ -112,8 +112,8 @@ Forge performs very few implicit conversions:
 When an arithmetic operator has one `Int` operand and one `Float` operand, the integer is implicitly promoted to a float. The result is a `Float`:
 
 ```forge
-say 5 + 2.0    // 7.0 (Int promoted to Float)
-say 10 / 3.0   // 3.3333333333333335
+println(5 + 2.0)    // 7.0 (Int promoted to Float)
+println(10 / 3.0)   // 3.3333333333333335
 ```
 
 ### String Interpolation
@@ -122,7 +122,7 @@ Inside string interpolation (`{expr}`), the expression result is implicitly conv
 
 ```forge
 let n = 42
-say "The answer is {n}"  // "The answer is 42"
+println("The answer is {n}")  // "The answer is 42"
 ```
 
 ### Truthiness
@@ -135,8 +135,8 @@ Operations between incompatible types (e.g., adding a string and an integer) pro
 
 ```forge
 // Error: cannot add String and Int
-// say "age: " + 30
+// println("age: " + 30)
 
 // Correct: convert explicitly
-say "age: " + str(30)
+println("age: " + str(30))
 ```

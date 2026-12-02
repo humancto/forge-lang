@@ -112,7 +112,7 @@ thing Car {
 
 give Engine {
     define rev(it) {
-        say "Vroom! " + str(it.horsepower) + "hp"
+        println("Vroom! " + str(it.horsepower) + "hp")
     }
 }
 

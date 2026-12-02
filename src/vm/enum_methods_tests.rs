@@ -51,7 +51,7 @@ fn vm_enum_method_single_variant_returns_primitive() {
             impl Box {
                 fn peek(it) { return it._0 }
             }
-            say Wrap(42).peek()
+            println(Wrap(42).peek())
             "#
         ),
         vec!["42"]
@@ -72,7 +72,7 @@ fn vm_enum_method_two_variant_dispatch() {
                     }
                 }
             }
-            say Circle(5.0).area()
+            println(Circle(5.0).area())
             "#
         ),
         vec!["78.5"]
@@ -88,7 +88,7 @@ fn vm_enum_method_with_one_extra_arg() {
             impl Box {
                 fn add(it, n) { return it._0 + n }
             }
-            say Wrap(10).add(5)
+            println(Wrap(10).add(5))
             "#
         ),
         vec!["15"]
@@ -104,7 +104,7 @@ fn vm_enum_method_with_multiple_extra_args() {
             impl Box {
                 fn compute(it, a, b, c) { return it._0 + a * b - c }
             }
-            say Wrap(100).compute(2, 3, 4)
+            println(Wrap(100).compute(2, 3, 4))
             "#
         ),
         vec!["102"]
@@ -131,7 +131,7 @@ fn vm_enum_method_returns_same_type_instance() {
                     }
                 }
             }
-            say Circle(2.0).scale(3.0).area_squared()
+            println(Circle(2.0).scale(3.0).area_squared())
             "#
         ),
         vec!["36"]
@@ -159,7 +159,7 @@ fn vm_enum_method_variant_converting() {
                     }
                 }
             }
-            say Circle(3.0).to_square().side()
+            println(Circle(3.0).to_square().side())
             "#
         ),
         vec!["6"]
@@ -176,7 +176,7 @@ fn vm_enum_method_chained_calls() {
                 fn inc(it) { return Wrap(it._0 + 1) }
                 fn get(it) { return it._0 }
             }
-            say Wrap(10).inc().inc().inc().get()
+            println(Wrap(10).inc().inc().inc().get())
             "#
         ),
         vec!["13"]
@@ -196,7 +196,7 @@ fn vm_enum_method_field_destructuring_in_match() {
                     }
                 }
             }
-            say Tuple2(7, 35).sum()
+            println(Tuple2(7, 35).sum())
             "#
         ),
         vec!["42"]
@@ -213,7 +213,7 @@ fn vm_enum_method_calls_another_method_on_it() {
                 fn raw(it) { return it._0 }
                 fn doubled(it) { return it.raw() * 2 }
             }
-            say Wrap(21).doubled()
+            println(Wrap(21).doubled())
             "#
         ),
         vec!["42"]
@@ -230,7 +230,7 @@ fn vm_enum_method_calls_free_function() {
             impl Box {
                 fn via_free(it) { return double(it._0) }
             }
-            say Wrap(21).via_free()
+            println(Wrap(21).via_free())
             "#
         ),
         vec!["42"]
@@ -250,8 +250,8 @@ fn vm_enum_method_let_bindings_and_early_return() {
                     return n
                 }
             }
-            say Wrap(-5).clamp_pos()
-            say Wrap(7).clamp_pos()
+            println(Wrap(-5).clamp_pos())
+            println(Wrap(7).clamp_pos())
             "#
         ),
         vec!["0", "7"]
@@ -272,8 +272,8 @@ fn vm_enum_method_zero_field_plus_data_variant() {
                     }
                 }
             }
-            say Idle.level()
-            say Active(9).level()
+            println(Idle.level())
+            println(Active(9).level())
             "#
         ),
         vec!["0", "9"]
@@ -294,8 +294,8 @@ fn vm_enum_method_predicate_returns_bool() {
                     }
                 }
             }
-            say Circle(1.0).is_circle()
-            say Square(1.0).is_circle()
+            println(Circle(1.0).is_circle())
+            println(Square(1.0).is_circle())
             "#
         ),
         vec!["true", "false"]
@@ -311,7 +311,7 @@ fn vm_enum_method_reads_field_via_underscore_zero() {
             impl Box {
                 fn peek(it) { return it._0 }
             }
-            say Wrap(123).peek()
+            println(Wrap(123).peek())
             "#
         ),
         vec!["123"]
@@ -332,9 +332,9 @@ fn vm_enum_method_match_wildcard_fallthrough() {
                     }
                 }
             }
-            say One.tag()
-            say Two.tag()
-            say Three.tag()
+            println(One.tag())
+            println(Two.tag())
+            println(Three.tag())
             "#
         ),
         vec!["one", "other", "other"]
@@ -356,7 +356,7 @@ fn vm_enum_method_three_variant_type() {
                     }
                 }
             }
-            say Green.hex()
+            println(Green.hex())
             "##
         ),
         vec!["#0f0"]
@@ -373,7 +373,7 @@ fn vm_enum_method_taking_closure() {
                 fn map_val(it, f) { return Wrap(f(it._0)) }
                 fn get(it) { return it._0 }
             }
-            say Wrap(10).map_val(fn(x) { return x + 5 }).get()
+            println(Wrap(10).map_val(fn(x) { return x + 5 }).get())
             "#
         ),
         vec!["15"]
@@ -392,7 +392,7 @@ fn vm_enum_method_closure_captures_it() {
                     return [1, 2, 3].map(fn(x) { return x * it._0 })
                 }
             }
-            say Wrap(10).scale_each()
+            println(Wrap(10).scale_each())
             "#
         ),
         vec!["[10, 20, 30]"]
@@ -416,7 +416,7 @@ fn vm_enum_method_recursive_on_nested_adt() {
                     }
                 }
             }
-            say Node(Leaf(1), Node(Leaf(2), Leaf(3))).sum()
+            println(Node(Leaf(1), Node(Leaf(2), Leaf(3))).sum())
             "#
         ),
         vec!["6"]
@@ -425,6 +425,9 @@ fn vm_enum_method_recursive_on_nested_adt() {
 
 #[test]
 fn vm_enum_method_throws_via_must_err() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let res = vm_run(
         r#"
         type Box = Wrap(int)
@@ -452,7 +455,7 @@ fn vm_enum_method_nested_dispatch_across_methods() {
                 fn b(it) { return it.c() + 2 }
                 fn c(it) { return it._0 + 4 }
             }
-            say Wrap(10).a()
+            println(Wrap(10).a())
             "#
         ),
         vec!["17"]
@@ -468,7 +471,7 @@ fn vm_enum_method_type_annotation_on_arg() {
             impl Box {
                 fn scaled(it, multiplier: float) { return it._0 * multiplier }
             }
-            say Wrap(10).scaled(2.5)
+            println(Wrap(10).scaled(2.5))
             "#
         ),
         vec!["25"]
@@ -492,7 +495,7 @@ fn vm_enum_method_via_map() {
                 }
             }
             let shapes = [Circle(1.0), Square(2.0), Circle(3.0)]
-            say shapes.map(fn(shape) { return shape.area_squared() })
+            println(shapes.map(fn(shape) { return shape.area_squared() }))
             "#
         ),
         vec!["[1, 4, 9]"]
@@ -514,7 +517,7 @@ fn vm_enum_method_via_filter() {
                 }
             }
             let shapes = [Circle(1.0), Square(2.0), Circle(3.0)]
-            say shapes.filter(fn(s) { return s.is_circle() }).len()
+            println(shapes.filter(fn(s) { return s.is_circle() }).len())
             "#
         ),
         vec!["2"]
@@ -536,7 +539,7 @@ fn vm_enum_method_via_reduce() {
                 }
             }
             let shapes = [Square(2.0), Square(3.0), Square(4.0)]
-            say shapes.reduce(0.0, fn(acc, shape) { return acc + shape.area_squared() })
+            println(shapes.reduce(0.0, fn(acc, shape) { return acc + shape.area_squared() }))
             "#
         ),
         vec!["29"]
@@ -569,7 +572,7 @@ fn vm_enum_method_via_sort_by_area() {
                 if x.area_squared() > y.area_squared() { return 1 }
                 return 0
             })
-            say sorted.map(fn(shape) { return shape.extent() })
+            println(sorted.map(fn(shape) { return shape.extent() }))
             "#
         ),
         vec!["[2, 4, 5]"]
@@ -650,7 +653,7 @@ fn vm_enum_method_pin_missing_self_return_type() {
                 fn inc(it) -> Self { return Wrap(it._0 + 1) }
                 fn get(it) { return it._0 }
             }
-            say Wrap(5).inc().get()
+            println(Wrap(5).inc().get())
             "#
         ),
         vec!["6"]
@@ -674,7 +677,7 @@ fn vm_enum_pin_spawn_child_vm_missing_type_registry() {
         impl Box {
             fn peek(it) { return it._0 }
         }
-        let h = spawn { say Wrap(99).peek() }
+        let h = spawn { println(Wrap(99).peek()) }
         h.join()
         "#,
     );

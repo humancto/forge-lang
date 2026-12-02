@@ -31,12 +31,12 @@ Both `Some` and `None` are globally available constructors.
 
 ```forge
 let x = Some(42)
-say is_some(x)  // true
-say is_none(x)  // false
+println(is_some(x))  // true
+println(is_none(x))  // false
 
 let y = None
-say is_some(y)  // false
-say is_none(y)  // true
+println(is_some(y))  // false
+println(is_none(y))  // true
 ```
 
 ### Pattern Matching
@@ -47,8 +47,8 @@ Option values are destructured with `match`:
 let value = Some(42)
 
 match value {
-    Some(v) => say "Got: {v}"
-    None => say "Nothing"
+    Some(v) => println("Got: {v}")
+    None => println("Nothing")
 }
 ```
 
@@ -61,11 +61,11 @@ match value {
 
 ```forge
 let x = Some(42)
-say unwrap(x)          // 42
-say unwrap_or(x, 0)    // 42
+println(unwrap(x))          // 42
+println(unwrap_or(x, 0))    // 42
 
 let y = None
-say unwrap_or(y, 0)    // 0
+println(unwrap_or(y, 0))    // 0
 // unwrap(y) would crash with an error
 ```
 
@@ -98,8 +98,8 @@ Result constructors accept both cases: `Ok(42)` and `ok(42)` are equivalent, as 
 
 ```forge
 let result = Ok(42)
-say is_ok(result)   // true
-say is_err(result)  // false
+println(is_ok(result))   // true
+println(is_err(result))  // false
 ```
 
 ### Pattern Matching
@@ -116,8 +116,8 @@ fn parse_number(s) {
 }
 
 match parse_number("42") {
-    Ok(n) => say "Parsed: {n}"
-    Err(msg) => say "Error: {msg}"
+    Ok(n) => println("Parsed: {n}")
+    Err(msg) => println("Error: {msg}")
 }
 ```
 
@@ -130,11 +130,11 @@ match parse_number("42") {
 
 ```forge
 let result = Ok(42)
-say unwrap(result)          // 42
-say unwrap_or(result, 0)    // 42
+println(unwrap(result))          // 42
+println(unwrap_or(result, 0))    // 42
 
 let err = Err("failed")
-say unwrap_or(err, 0)       // 0
+println(unwrap_or(err, 0))       // 0
 ```
 
 ## The `?` Operator
@@ -154,13 +154,13 @@ fn read_config(path) {
 
 fn start_server() {
     let config = read_config("server.toml")?
-    say "Starting with config: {config}"
+    println("Starting with config: {config}")
     return Ok(true)
 }
 
 match start_server() {
-    Ok(_) => say "Server started"
-    Err(msg) => say "Failed: {msg}"
+    Ok(_) => println("Server started")
+    Err(msg) => println("Failed: {msg}")
 }
 ```
 
@@ -191,7 +191,7 @@ The `safe` block catches any errors within its body and returns `null` instead o
 ```forge
 safe {
     let result = risky_operation()
-    say result
+    println(result)
 }
 // If risky_operation() fails, execution continues here
 ```

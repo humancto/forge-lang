@@ -218,7 +218,7 @@ fn mcp_full_session_over_stdio_on(engine: &str) {
         .is_some_and(|r| r.contains(&json!("code"))));
 
     // Happy path.
-    let ok = server.call("run_forge", json!({"code": "say 1 + 2"}));
+    let ok = server.call("run_forge", json!({"code": "println(1 + 2)"}));
     assert_eq!(text(&ok), "3\n");
     assert!(ok.get("isError").is_none(), "{ok}");
     assert_eq!(ok["structuredContent"]["ok"], true);
@@ -227,13 +227,13 @@ fn mcp_full_session_over_stdio_on(engine: &str) {
     // io.print, the io.prompt prompt and input() (stdin is /dev/null).
     let quiet = server.call(
         "run_forge",
-        json!({"code": "let h = spawn { say \"task\" }\nawait h\nio.print(\"raw\")\nlet a = io.prompt(\"PROMPT> \")\nlet b = input()\nsay \"[\" + a + b + \"]\""}),
+        json!({"code": "let h = spawn { println(\"task\") }\nawait h\nio.print(\"raw\")\nlet a = io.prompt(\"PROMPT> \")\nlet b = input()\nprintln(\"[\" + a + b + \"]\")"}),
     );
     assert_eq!(text(&quiet), "task\nraw[]\n", "{quiet}");
 
     // Default deny: files, subprocesses and process control.
     for (code, cap) in [
-        ("say \"before\"\nfs.read(\"/etc/hostname\")", "fs.read"),
+        ("println(\"before\")\nfs.read(\"/etc/hostname\")", "fs.read"),
         ("sh(\"echo pwned\")", "run"),
         ("exit(3)", "process"),
     ] {
@@ -254,7 +254,7 @@ fn mcp_full_session_over_stdio_on(engine: &str) {
     let started = Instant::now();
     let slow = server.send(
         "tools/call",
-        json!({"name": "run_forge", "arguments": {"code": "say \"spinning\"\nwhile true { }", "timeout_secs": 1}}),
+        json!({"name": "run_forge", "arguments": {"code": "println(\"spinning\")\nwhile true { }", "timeout_secs": 1}}),
     );
     let ping = server.send("ping", json!({}));
     let first = server.recv();
@@ -281,12 +281,15 @@ fn mcp_full_session_over_stdio_on(engine: &str) {
     assert!(reference.len() > 1000 && reference.starts_with("# Forge"));
 
     // Diagnostics without running.
-    let checked = server.call("check_forge", json!({"code": "say \"ok\"\nlet x = (1 +"}));
+    let checked = server.call(
+        "check_forge",
+        json!({"code": "println(\"ok\")\nlet x = (1 +"}),
+    );
     assert_eq!(checked["structuredContent"]["ok"], false, "{checked}");
     let diag = &checked["structuredContent"]["diagnostics"][0];
     assert_eq!(diag["severity"], "error");
     assert_eq!(diag["line"], 2);
-    let clean = server.call("check_forge", json!({"code": "say 1"}));
+    let clean = server.call("check_forge", json!({"code": "println(1)"}));
     assert_eq!(text(&clean), "No problems found.");
 
     // Protocol errors are answered, never fatal.
@@ -294,7 +297,7 @@ fn mcp_full_session_over_stdio_on(engine: &str) {
     assert_eq!(server.recv()["error"]["code"], -32700);
     let unknown = server.send("no/such/method", json!({}));
     assert_eq!(server.response(unknown)["error"]["code"], -32601);
-    let after = server.call("run_forge", json!({"code": "say \"still alive\""}));
+    let after = server.call("run_forge", json!({"code": "println(\"still alive\")"}));
     assert_eq!(text(&after), "still alive\n");
 
     // EOF on stdin shuts the server down cleanly.
@@ -334,19 +337,19 @@ fn mcp_grants_come_from_flags_and_forge_toml_on(engine: &str) {
 
     let inside = server.call(
         "run_forge",
-        json!({"code": format!("say fs.read(\"{}\")", forge_lit(&data.join("in.txt")))}),
+        json!({"code": format!("println(fs.read(\"{}\"))", forge_lit(&data.join("in.txt")))}),
     );
     assert_eq!(text(&inside), "granted\n", "{inside}");
     let outside = server.call(
         "run_forge",
-        json!({"code": format!("say fs.read(\"{}\")", forge_lit(&dir.join("secret.txt")))}),
+        json!({"code": format!("println(fs.read(\"{}\"))", forge_lit(&dir.join("secret.txt")))}),
     );
     assert_eq!(
         outside["structuredContent"]["error"]["kind"],
         "permission_denied"
     );
     // forge.toml granted env; nothing granted net or run.
-    let env = server.call("run_forge", json!({"code": "say env.has(\"PATH\")"}));
+    let env = server.call("run_forge", json!({"code": "println(env.has(\"PATH\"))"}));
     assert_eq!(text(&env), "true\n", "{env}");
     let net = server.call(
         "run_forge",
@@ -356,7 +359,7 @@ fn mcp_grants_come_from_flags_and_forge_toml_on(engine: &str) {
     // timeout_secs cannot exceed the server's limit (5s from forge.toml).
     let capped = server.call(
         "run_forge",
-        json!({"code": "say 1", "timeout_secs": 100000}),
+        json!({"code": "println(1)", "timeout_secs": 100000}),
     );
     assert_eq!(text(&capped), "1\n");
 
@@ -387,7 +390,7 @@ fn mcp_modern_stateless_requests_on(engine: &str) {
         .is_some_and(|v| v.contains(&json!("2026-07-28")) && v.contains(&json!("2025-06-18"))));
     let shell = server.request(
         "tools/call",
-        json!({"name": "run_forge", "arguments": {"code": "say sh(\"echo granted\")"}, "_meta": meta}),
+        json!({"name": "run_forge", "arguments": {"code": "println(sh(\"echo granted\"))"}, "_meta": meta}),
     );
     assert_eq!(shell["resultType"], "complete");
     assert_eq!(
@@ -520,7 +523,7 @@ fn mcp_serve_example_tools_on(engine: &str) {
     // run_forge is not served by a tool server unless asked.
     let refused = server.send(
         "tools/call",
-        json!({"name": "run_forge", "arguments": {"code": "say 1"}}),
+        json!({"name": "run_forge", "arguments": {"code": "println(1)"}}),
     );
     assert_eq!(server.response(refused)["error"]["code"], -32602);
     assert!(server.close_and_wait().success());
@@ -546,7 +549,7 @@ fn mcp_serve_tools_keep_the_sandbox_on(engine: &str) {
         &tools,
         r#"import "helpers.fg"
 let mut calls = 0
-say "loading tools"
+println("loading tools")
 
 @tool(description: "Read a file")
 fn read(path: String) -> String { return fs.read(path) }
@@ -555,7 +558,7 @@ fn read(path: String) -> String { return fs.read(path) }
 fn shell(cmd: String) { return sh(cmd) }
 
 @tool(description: "Spin forever", timeout: 1)
-fn spin() { say "spinning"
+fn spin() { println("spinning")
 squad { spawn { while true { } } } }
 
 @tool(description: "Wait on a channel nobody sends to", timeout: 1)
@@ -573,7 +576,7 @@ fn loud(s: String) -> String { return shout(s) }
 fn stdin() { return "[" + input() + "]" }
 
 @tool(description: "Print a lot")
-fn spam() { while true { say "spam spam spam spam" } }
+fn spam() { while true { println("spam spam spam spam") } }
 "#,
     )
     .expect("write tools");
@@ -655,7 +658,7 @@ fn spam() { while true { say "spam spam spam spam" } }
     );
 
     // The code tools are there too, under the same policy.
-    let run = server.call("run_forge", json!({"code": "say 6 * 7"}));
+    let run = server.call("run_forge", json!({"code": "println(6 * 7)"}));
     assert_eq!(text(&run), "42\n");
     assert!(server.close_and_wait().success());
     let _ = std::fs::remove_dir_all(&dir);
@@ -703,7 +706,7 @@ fn fails() {
 
     let run = server.call(
         "run_forge",
-        json!({"code": "say \"out\"\neprintln(\"run err\")\nlog.error(\"run log\")"}),
+        json!({"code": "println(\"out\")\neprintln(\"run err\")\nlog.error(\"run log\")"}),
     );
     assert_eq!(structured(&run)["stdout"], "out\n", "{run}");
     assert_eq!(
@@ -816,20 +819,20 @@ fn mcp_run_forge_sessions_on(engine: &str) {
         structured(&first)["session"],
         json!({"id": "a", "created": true, "lost": false})
     );
-    let second = run_in(&mut server, "a", "say x + 1\nsay twice(x)");
+    let second = run_in(&mut server, "a", "println(x + 1)\nprintln(twice(x))");
     assert_eq!(text(&second), "42\n82\n", "{second}");
     assert_eq!(structured(&second)["session"]["created"], false);
 
     // Sessions are isolated from each other and from stateless calls.
-    let other = run_in(&mut server, "b", "say x");
+    let other = run_in(&mut server, "b", "println(x)");
     assert_eq!(other["isError"], true, "{other}");
-    let stateless = server.call("run_forge", json!({"code": "say x"}));
+    let stateless = server.call("run_forge", json!({"code": "println(x)"}));
     assert_eq!(stateless["isError"], true);
 
     // A failing step keeps what it defined before the error.
     let failing = run_in(&mut server, "a", "let y = 1\nlet z = 1 / 0");
     assert_eq!(failing["isError"], true);
-    assert_eq!(text(&run_in(&mut server, "a", "say y")), "1\n");
+    assert_eq!(text(&run_in(&mut server, "a", "println(y)")), "1\n");
 
     // A timed-out step stops; the session survives.
     let slow = server.call(
@@ -838,10 +841,10 @@ fn mcp_run_forge_sessions_on(engine: &str) {
     );
     assert_eq!(structured(&slow)["error"]["kind"], "timeout");
     assert_eq!(structured(&slow)["session"]["lost"], false);
-    assert_eq!(text(&run_in(&mut server, "a", "say x")), "41\n");
+    assert_eq!(text(&run_in(&mut server, "a", "println(x)")), "41\n");
 
     // The number of sessions is bounded.
-    let full = run_in(&mut server, "c", "say 1");
+    let full = run_in(&mut server, "c", "println(1)");
     assert_eq!(structured(&full)["error"]["kind"], "session", "{full}");
     assert!(text(&full).contains("at most 2 sessions"), "{full}");
 
@@ -850,7 +853,7 @@ fn mcp_run_forge_sessions_on(engine: &str) {
     assert_eq!(structured(&reset), json!({"existed": true}));
     let again = server.call("reset_session", json!({"session_id": "a"}));
     assert_eq!(structured(&again), json!({"existed": false}));
-    let fresh = run_in(&mut server, "a", "say x");
+    let fresh = run_in(&mut server, "a", "println(x)");
     assert_eq!(fresh["isError"], true);
     assert_eq!(structured(&fresh)["session"]["created"], true);
 
@@ -858,10 +861,10 @@ fn mcp_run_forge_sessions_on(engine: &str) {
     // gets a response (it was not cancelled by the client).
     let running = server.send(
         "tools/call",
-        json!({"name": "run_forge", "arguments": {"code": "say \"start\"\nwhile true { }", "session_id": "a"}}),
+        json!({"name": "run_forge", "arguments": {"code": "println(\"start\")\nwhile true { }", "session_id": "a"}}),
     );
     std::thread::sleep(Duration::from_millis(300));
-    let busy = run_in(&mut server, "a", "say 1");
+    let busy = run_in(&mut server, "a", "println(1)");
     assert_eq!(structured(&busy)["error"]["kind"], "session", "{busy}");
     let reset = server.send(
         "tools/call",
@@ -884,7 +887,7 @@ fn mcp_run_forge_sessions_on(engine: &str) {
     );
     assert_eq!(structured(&replies[1]["result"]), json!({"existed": true}));
 
-    let bad = run_in(&mut server, "not valid!", "say 1");
+    let bad = run_in(&mut server, "not valid!", "println(1)");
     assert_eq!(bad["isError"], true);
     assert!(server.close_and_wait().success());
 }

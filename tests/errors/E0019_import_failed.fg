@@ -1,2 +1,4 @@
+// forge-args: --edition 2026
+// (edition 2027 reports this before running: T0020 / T0021)
 import { helper } from "this_module_does_not_exist"
-say helper()
+println(helper())

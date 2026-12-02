@@ -10,32 +10,32 @@ thing Person {
 
 // === Give it methods ===
 give Person {
-    define greet(it) {
+    fn greet(it) {
         return "Hi, I'm " + it.name + ", age " + str(it.age)
     }
 
-    define birthday(it) {
+    fn birthday(it) {
         return craft Person { name: it.name, age: it.age + 1, role: it.role }
     }
 
     // Static method (no "it" parameter)
-    define infant(name) {
+    fn infant(name) {
         return craft Person { name: name, age: 0 }
     }
 }
 
 // === Construct with craft ===
-set alice to craft Person { name: "Alice", age: 30 }
-say alice.greet()
-say "Role (default): " + alice.role
+let alice = craft Person { name: "Alice", age: 30 }
+println(alice.greet())
+println("Role (default): " + alice.role)
 
 // === Static method call ===
-set baby to Person.infant("Bob")
-say baby.greet()
+let baby = Person.infant("Bob")
+println(baby.greet())
 
 // === Birthday ===
-set older to alice.birthday()
-say older.greet()
+let older = alice.birthday()
+println(older.greet())
 
 // === Define a power (interface/contract) ===
 power Describable {
@@ -44,13 +44,13 @@ power Describable {
 
 // === Give a thing the power ===
 give Person the power Describable {
-    define describe(it) {
+    fn describe(it) {
         return it.name + " (" + it.role + ")"
     }
 }
 
-say alice.describe()
-say "Satisfies Describable? " + str(satisfies(alice, Describable))
+println(alice.describe())
+println("Satisfies Describable? " + str(satisfies(alice, Describable)))
 
 // === Composition with "has" ===
 thing Address {
@@ -64,20 +64,20 @@ thing Employee {
 }
 
 give Address {
-    define full(it) {
+    fn full(it) {
         return it.street + ", " + it.city
     }
 }
 
-set emp to craft Employee {
+let emp = craft Employee {
     name: "Charlie",
     addr: craft Address { street: "123 Main St", city: "Portland" }
 }
 
 // Field delegation through "has"
-say emp.city
+println(emp.city)
 // Method delegation through "has"
-say emp.full()
+println(emp.full())
 
 // === Classic syntax works too ===
 struct Point {
@@ -92,6 +92,6 @@ impl Point {
 }
 
 let p = Point { x: 3, y: 4 }
-say "Point sum: " + str(p.magnitude())
+println("Point sum: " + str(p.magnitude()))
 
-say "--- Type system complete! ---"
+println("--- Type system complete! ---")

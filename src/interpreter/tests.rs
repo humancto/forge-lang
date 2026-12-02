@@ -185,6 +185,9 @@ fn shadowing_immutable_with_new_let_works() {
 
 #[test]
 fn set_to_creates_variable() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         set x to 42
@@ -199,6 +202,9 @@ fn set_to_creates_variable() {
 
 #[test]
 fn set_mut_and_change_to() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         set mut x to 10
@@ -216,8 +222,8 @@ fn set_mut_and_change_to() {
 fn set_immutable_cannot_change() {
     let result = try_run_forge(
         r#"
-        set x to 10
-        change x to 20
+        let x = 10
+        x = 20
         "#,
     );
     assert!(result.is_err());
@@ -231,6 +237,9 @@ fn set_immutable_cannot_change() {
 
 #[test]
 fn define_works_like_fn() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         define add(a, b) {
@@ -247,6 +256,9 @@ fn define_works_like_fn() {
 
 #[test]
 fn otherwise_works_as_else() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         set x to 5
@@ -267,6 +279,9 @@ fn otherwise_works_as_else() {
 
 #[test]
 fn nah_works_as_else() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         set x to false
@@ -287,6 +302,9 @@ fn nah_works_as_else() {
 
 #[test]
 fn otherwise_if_chaining() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         set x to 50
@@ -311,9 +329,9 @@ fn otherwise_if_chaining() {
 fn for_each_loop() {
     let value = run_forge(
         r#"
-        set mut total to 0
+        let mut total = 0
         for each n in [10, 20, 30] {
-            change total to total + n
+            total = total + n
         }
         total
         "#,
@@ -326,6 +344,9 @@ fn for_each_loop() {
 
 #[test]
 fn repeat_n_times() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         set mut count to 0
@@ -343,18 +364,27 @@ fn repeat_n_times() {
 
 #[test]
 fn say_is_println_alias() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = try_run_forge(r#"say "hello""#);
     assert!(result.is_ok());
 }
 
 #[test]
 fn yell_uppercases_output() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = try_run_forge(r#"yell "hello""#);
     assert!(result.is_ok());
 }
 
 #[test]
 fn whisper_lowercases_output() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = try_run_forge(r#"whisper "HELLO""#);
     assert!(result.is_ok());
 }
@@ -367,6 +397,9 @@ fn wait_with_zero_seconds() {
 
 #[test]
 fn classic_and_natural_syntax_interop() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         let x = 10
@@ -384,6 +417,9 @@ fn classic_and_natural_syntax_interop() {
 
 #[test]
 fn repeat_with_expression_count() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         set mut total to 0
@@ -405,7 +441,7 @@ fn destructure_object() {
     let value = run_forge(
         r#"
         let user = { name: "Alice", age: 30 }
-        unpack { name, age } from user
+        let { name, age } = user
         age
         "#,
     );
@@ -420,7 +456,7 @@ fn destructure_array_with_rest() {
     let value = run_forge(
         r#"
         let items = [10, 20, 30, 40]
-        unpack [first, ...rest] from items
+        let [first, ...rest] = items
         len(rest)
         "#,
     );
@@ -493,7 +529,7 @@ fn try_catch_recovers_from_error() {
 fn forge_async_syntax_parses() {
     let result = try_run_forge(
         r#"
-        forge fetch_data() {
+        async fn fetch_data() {
             return 42
         }
         fetch_data()
@@ -504,6 +540,9 @@ fn forge_async_syntax_parses() {
 
 #[test]
 fn hold_await_passthrough() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         fn get_value() { return 99 }
@@ -581,6 +620,9 @@ fn when_guards_basic() {
 
 #[test]
 fn must_unwraps_ok() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"let x = must Ok(42)
         x"#,
@@ -593,12 +635,18 @@ fn must_unwraps_ok() {
 
 #[test]
 fn must_crashes_on_err() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = try_run_forge(r#"let x = must Err("fail")"#);
     assert!(result.is_err());
 }
 
 #[test]
 fn safe_block_swallows_error() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = try_run_forge(
         r#"
         safe { let x = 1 / 0 }
@@ -610,6 +658,9 @@ fn safe_block_swallows_error() {
 
 #[test]
 fn check_not_empty_passes() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = try_run_forge(
         r#"
         let name = "Alice"
@@ -729,7 +780,7 @@ fn did_you_mean_suggestion() {
     let result = try_run_forge(
         r#"
         let username = "Alice"
-        say usrname
+        println(usrname)
     "#,
     );
     assert!(result.is_err());
@@ -1361,11 +1412,7 @@ fn spawn_runs_code() {
 
 #[test]
 fn import_file() {
-    std::fs::write(
-        "/tmp/forge_import_test.fg",
-        r#"define helper() { return 42 }"#,
-    )
-    .ok();
+    std::fs::write("/tmp/forge_import_test.fg", r#"fn helper() { return 42 }"#).ok();
     let result = try_run_forge(
         r#"
         import "/tmp/forge_import_test.fg"
@@ -1400,9 +1447,9 @@ fn adt_type_def_and_match() {
         type Color = Red | Green | Blue
         let c = Red
         match c {
-            Red => say "red"
-            Green => say "green"
-            Blue => say "blue"
+            Red => println("red")
+            Green => println("green")
+            Blue => println("blue")
         }
     "#,
     );
@@ -1637,6 +1684,9 @@ fn when_with_else() {
 
 #[test]
 fn forge_async_keyword() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let result = try_run_forge(
         r#"
         forge do_work() {
@@ -1651,6 +1701,9 @@ fn forge_async_keyword() {
 
 #[test]
 fn hold_passthrough() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         fn get() { return 99 }
@@ -1785,7 +1838,7 @@ fn expr_freeze() {
 fn expr_spread_in_context() {
     let result = try_run_forge(
         r#"let arr = [1, 2, 3]
-        say arr"#,
+        println(arr)"#,
     );
     assert!(result.is_ok());
 }
@@ -1866,7 +1919,7 @@ fn interface_def() {
 fn yield_stmt_errors_instead_of_silently_dropping() {
     // Generators are not implemented; `emit`/`yield` used to be a silent
     // no-op. Both engines now raise the shared `YIELD_UNSUPPORTED` error.
-    let result = try_run_forge(r#"emit 42"#);
+    let result = try_run_forge(r#"yield 42"#);
     let err = result.expect_err("emit must not be silently dropped");
     assert!(
         err.message.contains("yield/emit is not supported yet"),
@@ -2001,6 +2054,9 @@ fn query_pipe_chain_syntax() {
 
 #[test]
 fn parser_set_to_syntax() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         set greeting to "hello"
@@ -2015,6 +2071,9 @@ fn parser_set_to_syntax() {
 
 #[test]
 fn parser_change_to_syntax() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         set mut x to 1
@@ -2030,6 +2089,9 @@ fn parser_change_to_syntax() {
 
 #[test]
 fn parser_define_keyword() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         define mul(a, b) { return a * b }
@@ -2044,6 +2106,9 @@ fn parser_define_keyword() {
 
 #[test]
 fn parser_repeat_times() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         let mut c = 0
@@ -2074,6 +2139,9 @@ fn parser_for_each() {
 
 #[test]
 fn parser_otherwise() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         let x = 5
@@ -2090,6 +2158,9 @@ fn parser_otherwise() {
 
 #[test]
 fn parser_nah() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         let mut r = 0
@@ -2107,7 +2178,7 @@ fn parser_nah() {
 fn parser_try_catch() {
     let result = try_run_forge(
         r#"
-        try { let x = 1 / 0 } catch e { say e }
+        try { let x = 1 / 0 } catch e { println(e) }
     "#,
     );
     assert!(result.is_ok());
@@ -2115,6 +2186,9 @@ fn parser_try_catch() {
 
 #[test]
 fn parser_unpack_object() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         let obj = { a: 10, b: 20 }
@@ -2130,6 +2204,9 @@ fn parser_unpack_object() {
 
 #[test]
 fn parser_unpack_array_rest() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         let arr = [1, 2, 3, 4, 5]
@@ -4605,6 +4682,9 @@ fn multiple_give_blocks_additive() {
 
 #[test]
 fn natural_syntax_define_in_give() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let value = run_forge(
         r#"
         thing Greeter {
@@ -4702,6 +4782,9 @@ fn embedded_method_delegation() {
 
 #[test]
 fn push_mutates_mutable_array() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let val = run_forge(
         r#"
         let mut arr = [1, 2, 3]
@@ -4778,6 +4861,9 @@ fn method_pop_mutates_mutable_array() {
 
 #[test]
 fn push_multiple_times() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let val = run_forge(
         r#"
         let mut arr = []
@@ -5179,6 +5265,9 @@ fn tuple_grouping_still_works() {
 
 #[test]
 fn tuple_unpack_syntax() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let val = run_forge(
         r#"
         let pair = (10, 20)
@@ -5930,7 +6019,7 @@ fn stream_error_poisoning() {
     let res = try_run_forge(
         r#"
         let s = [1, 2, 3].stream()
-        safe { s.for_each(fn(x) { must err("boom") }) }
+        try { s.for_each(fn(x) { unwrap(err("boom")) }) } catch _ { }
         s.collect()
         "#,
     );
@@ -6393,6 +6482,9 @@ fn enum_method_deep_recursion_on_nested_adt() {
 
 #[test]
 fn enum_method_throws_via_must_err() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     let res = try_run_forge(
         r#"
         type Box = Wrap(int)
@@ -6734,7 +6826,7 @@ fn squad_error_propagation() {
         r#"
         let results = squad {
             spawn { 1 + 1 }
-            spawn { must null }
+            spawn { unwrap(null) }
         }
         results
     "#,
@@ -7161,7 +7253,7 @@ fn squad_shared_closure_updates_are_atomic() {
          let mut text = \"\"\n\
          let step = 2\n\
          let work = fn() {{\n\
-             repeat {per} times {{\n\
+             for _ in range({per}) {{\n\
                  count = count + 1\n\
                  total += step\n\
                  stats.hits = stats.hits + 1\n\
@@ -7573,7 +7665,7 @@ fn in_place_push_keeps_value_semantics() {
             let mut a = [1]
             let b = a
             a.push(2)
-            push(a, 3)
+            a = push(a, 3)
             a = push(a, 4)
             [a, b]
             "#
@@ -7662,6 +7754,9 @@ fn in_place_pop_add_remove() {
 
 #[test]
 fn self_concat_appends_and_converts() {
+    // Tests an edition 2026 form.
+    let _edition =
+        crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
     assert_eq!(
         display_of(
             r#"

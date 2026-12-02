@@ -1,29 +1,29 @@
 // builtins_demo.fg — New Forge builtins
 
-set nums to [5, 3, 1, 4, 2]
-say "sorted: {sort(nums)}"
-say "reversed: {reverse(nums)}"
+let nums = [5, 3, 1, 4, 2]
+println("sorted: {sort(nums)}")
+println("reversed: {reverse(nums)}")
 
-set total to reduce(nums, 0, fn(acc, n) { return acc + n })
-say "sum via reduce: {total}"
+let total = reduce(nums, 0, fn(acc, n) { return acc + n })
+println("sum via reduce: {total}")
 
 // String builtins
-set msg to "hello world"
-set delimiter to " "
-set parts to split(msg, delimiter)
-say "split: {parts}"
+let msg = "hello world"
+let delimiter = " "
+let parts = split(msg, delimiter)
+println("split: {parts}")
 
-set sep to "-"
-set joined to join(parts, sep)
-say "join: {joined}"
+let sep = "-"
+let joined = join(parts, sep)
+println("join: {joined}")
 
-set target to "world"
-set replacement to "forge"
-set replaced to replace(msg, target, replacement)
-say "replace: {replaced}"
+let target = "world"
+let replacement = "forge"
+let replaced = replace(msg, target, replacement)
+println("replace: {replaced}")
 
-set prefix to "hello"
-say "starts_with hello: {starts_with(msg, prefix)}"
+let prefix = "hello"
+println("starts_with hello: {starts_with(msg, prefix)}")
 
-set suffix to "world"
-say "ends_with world: {ends_with(msg, suffix)}"
+let suffix = "world"
+println("ends_with world: {ends_with(msg, suffix)}")

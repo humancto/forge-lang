@@ -123,11 +123,16 @@ jobs:
         run: ./bin/forge --allow-run test tests/ --engine ${{ matrix.engine }}
       - name: Run the edition 2027 tests on the ${{ matrix.engine }} engine
         run: ./bin/forge --edition 2027 --allow-run test tests/edition2027 --engine ${{ matrix.engine }}
+      - name: Run the edition 2026 tests on the ${{ matrix.engine }} engine
+        # Edition 2026 stays supported: natural syntax, implicit `+`
+        # conversion, mutating push, the GenZ builtins.
+        run: ./bin/forge --edition 2026 --allow-run test tests/edition2026 --engine ${{ matrix.engine }}
 
   eval-tasks:
     name: Eval tasks (references on both engines, both editions)
     needs: build-forge
-    runs-on: ubuntu-latest
+    # Pinned: setup-python has no Python 3.9 for newer runner images.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

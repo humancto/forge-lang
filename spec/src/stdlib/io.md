@@ -10,7 +10,7 @@ Displays `text` and reads a line of input from stdin. Returns the input with tra
 
 ```forge
 let name = io.prompt("What is your name? ")
-say "Hello, " + name
+println("Hello, " + name)
 ```
 
 ### io.print(...args) -> null
@@ -32,8 +32,8 @@ Returns the program's command line: the script path as given to `forge run`, the
 ```forge
 // forge --interp run script.fg --verbose data.txt
 let args = io.args()
-say args                         // ["script.fg", "--verbose", "data.txt"]
-say slice(args, 1, len(args))    // ["--verbose", "data.txt"]
+println(args)                         // ["script.fg", "--verbose", "data.txt"]
+println(slice(args, 1, len(args)))    // ["--verbose", "data.txt"]
 ```
 
 ### io.args_parse() -> object
@@ -43,8 +43,8 @@ Parses the program's arguments (after the script path, up to a `--`) into an obj
 ```forge
 // forge run script.fg --port 3000 --verbose
 let opts = io.args_parse()
-say opts["--port"]     // "3000"
-say opts["--verbose"]  // true
+println(opts["--port"])     // "3000"
+println(opts["--verbose"])  // true
 ```
 
 ### io.args_get(flag) -> string | bool | null

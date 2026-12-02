@@ -104,7 +104,7 @@ The `__type__` field is a regular field and can be read like any other:
 ```forge
 thing Dog { name: String }
 let d = Dog { name: "Rex" }
-say d.__type__    // "Dog"
+println(d.__type__)    // "Dog"
 ```
 
 Manually setting `__type__` in the constructor is permitted but will be overwritten by the automatic insertion.
@@ -127,8 +127,8 @@ Fields are accessed using dot notation:
 thing Person { name: String, age: Int }
 let p = Person { name: "Alice", age: 30 }
 
-say p.name    // "Alice"
-say p.age     // 30
+println(p.name)    // "Alice"
+println(p.age)     // 30
 ```
 
 If the field does not exist on the object directly, the runtime checks embedded sub-objects before reporting an error. See [Composition](composition.md).

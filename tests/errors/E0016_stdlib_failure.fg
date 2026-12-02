@@ -1,1 +1,1 @@
-say fs.read("this-file-does-not-exist.txt")
+println(fs.read("this-file-does-not-exist.txt"))

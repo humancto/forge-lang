@@ -10,7 +10,7 @@ Reads the entire file at `path` and returns its contents as a string.
 
 ```forge
 let content = fs.read("config.txt")
-say content
+println(content)
 ```
 
 ### fs.write(path, content) -> null
@@ -35,7 +35,7 @@ Returns `true` if a file or directory exists at `path`.
 
 ```forge
 if fs.exists("config.json") {
-    say "Config found"
+    println("Config found")
 }
 ```
 
@@ -71,7 +71,7 @@ Copies a file from `source` to `destination`. Returns the number of bytes copied
 
 ```forge
 let bytes = fs.copy("original.txt", "backup.txt")
-say bytes  // e.g. 1024
+println(bytes)  // e.g. 1024
 ```
 
 ### fs.rename(old_path, new_path) -> null
@@ -88,7 +88,7 @@ Returns the size of the file at `path` in bytes.
 
 ```forge
 let s = fs.size("data.bin")
-say s  // e.g. 4096
+println(s)  // e.g. 4096
 ```
 
 ### fs.ext(path) -> string
@@ -106,7 +106,7 @@ Reads a JSON file and returns the parsed Forge value (object, array, etc.).
 
 ```forge
 let config = fs.read_json("config.json")
-say config.name
+println(config.name)
 ```
 
 ### fs.write_json(path, value) -> null
@@ -124,7 +124,7 @@ Reads a file and returns an array of strings, one per line.
 
 ```forge
 let lines = fs.lines("data.csv")
-say len(lines)  // number of lines
+println(len(lines))  // number of lines
 ```
 
 ### fs.dirname(path) -> string
@@ -175,5 +175,5 @@ Returns the path to the system temporary directory.
 
 ```forge
 let tmp = fs.temp_dir()
-say tmp  // e.g. "/tmp"
+println(tmp)  // e.g. "/tmp"
 ```

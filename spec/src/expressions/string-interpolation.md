@@ -14,11 +14,11 @@ Any valid Forge expression may appear between the braces.
 
 ```forge
 let name = "Forge"
-say "Hello, {name}!"           // "Hello, Forge!"
+println("Hello, {name}!")           // "Hello, Forge!"
 
 let x = 10
 let y = 20
-say "{x} + {y} = {x + y}"     // "10 + 20 = 30"
+println("{x} + {y} = {x + y}")     // "10 + 20 = 30"
 ```
 
 ## Arbitrary Expressions
@@ -26,10 +26,10 @@ say "{x} + {y} = {x + y}"     // "10 + 20 = 30"
 The interpolated expression is not limited to identifiers. Any expression that produces a value is permitted, including function calls, arithmetic, method calls, and field access.
 
 ```forge
-say "length: {len([1, 2, 3])}"             // "length: 3"
-say "upper: {"hello".upper()}"             // "upper: HELLO"
-say "sum: {1 + 2 + 3}"                     // "sum: 6"
-say "type: {typeof(42)}"                    // "type: int"
+println("length: {len([1, 2, 3])}")             // "length: 3"
+println("upper: {"hello".upper()}")             // "upper: HELLO"
+println("sum: {1 + 2 + 3}")                     // "sum: 6"
+println("type: {typeof(42)}")                    // "type: int"
 ```
 
 ## Value Conversion
@@ -61,7 +61,7 @@ The following escape sequences are recognized inside double-quoted strings:
 To include a literal `{` character without triggering interpolation, escape it:
 
 ```forge
-say "use \{braces\} for interpolation"
+println("use \{braces\} for interpolation")
 // Output: use {braces} for interpolation
 ```
 
@@ -71,7 +71,7 @@ Interpolated expressions may themselves contain string literals with interpolati
 
 ```forge
 let items = ["a", "b", "c"]
-say "result: {join(items, ", ")}"
+println("result: {join(items, ", ")}")
 ```
 
 ## Non-Interpolated Strings
@@ -79,7 +79,7 @@ say "result: {join(items, ", ")}"
 Single-quoted strings do not support interpolation. Use single quotes when the string contains braces that should be treated literally:
 
 ```forge
-say 'no {interpolation} here'
+println('no {interpolation} here')
 // Output: no {interpolation} here
 ```
 

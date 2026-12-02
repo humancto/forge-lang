@@ -5,7 +5,7 @@
 
 ---
 
-## Current State: v0.9.x
+## Current State: v0.11.x
 
 **Status: Shipped.** Version numbers below come from `Cargo.toml`; test counts from `cargo test` and `forge --allow-run test`.
 
@@ -21,8 +21,8 @@
 | Concurrency           | Complete                  | `squad`/`spawn` structured concurrency, channels, `select`, `await_all`, `await_timeout`                   |
 | Packages              | Working                   | `forge.toml`, `forge install/add/update/search/publish`, semver resolution, lockfile checksums             |
 | Tooling               | Working                   | LSP, DAP, formatter, test runner with coverage, `forge doc`, `forge watch`                                 |
-| Type checker          | Gradual                   | Arity + type warnings; `--strict` turns them into errors                                                   |
-| Tests                 | 1,600+ Rust, 600+ Forge   | Plus a backend parity corpus (`tests/parity/`) run in CI                                                   |
+| Type checker          | Gradual, enforced         | Edition 2027 (the default): declared types are errors and checked at run time; unannotated code stays gradual |
+| Tests                 | 4,700+ Rust, 870+ Forge   | Plus a backend parity corpus (`tests/parity/`) run in CI                                                   |
 | Distribution          | Complete                  | crates.io, Homebrew, curl installer, GitHub Releases                                                       |
 
 ### What Works Today
@@ -42,7 +42,7 @@ forge build --aot app.fg      # Native executable embedding bytecode (VM-only pr
 
 - The VM and interpreter now pass the full Forge test suite identically (`forge test --engine both`, `cargo test --test engine_diff`). Remaining known divergence: nested index assignment (`g[0][1] = v`) works on the VM but is rejected by the interpreter.
 - VM HTTP request workers do not share JIT-compiled code across requests (each fork tiers up on its own), and WebSocket connection workers run without the JIT.
-- No capability-based sandbox: beyond `--allow-run`, the SSRF guard and `FORGE_FS_BASE`, programs have the host process's permissions.
+- Outside `--sandbox` (and `forge mcp`, `forge_lang::Sandbox`), programs have the host process's permissions apart from `--allow-run`, the SSRF guard and `FORGE_FS_BASE`.
 
 ---
 
@@ -59,7 +59,7 @@ Before new language surface, make what exists sound, safe, and fast on every eng
 | VM test-suite parity                  | Done            | 635/635 Forge tests on both engines; single builtin registry (`src/builtins_registry.rs`)  |
 | Runtime arity checks                  | Done            | Direct calls on both engines (`semantics::check_call_arity`); method calls not yet checked  |
 | Performance pass                      | Planned         | Re-baseline VM/JIT/interpreter and server benchmarks; fix the worst regressions            |
-| Capability-based sandbox runtime      | Foundation + MCP host done (`--sandbox`, `--allow-*`, `--max-time`, `forge_lang::Sandbox`, `forge mcp`); memory limits next | Embeddable runtime with default-deny permissions (net, fs, run, env), resource limits (time, memory, output), and an MCP "code mode" host so agents can run Forge safely |
+| Capability-based sandbox runtime      | Foundation + MCP host done (`--sandbox`, `--allow-*`, `--max-time`, `forge_lang::Sandbox`, `forge mcp`, fuel/memory/handle limits in `runtime/limits.rs`) | Embeddable runtime with default-deny permissions (net, fs, run, env), resource limits (time, memory, output), and an MCP "code mode" host so agents can run Forge safely |
 
 ---
 
@@ -625,10 +625,10 @@ M1 (Bytecode Persistence + VM Parity)
 
 ---
 
-## Design Principles (Unchanged)
+## Design Principles
 
 1. **Internet-native** — HTTP, databases, crypto are language primitives
-2. **Human-readable** — natural syntax is first-class
+2. **Written right the first time** — one syntax, checked (edition 2027); measured by the eval harness
 3. **Errors are values** — no exceptions, no invisible control flow
 4. **Immutable by default** — `let` is immutable, `let mut` opts in
 5. **No null** — `Option<T>` is the only nullable path

@@ -19,9 +19,9 @@ Each color function wraps text in ANSI escape codes and returns the styled strin
 ### term.magenta(text) -> string
 
 ```forge
-say term.red("Error!")
-say term.green("Success!")
-say term.blue("Info")
+println(term.red("Error!"))
+println(term.green("Success!"))
+println(term.blue("Info"))
 ```
 
 ### term.bold(text) -> string
@@ -29,8 +29,8 @@ say term.blue("Info")
 ### term.dim(text) -> string
 
 ```forge
-say term.bold("Important")
-say term.dim("subtle note")
+println(term.bold("Important"))
+println(term.dim("subtle note"))
 ```
 
 ## Display Functions
@@ -99,7 +99,7 @@ Returns a sparkline string from an array of numbers using Unicode block characte
 
 ```forge
 let spark = term.sparkline([1, 5, 3, 8, 2, 7, 4, 6])
-say spark  // ▁▅▃█▂▇▃▆
+println(spark)  // ▁▅▃█▂▇▃▆
 ```
 
 ### term.gradient(text) -> string
@@ -107,7 +107,7 @@ say spark  // ▁▅▃█▂▇▃▆
 Returns text with a rainbow gradient using 256-color ANSI codes.
 
 ```forge
-say term.gradient("Hello, Forge!")
+println(term.gradient("Hello, Forge!"))
 ```
 
 ### term.success(message) -> null
@@ -164,7 +164,7 @@ Displays a numbered menu and returns the selected item.
 
 ```forge
 let choice = term.menu(["New Project", "Open Project", "Quit"])
-say choice
+println(choice)
 ```
 
 ### term.countdown(seconds?) -> null
@@ -188,9 +188,9 @@ term.typewriter("Loading system...", 50)
 Returns an emoji by name. Use `term.emojis()` to list all available names.
 
 ```forge
-say term.emoji("rocket")  // 🚀
-say term.emoji("check")   // ✅
-say term.emoji("fire")    // 🔥
+println(term.emoji("rocket"))  // 🚀
+println(term.emoji("check"))   // ✅
+println(term.emoji("fire"))    // 🔥
 ```
 
 ### term.beep() -> null

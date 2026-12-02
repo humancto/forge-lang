@@ -42,7 +42,7 @@ fn simulate(steps) {
 
     let before = energy(x, y, z, vx, vy, vz, m)
     let dt = 0.01
-    repeat steps times {
+    for _ in range(steps) {
         for i in range(n) {
             for j in range(i + 1, n) {
                 let dx = x[i] - x[j]

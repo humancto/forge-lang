@@ -1,91 +1,91 @@
 // showcase.fg — Everything Forge can do
 // Run: forge run examples/showcase.fg
 
-say "=== Forge Language Showcase ==="
-say ""
+println("=== Forge Language Showcase ===")
+println("")
 
 // --- Variables ---
-set name to "Forge"
-set mut version to 1
-change version to 2
-say "Language: {name} v{version}"
+let name = "Forge"
+let mut version = 1
+version = 2
+println("Language: {name} v{version}")
 
 // --- The Fun Trio ---
-say "Normal output"
-yell "Loud output!"
-whisper "Quiet output..."
-say ""
+println("Normal output")
+println(upper("Loud output!"))
+println(lower("Quiet output..."))
+println("")
 
 // --- Functions ---
-define square(x) {
+fn square(x) {
     return x * x
 }
 fn cube(x) { return x * x * x }
-say "square(7) = {square(7)}"
-say "cube(3) = {cube(3)}"
+println("square(7) = {square(7)}")
+println("cube(3) = {cube(3)}")
 
 // --- Recursion ---
 fn factorial(n) {
     if n <= 1 { return 1 }
     return n * factorial(n - 1)
 }
-say "factorial(10) = {factorial(10)}"
+println("factorial(10) = {factorial(10)}")
 
 // --- Arrays ---
-set fruits to ["apple", "banana", "cherry"]
-say "Fruits: {fruits}"
-say "Count: {len(fruits)}"
+let fruits = ["apple", "banana", "cherry"]
+println("Fruits: {fruits}")
+println("Count: {len(fruits)}")
 
 // --- Objects ---
-set user to { name: "Alice", age: 30, role: "engineer" }
-say "User: {user}"
+let user = { name: "Alice", age: 30, role: "engineer" }
+println("User: {user}")
 
 // --- Object Helpers ---
 let hk = has_key(user, "name")
-say "has_key: {hk}"
+println("has_key: {hk}")
 let public_user = pick(user, ["name", "role"])
-say "pick: {public_user}"
+println("pick: {public_user}")
 let defaults = { theme: "dark", lang: "en" }
 let prefs = merge(defaults, { lang: "fr" })
-say "merge: {prefs}"
+println("merge: {prefs}")
 let fallback_email = get(user, "email", "no-email")
-say "get with default: {fallback_email}"
+println("get with default: {fallback_email}")
 
 // --- Control Flow ---
-set score to 85
+let score = 85
 if score > 90 {
-    say "Grade: A"
-} otherwise if score > 80 {
-    say "Grade: B"
-} otherwise {
-    say "Grade: C"
+    println("Grade: A")
+} else if score > 80 {
+    println("Grade: B")
+} else {
+    println("Grade: C")
 }
 
 // --- Loops ---
-set mut total to 0
+let mut total = 0
 for each n in [10, 20, 30, 40] {
-    change total to total + n
+    total = total + n
 }
-say "Sum: {total}"
+println("Sum: {total}")
 
-set mut count to 0
-repeat 5 times {
-    change count to count + 1
+let mut count = 0
+for _ in range(5) {
+    count = count + 1
 }
-say "Repeated 5 times, count = {count}"
+println("Repeated 5 times, count = {count}")
 
 // --- Functional ---
-set numbers to [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-set evens to filter(numbers, fn(x) { return x % 2 == 0 })
-set doubled to map(evens, fn(x) { return x * 2 })
-set sum to reduce(doubled, 0, fn(acc, x) { return acc + x })
-say "Even numbers doubled and summed: {sum}"
-say "Sorted: {sort([5, 3, 1, 4, 2])}"
-say "Reversed: {reverse([1, 2, 3])}"
+let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+let evens = filter(numbers, fn(x) { return x % 2 == 0 })
+let doubled = map(evens, fn(x) { return x * 2 })
+let sum = reduce(doubled, 0, fn(acc, x) { return acc + x })
+println("Even numbers doubled and summed: {sum}")
+println("Sorted: {sort([5, 3, 1, 4, 2])}")
+println("Reversed: {reverse([1, 2, 3])}")
 
 // --- Method Chaining ---
 let big = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(fn(x) { return x > 5 }).map(fn(x) { return x * 10 })
-say "Chained filter+map: {big}"
+println("Chained filter+map: {big}")
 
 let items = [
     { name: "Apple", price: 1.5 },
@@ -93,75 +93,75 @@ let items = [
     { name: "Bread", price: 3.0 }
 ]
 let expensive = items.find(fn(i) { return i.price > 10 })
-say "Most expensive: {expensive.name}"
+println("Most expensive: {expensive.name}")
 
 // --- flat_map ---
 let nested = [[1, 2], [3, 4], [5]]
 let flat = flat_map(nested, fn(x) { return x })
-say "flat_map: {flat}"
+println("flat_map: {flat}")
 
 // --- Strings ---
-set msg to "hello world"
-set delimiter to " "
-set words to split(msg, delimiter)
-say "Words: {words}"
-set dash to "-"
-say "Joined: {join(words, dash)}"
+let msg = "hello world"
+let delimiter = " "
+let words = split(msg, delimiter)
+println("Words: {words}")
+let dash = "-"
+println("Joined: {join(words, dash)}")
 
 // --- lines ---
 let text = """line one
 line two
 line three"""
 let arr = lines(text)
-say "lines(): {arr}"
+println("lines(): {arr}")
 
 // --- Result Types ---
 fn safe_divide(a, b) {
     if b == 0 { return Err("division by zero") }
     return Ok(a / b)
 }
-set result to safe_divide(42, 6)
-say "is_ok: {is_ok(result)}"
-say "value: {unwrap(result)}"
+let result = safe_divide(42, 6)
+println("is_ok: {is_ok(result)}")
+println("value: {unwrap(result)}")
 
 // --- Math ---
-say "pi = {math.pi}"
-say "sqrt(144) = {math.sqrt(144)}"
-say "pow(2, 10) = {math.pow(2, 10)}"
-say "abs(-99) = {math.abs(-99)}"
+println("pi = {math.pi}")
+println("sqrt(144) = {math.sqrt(144)}")
+println("pow(2, 10) = {math.pow(2, 10)}")
+println("abs(-99) = {math.abs(-99)}")
 
 // --- Crypto ---
-set hash to crypto.sha256("forge")
-say "SHA256 of forge: {hash}"
-set encoded to crypto.base64_encode("secret")
-say "Base64: {encoded}"
+let hash = crypto.sha256("forge")
+println("SHA256 of forge: {hash}")
+let encoded = crypto.base64_encode("secret")
+println("Base64: {encoded}")
 
 // --- Database ---
 db.open(":memory:")
 db.execute("CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT, price REAL)")
 db.execute("INSERT INTO items (name, price) VALUES (\"Widget\", 9.99)")
 db.execute("INSERT INTO items (name, price) VALUES (\"Gadget\", 24.99)")
-set items to db.query("SELECT * FROM items")
-say "Database items: {items}"
+let items = db.query("SELECT * FROM items")
+println("Database items: {items}")
 db.close()
 
 // --- Shell Integration ---
 let me = sh("whoami")
-say "User: {me}"
+println("User: {me}")
 let git_ok = sh_ok("which git")
-say "git installed: {git_ok}"
+println("git installed: {git_ok}")
 let here = cwd()
-say "Working dir: {here}"
+println("Working dir: {here}")
 let etc_files = sh_lines("ls /etc | head -3")
-say "etc files: {etc_files}"
+println("etc files: {etc_files}")
 
 // --- entries / from_entries ---
 let obj = { x: 10, y: 20 }
-say "entries: {entries(obj)}"
+println("entries: {entries(obj)}")
 
 // --- Assertions ---
 assert(1 + 1 == 2)
 assert_eq(len("forge"), 5)
 
-say ""
-yell "Forge showcase complete!"
+println("")
+println(upper("Forge showcase complete!"))

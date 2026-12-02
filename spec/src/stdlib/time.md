@@ -30,11 +30,11 @@ Returns the current time as a time object. Defaults to UTC. Pass a timezone stri
 
 ```forge
 let now = time.now()
-say now.iso   // "2026-03-02T14:30:00+00:00"
-say now.year  // 2026
+println(now.iso)   // "2026-03-02T14:30:00+00:00"
+println(now.year)  // 2026
 
 let tokyo = time.now("Asia/Tokyo")
-say tokyo.hour
+println(tokyo.hour)
 ```
 
 ### time.local() -> object
@@ -43,7 +43,7 @@ Returns the current time in the system's local timezone.
 
 ```forge
 let local = time.local()
-say local.timezone  // "Local"
+println(local.timezone)  // "Local"
 ```
 
 ### time.unix() -> int
@@ -52,7 +52,7 @@ Returns the current Unix timestamp in seconds.
 
 ```forge
 let ts = time.unix()
-say ts  // e.g. 1772618400
+println(ts)  // e.g. 1772618400
 ```
 
 ### time.today() -> string
@@ -60,7 +60,7 @@ say ts  // e.g. 1772618400
 Returns today's date as a `"YYYY-MM-DD"` string.
 
 ```forge
-say time.today()  // "2026-03-02"
+println(time.today())  // "2026-03-02"
 ```
 
 ### time.date(year, month, day) -> object
@@ -69,7 +69,7 @@ Creates a time object for a specific date at midnight UTC.
 
 ```forge
 let christmas = time.date(2026, 12, 25)
-say christmas.weekday  // "Friday"
+println(christmas.weekday)  // "Friday"
 ```
 
 ### time.parse(input, timezone?) -> object
@@ -87,10 +87,10 @@ Parses a date/time string or Unix timestamp into a time object. Supports multipl
 
 ```forge
 let t = time.parse("2026-03-02")
-say t.weekday  // "Monday"
+println(t.weekday)  // "Monday"
 
 let t2 = time.parse(1772618400)
-say t2.iso
+println(t2.iso)
 ```
 
 ### time.format(time_obj, format_str?) -> string
@@ -99,9 +99,9 @@ Formats a time object using a strftime-style format string. Defaults to `"%Y-%m-
 
 ```forge
 let now = time.now()
-say time.format(now)                    // "2026-03-02 14:30:00"
-say time.format(now, "%B %d, %Y")      // "March 02, 2026"
-say time.format(now, "%H:%M")          // "14:30"
+println(time.format(now))                    // "2026-03-02 14:30:00"
+println(time.format(now, "%B %d, %Y"))      // "March 02, 2026"
+println(time.format(now, "%H:%M"))          // "14:30"
 ```
 
 ### time.from_unix(timestamp) -> object
@@ -110,7 +110,7 @@ Converts a Unix timestamp (seconds) to a time object.
 
 ```forge
 let t = time.from_unix(0)
-say t.iso  // "1970-01-01T00:00:00+00:00"
+println(t.iso)  // "1970-01-01T00:00:00+00:00"
 ```
 
 ### time.diff(t1, t2) -> object
@@ -130,8 +130,8 @@ Returns the difference between two time objects.
 let a = time.parse("2026-03-01")
 let b = time.parse("2026-03-15")
 let d = time.diff(b, a)
-say d.days   // 14.0
-say d.human  // "14d 0h 0m 0s"
+println(d.days)   // 14.0
+println(d.human)  // "14d 0h 0m 0s"
 ```
 
 ### time.add(time_obj, duration) -> object
@@ -162,7 +162,7 @@ Converts a time object to a different timezone.
 ```forge
 let utc = time.now()
 let eastern = time.zone(utc, "America/New_York")
-say eastern.hour
+println(eastern.hour)
 ```
 
 ### time.zones(filter?) -> array
@@ -189,7 +189,7 @@ Returns the start of the given unit: `"day"`, `"hour"`, `"minute"`, `"week"`, `"
 ```forge
 let now = time.now()
 let start_of_day = time.start_of(now, "day")
-say start_of_day.hour  // 0
+println(start_of_day.hour)  // 0
 ```
 
 ### time.end_of(time_obj, unit) -> object
@@ -213,7 +213,7 @@ Returns the current time in milliseconds since the Unix epoch. Useful for measur
 let start = time.elapsed()
 // ... do work ...
 let duration = time.elapsed() - start
-say "Took " + str(duration) + "ms"
+println("Took " + str(duration) + "ms")
 ```
 
 ### time.is_weekend(time_obj?) -> bool

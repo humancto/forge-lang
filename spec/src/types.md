@@ -45,13 +45,13 @@ When annotations are omitted, types are inferred from the assigned values. Annot
 The built-in `typeof()` function (aliased as `type()`) returns a string describing the runtime type of a value:
 
 ```forge
-say typeof(42)                 // Int
-say typeof(3.14)               // Float
-say typeof("hello")            // String
-say typeof(true)               // Bool
-say typeof(null)               // Null
-say typeof([1, 2, 3])          // Array
-say typeof({ name: "Alice" })  // Object
+println(typeof(42))                 // Int
+println(typeof(3.14))               // Float
+println(typeof("hello"))            // String
+println(typeof(true))               // Bool
+println(typeof(null))               // Null
+println(typeof([1, 2, 3]))          // Array
+println(typeof({ name: "Alice" }))  // Object
 ```
 
 For struct instances, `typeof()` returns the struct name (e.g., `"Person"`).

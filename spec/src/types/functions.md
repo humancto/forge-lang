@@ -24,7 +24,7 @@ An anonymous function is created with the `fn` keyword in expression position:
 
 ```forge
 let double = fn(x) { return x * 2 }
-say double(21)  // 42
+println(double(21))  // 42
 ```
 
 Anonymous functions are also called closures because they capture variables from their enclosing scope.
@@ -43,9 +43,9 @@ fn make_counter() {
 }
 
 let counter = make_counter()
-say counter()  // 1
-say counter()  // 2
-say counter()  // 3
+println(counter())  // 1
+println(counter())  // 2
+println(counter())  // 3
 ```
 
 Each call to `make_counter()` creates a new independent closure with its own `count` variable.
@@ -63,8 +63,8 @@ fn make_adder(n) {
 
 let add5 = make_adder(5)
 let add10 = make_adder(10)
-say add5(3)   // 8
-say add10(3)  // 13
+println(add5(3))   // 8
+println(add10(3))  // 13
 ```
 
 ## Functions as Arguments (Higher-Order Functions)
@@ -77,7 +77,7 @@ fn apply(f, value) {
 }
 
 fn square(x) { return x * x }
-say apply(square, 7)  // 49
+println(apply(square, 7))  // 49
 ```
 
 The built-in `map`, `filter`, `reduce`, and `sort` functions all accept function arguments:
@@ -85,7 +85,7 @@ The built-in `map`, `filter`, `reduce`, and `sort` functions all accept function
 ```forge
 let nums = [1, 2, 3, 4, 5]
 let doubled = map(nums, fn(x) { return x * 2 })
-say doubled  // [2, 4, 6, 8, 10]
+println(doubled)  // [2, 4, 6, 8, 10]
 ```
 
 ## Functions in Data Structures
@@ -97,8 +97,8 @@ fn add(a, b) { return a + b }
 fn sub(a, b) { return a - b }
 
 let ops = [add, sub]
-say ops[0](10, 3)  // 13
-say ops[1](10, 3)  // 7
+println(ops[0](10, 3))  // 13
+println(ops[1](10, 3))  // 7
 ```
 
 ```forge
@@ -106,7 +106,7 @@ let handlers = {
     greet: fn(name) { return "Hello, {name}!" },
     farewell: fn(name) { return "Goodbye, {name}!" }
 }
-say handlers.greet("World")  // Hello, World!
+println(handlers.greet("World"))  // Hello, World!
 ```
 
 ## Type-Annotated Functions
@@ -135,7 +135,7 @@ fn apply(f: fn(Int) -> Int, x: Int) -> Int {
 }
 
 let twice: fn(Int) -> Int = fn(n) { n * 2 }   // n is inferred as Int
-let callback: fn() = fn() { say "done" }
+let callback: fn() = fn() { println("done") }
 apply(twice, 21)                                // 42
 ```
 
@@ -151,7 +151,7 @@ fn greet(name) {
 }
 
 let result = greet("World")
-say typeof(result)  // Null
+println(typeof(result))  // Null
 ```
 
 A function may return early from any point:
@@ -192,8 +192,8 @@ Functions are compared by **reference identity**, not by their code. Two functio
 fn f() { return 1 }
 let a = f
 let b = f
-say a == b  // true (same function object)
+println(a == b)  // true (same function object)
 
 let c = fn() { return 1 }
-say a == c  // false (different function objects)
+println(a == c)  // false (different function objects)
 ```

@@ -1,9 +1,11 @@
 //! Language editions (docs/STABILITY.md).
 //!
 //! An edition is the unit in which Forge may make a source-breaking change:
-//! a project opts in with `edition = "..."` under `[project]` in
+//! a project names its edition with `edition = "..."` under `[project]` in
 //! `forge.toml` (or `forge --edition ...`), and every edition stays
-//! supported, so upgrading the toolchain never changes a program's meaning.
+//! supported. Code without either runs under [`Edition::DEFAULT`], which is
+//! 2027 since Forge 0.12 (it was 2026 before; pre-1.0 the default may move,
+//! a named edition never changes meaning).
 //!
 //! The edition in effect is read where a program is *prepared* — when a
 //! parser, compiler or interpreter is created — never per operation, so it
@@ -23,14 +25,17 @@ use std::sync::atomic::{AtomicU8, Ordering};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Edition {
+    /// The first edition: dual (classic + natural) syntax, implicit
+    /// String conversion in `+`, advisory annotations. Still supported;
+    /// select it with `edition = "2026"` or `--edition 2026`.
     E2026,
-    /// In development: its rules may still change until it is announced
-    /// stable (docs/editions/2027.md).
+    /// The default: one syntax, strict `+`, enforced annotations
+    /// (docs/editions/2027.md).
     E2027,
 }
 
 impl Edition {
-    pub const DEFAULT: Edition = Edition::E2026;
+    pub const DEFAULT: Edition = Edition::E2027;
     pub const ALL: &'static [Edition] = &[Edition::E2026, Edition::E2027];
 
     pub fn as_str(self) -> &'static str {
@@ -40,9 +45,10 @@ impl Edition {
         }
     }
 
-    /// Whether this edition's rules may still change.
+    /// Whether this edition's rules may still change. No edition is in
+    /// preview today; a future one starts here.
     pub fn is_preview(self) -> bool {
-        matches!(self, Edition::E2027)
+        false
     }
 
     pub fn parse(text: &str) -> Result<Edition, String> {
@@ -155,8 +161,8 @@ mod tests {
             .unwrap_err()
             .contains("unknown edition"));
         assert!(Edition::E2027 > Edition::E2026);
-        assert!(Edition::E2027.is_preview());
-        assert!(!Edition::E2026.is_preview());
+        assert_eq!(Edition::DEFAULT, Edition::E2027);
+        assert!(Edition::ALL.iter().all(|e| !e.is_preview()));
     }
 
     #[test]

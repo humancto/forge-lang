@@ -3358,6 +3358,9 @@ mod tests {
 
     #[test]
     fn check_between_bounds_are_not_a_logical_expression() {
+        // Tests an edition 2026 form.
+        let _edition =
+            crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
         for src in [
             "check x between 1 and 10",
             "check x between 1 && 10",
@@ -3395,6 +3398,9 @@ mod tests {
 
     #[test]
     fn check_between_requires_and() {
+        // Tests an edition 2026 form.
+        let _edition =
+            crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
         let mut lexer = Lexer::new("check x between 1 10");
         let tokens = lexer.tokenize().expect("lexing should succeed");
         let err = Parser::new(tokens)
@@ -3817,6 +3823,9 @@ mod tests {
 
     #[test]
     fn index_records_names_with_roles_and_positions() {
+        // Tests an edition 2026 form.
+        let _edition =
+            crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
         let ix = indexed("let total: Int = add(1, 2)\nsay total.value");
         // (`Int` is a keyword token: builtin type names are not indexed.)
         let expected: Vec<(String, usize, usize, String)> = vec![
@@ -3837,6 +3846,9 @@ mod tests {
 
     #[test]
     fn index_records_desugared_names_once() {
+        // Tests an edition 2026 form.
+        let _edition =
+            crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
         // `x += 1` is `x = x + 1` in the AST but one token in the source.
         let ix = indexed("let mut x = 1\nx += 1");
         assert_eq!(ix.occurrences.iter().filter(|o| o.name == "x").count(), 2);
@@ -3866,6 +3878,9 @@ mod tests {
 
     #[test]
     fn index_places_interpolated_names_at_their_columns() {
+        // Tests an edition 2026 form.
+        let _edition =
+            crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
         let ix = indexed("let who = 1\nsay \"a\\\"b {who}\"");
         let r = ix
             .occurrences
@@ -3926,7 +3941,8 @@ mod tests {
         ));
         assert!(matches!(&arms[3].pattern, Pattern::Literal(Expr::Int(-1))));
         // Statement position is still a statement; nested or-patterns parse.
-        let program = parse_program("match r {\n  Ok(Some(1 | 2)) => say 1\n  _ => say 2\n}");
+        let program =
+            parse_program("match r {\n  Ok(Some(1 | 2)) => println(1)\n  _ => println(2)\n}");
         let Stmt::Match { arms, .. } = &program.statements[0].stmt else {
             panic!("expected a match statement");
         };
@@ -3938,7 +3954,9 @@ mod tests {
 
     #[test]
     fn or_pattern_alternatives_bind_the_same_names() {
-        parse_program("match s {\n  Rect(w, h) | Square(h, w) => say w\n  Red | Green => say 1\n}");
+        parse_program(
+            "match s {\n  Rect(w, h) | Square(h, w) => println(w)\n  Red | Green => println(1)\n}",
+        );
         let err = parse_err("match s {\n  Rect(w, h) | Square(w) => say w\n}");
         assert!(
             err.message.contains("must bind the same names")

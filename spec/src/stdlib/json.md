@@ -10,11 +10,11 @@ Parses a JSON string and returns the corresponding Forge value. Objects become F
 
 ```forge
 let data = json.parse('{"name": "Forge", "version": 3}')
-say data.name     // "Forge"
-say data.version   // 3
+println(data.name)     // "Forge"
+println(data.version)   // 3
 
 let arr = json.parse("[1, 2, 3]")
-say arr[0]  // 1
+println(arr[0])  // 1
 ```
 
 ### json.stringify(value) -> string
@@ -24,7 +24,7 @@ Serializes a Forge value into a compact JSON string (no extra whitespace).
 ```forge
 let obj = { name: "Forge", tags: ["fast", "fun"] }
 let s = json.stringify(obj)
-say s  // {"name": "Forge", "tags": ["fast", "fun"]}
+println(s)  // {"name": "Forge", "tags": ["fast", "fun"]}
 ```
 
 ### json.pretty(value, indent?) -> string
@@ -33,13 +33,13 @@ Serializes a Forge value into a pretty-printed JSON string. The optional `indent
 
 ```forge
 let obj = { name: "Forge", version: 3 }
-say json.pretty(obj)
+println(json.pretty(obj))
 // {
 //   "name": "Forge",
 //   "version": 3
 // }
 
-say json.pretty(obj, 4)
+println(json.pretty(obj, 4))
 // {
 //     "name": "Forge",
 //     "version": 3

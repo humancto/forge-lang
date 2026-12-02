@@ -19,14 +19,14 @@ Executes an external command and returns a result object. The command string is 
 
 ```forge
 let result = run_command("ls -la")
-say result.stdout
-say result.ok      // true
+println(result.stdout)
+println(result.ok)      // true
 
 let git = run_command("git status")
 if git.ok {
-    say git.stdout
+    println(git.stdout)
 } else {
-    say "Git error: " + git.stderr
+    println("Git error: " + git.stderr)
 }
 ```
 

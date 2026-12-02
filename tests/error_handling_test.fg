@@ -1,7 +1,7 @@
 // error_handling_test.fg — Structured errors and assertions
 
 @test
-define test_error_has_message_field() {
+fn test_error_has_message_field() {
     let mut msg = ""
     try {
         let x = 1 / 0
@@ -12,7 +12,7 @@ define test_error_has_message_field() {
 }
 
 @test
-define test_error_has_type_field() {
+fn test_error_has_type_field() {
     let mut t = ""
     try {
         let x = 1 / 0
@@ -23,7 +23,7 @@ define test_error_has_type_field() {
 }
 
 @test
-define test_no_error_catch_not_reached() {
+fn test_no_error_catch_not_reached() {
     let mut reached = false
     try {
         let x = 42
@@ -34,26 +34,26 @@ define test_no_error_catch_not_reached() {
 }
 
 @test
-define test_io_args_has() {
+fn test_io_args_has() {
     // io.args_has checks for CLI flags — this flag won't exist in test mode
     let has_fake = io.args_has("--fake-flag-xyz")
     assert(!has_fake)
 }
 
 @test
-define test_io_args_get_missing() {
+fn test_io_args_get_missing() {
     let val = io.args_get("--nonexistent-flag-xyz")
     assert_eq(val, null)
 }
 
 @test
-define test_io_args_parse_returns_object() {
+fn test_io_args_parse_returns_object() {
     let parsed = io.args_parse()
     assert_eq(typeof(parsed), "Object")
 }
 
 @test
-define test_io_args_parse_has_keys() {
+fn test_io_args_parse_has_keys() {
     let parsed = io.args_parse()
     // In test mode, args may be empty but should still be an object
     assert(typeof(parsed) == "Object")

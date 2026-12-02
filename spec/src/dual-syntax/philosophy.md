@@ -1,5 +1,7 @@
 # Dual Syntax Philosophy
 
+> **Edition 2026 only.** The natural syntax described here belongs to edition 2026. Edition 2027, the default since Forge 0.12, removed it; run this page's examples with `forge --edition 2026`, and see [`docs/editions/2027.md`](https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md) for the replacements (`forge fix --edition 2027` rewrites old code).
+
 ## Principle
 
 Every construct in Forge has two spellings: a **classic** form familiar to programmers coming from C, Rust, or JavaScript, and a **natural** form that reads closer to English. Both forms compile to the exact same AST and execute identically. There is no performance difference, no feature difference, and no hidden cost.

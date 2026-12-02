@@ -126,12 +126,12 @@ jobs:
           [ "${{ runner.os }}" = "Windows" ] && FORGE="${PKG_DIR}/forge.exe"
           $RUN "$FORGE" version | tee version.txt
           grep -q "Forge ${RELEASE_TAG}" version.txt
-          $RUN "$FORGE" -e 'say "smoke ok"' | grep -q "smoke ok"
+          $RUN "$FORGE" -e 'println("smoke ok")' | grep -q "smoke ok"
           $RUN "$FORGE" run examples/hello.fg
           # Standalone native build must find libforge_lang.a next to the
           # packaged binary (no FORGE_LIB_DIR) and run without forge on PATH.
           if [ "${{ runner.os }}" != "Windows" ]; then
-            mkdir -p smoke && printf 'say "native ok"\n' > smoke/app.fg
+            mkdir -p smoke && printf 'println("native ok")\n' > smoke/app.fg
             $RUN "$FORGE" build --native smoke/app.fg | tee native.txt
             grep -q "standalone" native.txt
             $RUN env PATH=/usr/bin:/bin ./smoke/app | grep -q "native ok"

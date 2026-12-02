@@ -38,7 +38,7 @@ fn create_project_files(name: &str, project_dir: &Path) -> std::io::Result<()> {
         r#"[project]
 name = "{}"
 version = "0.1.0"
-edition = "2026"
+edition = "2027"
 description = ""
 entry = "main.fg"
 
@@ -58,7 +58,7 @@ test = "forge test"
     let main_fg = format!(
         r#"// {name} — a Forge project
 
-say "Hello from {name}!"
+println("Hello from {name}!")
 "#,
         name = name
     );
@@ -67,7 +67,7 @@ say "Hello from {name}!"
     let test_fg = r#"// Basic tests
 
 @test
-define should_work() {
+fn should_work() {
     assert(1 + 1 == 2)
 }
 "#;

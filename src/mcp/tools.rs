@@ -1658,9 +1658,9 @@ mod tests {
         let set = load(
             engine,
             "@tool(\"e\")\nfn e(x: Int) { if x > 0 { return Err(\"too big\") }\n return Ok({ v: x }) }\n\
-             @tool(\"lie\")\nfn lie() -> Int { return \"nope\" }\n\
-             @tool(\"talk\")\nfn talk() { say \"hello\" }\n\
-             @tool(\"boom\")\nfn boom() { say \"partial\"\n let x = 1 / 0 }",
+             @tool(\"lie\")\nfn lie() -> Int { return json.parse(\"\\\"nope\\\"\") }\n\
+             @tool(\"talk\")\nfn talk() { println(\"hello\") }\n\
+             @tool(\"boom\")\nfn boom() { println(\"partial\")\n let x = 1 / 0 }",
         )
         .expect("loads");
         let err = call(&set, "e", json!({"x": 1}));
@@ -1758,7 +1758,7 @@ mod tests {
 
     fn load_errors_point_at_the_declaration_on(engine: Engine) {
         for (src, needle) in [
-            ("say 1", "no @tool"),
+            ("println(1)", "no @tool"),
             ("@tool\nfn f() {}", "needs a description"),
             (
                 "@tool(\"d\", bogus: 1)\nfn f() {}",

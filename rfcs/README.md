@@ -49,3 +49,5 @@ How should this be implemented? What files need to change?
 | [0003](0003-dual-syntax.md)       | Dual Syntax: Classic and Natural    | Implemented |
 | [0004](0004-errors-as-values.md)  | Errors as Values                    | Implemented |
 | [0007](0007-package-registry.md)  | Package Registry: Sparse Index      | Implemented |
+| [0008](0008-edition-2027.md)      | Edition 2027: One Way, Checked      | Accepted    |
+| [0009](0009-contracts-and-effects.md) | Contracts and Effects            | Draft       |

@@ -12,34 +12,34 @@ let l = fn(x) { x }
 try {
     add(1)
 } catch e {
-    say e.message
+    println(e.message)
 }
 try {
     add(1, 2, 3)
 } catch e {
-    say e.message
+    println(e.message)
 }
 try {
     opt()
 } catch e {
-    say e.message
+    println(e.message)
 }
 try {
     opt(1, 2, 3)
 } catch e {
-    say e.message
+    println(e.message)
 }
 try {
     l(1, 2)
 } catch e {
-    say e.message
+    println(e.message)
 }
 try {
     len([1], [2])
 } catch e {
-    say e.message
+    println(e.message)
 }
 
-say map([1, 2], fn(x, i) { return x })
-say reduce([1, 2, 3], 0, fn(acc, x) { acc + x })
+println(map([1, 2], fn(x, i) { return x }))
+println(reduce([1, 2, 3], 0, fn(acc, x) { acc + x }))
 map([1, 2], fn(x, i) { return x })

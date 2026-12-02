@@ -9,7 +9,7 @@ Fake data generation for testing, prototyping, and seeding databases. "NPC" stan
 Returns a random full name (first + last).
 
 ```forge
-say npc.name()  // e.g. "Luna Nakamura"
+println(npc.name())  // e.g. "Luna Nakamura"
 ```
 
 ### npc.first_name() -> string
@@ -17,7 +17,7 @@ say npc.name()  // e.g. "Luna Nakamura"
 Returns a random first name from a diverse, gender-neutral pool.
 
 ```forge
-say npc.first_name()  // e.g. "Phoenix"
+println(npc.first_name())  // e.g. "Phoenix"
 ```
 
 ### npc.last_name() -> string
@@ -25,7 +25,7 @@ say npc.first_name()  // e.g. "Phoenix"
 Returns a random last name from a globally diverse pool.
 
 ```forge
-say npc.last_name()  // e.g. "Patel"
+println(npc.last_name())  // e.g. "Patel"
 ```
 
 ### npc.email() -> string
@@ -33,7 +33,7 @@ say npc.last_name()  // e.g. "Patel"
 Returns a random email address.
 
 ```forge
-say npc.email()  // e.g. "luna.garcia42@proton.me"
+println(npc.email())  // e.g. "luna.garcia42@proton.me"
 ```
 
 ### npc.username() -> string
@@ -41,7 +41,7 @@ say npc.email()  // e.g. "luna.garcia42@proton.me"
 Returns a random username in the format `adjective_noun123`.
 
 ```forge
-say npc.username()  // e.g. "turbo_wizard847"
+println(npc.username())  // e.g. "turbo_wizard847"
 ```
 
 ### npc.phone() -> string
@@ -49,7 +49,7 @@ say npc.username()  // e.g. "turbo_wizard847"
 Returns a random US-format phone number.
 
 ```forge
-say npc.phone()  // e.g. "(555) 234-5678"
+println(npc.phone())  // e.g. "(555) 234-5678"
 ```
 
 ### npc.number(min?, max?) -> int
@@ -68,7 +68,7 @@ Returns a random element from the given array.
 
 ```forge
 let color = npc.pick(["red", "green", "blue"])
-say color  // e.g. "green"
+println(color)  // e.g. "green"
 ```
 
 ### npc.bool() -> bool
@@ -76,7 +76,7 @@ say color  // e.g. "green"
 Returns a random boolean.
 
 ```forge
-say npc.bool()  // true or false
+println(npc.bool())  // true or false
 ```
 
 ### npc.sentence(word_count?) -> string
@@ -84,8 +84,8 @@ say npc.bool()  // true or false
 Returns a random sentence. Default word count is 5-12.
 
 ```forge
-say npc.sentence()    // e.g. "The quick data flows through every node."
-say npc.sentence(5)   // exactly 5 words
+println(npc.sentence())    // e.g. "The quick data flows through every node."
+println(npc.sentence(5))   // exactly 5 words
 ```
 
 ### npc.word() -> string
@@ -93,7 +93,7 @@ say npc.sentence(5)   // exactly 5 words
 Returns a single random word.
 
 ```forge
-say npc.word()  // e.g. "algorithms"
+println(npc.word())  // e.g. "algorithms"
 ```
 
 ### npc.id() -> string
@@ -101,7 +101,7 @@ say npc.word()  // e.g. "algorithms"
 Returns a random UUID-like identifier (format: `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`).
 
 ```forge
-say npc.id()  // e.g. "a3b2f1c8-d4e5-f6a7-b8c9-d0e1f2a3b4c5"
+println(npc.id())  // e.g. "a3b2f1c8-d4e5-f6a7-b8c9-d0e1f2a3b4c5"
 ```
 
 ### npc.color() -> string
@@ -109,7 +109,7 @@ say npc.id()  // e.g. "a3b2f1c8-d4e5-f6a7-b8c9-d0e1f2a3b4c5"
 Returns a random hex color code.
 
 ```forge
-say npc.color()  // e.g. "#3a7fb2"
+println(npc.color())  // e.g. "#3a7fb2"
 ```
 
 ### npc.ip() -> string
@@ -117,7 +117,7 @@ say npc.color()  // e.g. "#3a7fb2"
 Returns a random IPv4 address.
 
 ```forge
-say npc.ip()  // e.g. "192.168.45.12"
+println(npc.ip())  // e.g. "192.168.45.12"
 ```
 
 ### npc.url() -> string
@@ -125,7 +125,7 @@ say npc.ip()  // e.g. "192.168.45.12"
 Returns a random URL.
 
 ```forge
-say npc.url()  // e.g. "https://techflow.io/dashboard"
+println(npc.url())  // e.g. "https://techflow.io/dashboard"
 ```
 
 ### npc.company() -> string
@@ -133,7 +133,7 @@ say npc.url()  // e.g. "https://techflow.io/dashboard"
 Returns a random company name.
 
 ```forge
-say npc.company()  // e.g. "QuantumLeap"
+println(npc.company())  // e.g. "QuantumLeap"
 ```
 
 ## Example: Seeding a Database

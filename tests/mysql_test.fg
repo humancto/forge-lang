@@ -9,7 +9,7 @@ assert_eq(type(mysql.execute), "BuiltIn")
 assert_eq(type(mysql.close), "BuiltIn")
 
 // Test 2: Close with invalid ID returns false
-set result to mysql.close("nonexistent_connection")
+let result = mysql.close("nonexistent_connection")
 assert_eq(result, false)
 
-say "All MySQL tests passed!"
+println("All MySQL tests passed!")

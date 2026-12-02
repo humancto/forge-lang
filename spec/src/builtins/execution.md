@@ -1,5 +1,7 @@
 # Execution Helpers
 
+> **Edition 2026 only.** These builtins exist in edition 2026. Edition 2027, the default since Forge 0.12, removed them (time code with `time.now()`, handle errors with `try`/`catch`); run this page's examples with `forge --edition 2026`, and see [`docs/editions/2027.md`](https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md) for the replacements (`forge fix --edition 2027` rewrites old code).
+
 Higher-order functions for profiling, error handling, and benchmarking.
 
 ## cook(fn) -> any

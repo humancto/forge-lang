@@ -1,7 +1,7 @@
 // expect: 42
 
 let point = { x: 20, y: 22 }
-unpack { x, y } from point
+let { x, y } = point
 
 fn add(a, b) { return a + b }
 

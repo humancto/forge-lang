@@ -22,8 +22,8 @@ Sends an HTTP GET request.
 
 ```forge
 let resp = http.get("https://api.example.com/users")
-say resp.status  // 200
-say resp.json    // [{id: 1, name: "Alice"}, ...]
+println(resp.status)  // 200
+println(resp.json)    // [{id: 1, name: "Alice"}, ...]
 ```
 
 ### http.post(url, options?) -> object
@@ -34,7 +34,7 @@ Sends an HTTP POST request.
 let resp = http.post("https://api.example.com/users", {
     body: { name: "Alice", email: "alice@example.com" }
 })
-say resp.status  // 201
+println(resp.status)  // 201
 ```
 
 ### http.put(url, options?) -> object
@@ -53,7 +53,7 @@ Sends an HTTP DELETE request.
 
 ```forge
 let resp = http.delete("https://api.example.com/users/1")
-say resp.status  // 204
+println(resp.status)  // 204
 ```
 
 ### http.patch(url, options?) -> object
@@ -72,7 +72,7 @@ Sends an HTTP HEAD request (headers only, no body).
 
 ```forge
 let resp = http.head("https://example.com")
-say resp.status
+println(resp.status)
 ```
 
 ### Options Object
@@ -121,7 +121,7 @@ Downloads a file from `url` and saves it to `destination`. If no destination is 
 
 ```forge
 let result = http.download("https://example.com/data.zip", "data.zip")
-say result.size  // bytes downloaded
+println(result.size)  // bytes downloaded
 ```
 
 ### http.crawl(url) -> object
@@ -140,8 +140,8 @@ Fetches a web page and extracts structured data. Returns an object with:
 
 ```forge
 let page = http.crawl("https://example.com")
-say page.title
-say len(page.links)
+println(page.title)
+println(len(page.links))
 ```
 
 ### http.response(status, body?, headers?) -> object

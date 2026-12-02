@@ -2234,7 +2234,7 @@ mod tests {
     #[test]
     fn references_finds_all_occurrences() {
         let uri = "file:///tmp/forge-lsp-refs.fg";
-        let text = "let count = 0\ncount = count + 1\nsay(count)\n";
+        let text = "let count = 0\ncount = count + 1\nprintln(count)\n";
         store_document(uri, text);
 
         let refs = get_references(uri, 0, 4);
@@ -2316,8 +2316,15 @@ mod tests {
             .and_then(|v| v.as_str())
             .unwrap_or("");
         assert!(msg.contains("type mismatch"));
-        // Severity 2 = warning (not strict mode)
-        assert_eq!(diags[0].get("severity").and_then(|v| v.as_u64()), Some(2));
+        // Severity 1 = error: edition 2027 enforces declared types.
+        assert_eq!(diags[0].get("severity").and_then(|v| v.as_u64()), Some(1));
+        // Severity 2 = warning in edition 2026 (not strict mode).
+        {
+            use crate::semantics::edition::{scope, Edition};
+            let _edition = scope(Some(Edition::E2026));
+            let old = get_diagnostics("let x: Int = \"hello\"");
+            assert_eq!(old[0].get("severity").and_then(|v| v.as_u64()), Some(2));
+        }
         assert_eq!(
             diags[0].get("source").and_then(|v| v.as_str()),
             Some("forge-typecheck")
@@ -2641,17 +2648,17 @@ mod tests {
     #[test]
     fn formatting_returns_whole_document_edit() {
         let uri = "file:///tmp/forge-lsp-format.fg";
-        store_document(uri, "fn f() {\nsay 1\n}");
+        store_document(uri, "fn f() {\nprintln(1)\n}");
         let edits = get_formatting_edits(uri);
         let edits = edits.as_array().unwrap();
         assert_eq!(edits.len(), 1);
-        assert_eq!(edits[0]["newText"], "fn f() {\n    say 1\n}\n");
+        assert_eq!(edits[0]["newText"], "fn f() {\n    println(1)\n}\n");
         assert_eq!(
             edits[0]["range"]["end"],
             serde_json::json!({"line": 2, "character": 1})
         );
 
-        store_document(uri, "fn f() {\n    say 1\n}\n");
+        store_document(uri, "fn f() {\n    println(1)\n}\n");
         assert_eq!(get_formatting_edits(uri), serde_json::json!([]));
     }
 

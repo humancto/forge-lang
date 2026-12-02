@@ -42,7 +42,7 @@ fn vm_squad_basic_two_spawns() {
             spawn { 1 + 1 }
             spawn { 2 + 2 }
         }
-        say results
+        println(results)
     "#,
     );
     assert_eq!(out, vec!["[2, 4]"]);
@@ -55,7 +55,7 @@ fn vm_squad_single_spawn() {
         let results = squad {
             spawn { 42 }
         }
-        say results
+        println(results)
     "#,
     );
     assert_eq!(out, vec!["[42]"]);
@@ -66,7 +66,7 @@ fn vm_squad_empty_body() {
     let out = run_on_vm(
         r#"
         let results = squad { }
-        say results
+        println(results)
     "#,
     );
     assert_eq!(out, vec!["[]"]);
@@ -81,7 +81,7 @@ fn vm_squad_preserves_order() {
             spawn { "second" }
             spawn { "third" }
         }
-        say results
+        println(results)
     "#,
     );
     assert_eq!(out, vec!["[first, second, third]"]);
@@ -93,9 +93,9 @@ fn vm_squad_error_propagation() {
         r#"
         let results = squad {
             spawn { 1 + 1 }
-            spawn { must null }
+            spawn { unwrap(null) }
         }
-        say results
+        println(results)
     "#,
     );
     assert!(
@@ -114,7 +114,7 @@ fn vm_squad_as_expression() {
             spawn { 20 }
             spawn { 30 }
         })
-        say count
+        println(count)
     "#,
     );
     assert_eq!(out, vec!["3"]);
@@ -129,7 +129,7 @@ fn vm_squad_non_spawn_setup() {
             spawn { x + 1 }
             spawn { x + 2 }
         }
-        say results
+        println(results)
     "#,
     );
     assert_eq!(out, vec!["[11, 12]"]);
@@ -142,7 +142,7 @@ fn vm_squad_statement_form() {
         squad {
             spawn { 1 + 1 }
         }
-        say "done"
+        println("done")
     "#,
     );
     assert_eq!(out, vec!["done"]);
@@ -156,7 +156,7 @@ fn vm_squad_string_results() {
             spawn { "hello" }
             spawn { "world" }
         }
-        say join(results, " ")
+        println(join(results, " "))
     "#,
     );
     assert_eq!(out, vec!["hello world"]);
@@ -173,7 +173,7 @@ fn vm_squad_many_spawns() {
             spawn { 4 }
             spawn { 5 }
         }
-        say sum(results)
+        println(sum(results))
     "#,
     );
     assert_eq!(out, vec!["15"]);
@@ -187,7 +187,7 @@ fn vm_squad_with_return_in_spawn() {
             spawn { return 99 }
             spawn { return 100 }
         }
-        say results
+        println(results)
     "#,
     );
     assert_eq!(out, vec!["[99, 100]"]);
@@ -207,7 +207,7 @@ fn vm_squad_cancellation_stops_loop() {
                 }
                 i
             }
-            spawn { must null }
+            spawn { unwrap(null) }
         }
     "#,
     );

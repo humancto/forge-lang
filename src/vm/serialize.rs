@@ -467,7 +467,9 @@ fn read_chunk_inner(
         proto_id: crate::vm::bytecode::next_proto_id(),
         global_hints: Vec::new(),
         global_ids: Default::default(),
-        edition: Edition::DEFAULT,
+        // Replaced by the file's edition byte (v1.4+); older bytecode
+        // predates editions and is edition 2026 whatever the default is.
+        edition: Edition::E2026,
         adt_variant,
     })
 }
@@ -788,7 +790,7 @@ mod tests {
         use crate::lexer::Lexer;
         use crate::parser::Parser;
         use crate::vm::compiler;
-        let src = "fn f(a, b = 1) { let g = fn() { return a + b }\n return g() }\nlet x = [f(1), \"s\", 2.5]\nsay x";
+        let src = "fn f(a, b = 1) { let g = fn() { return a + b }\n return g() }\nlet x = [f(1), \"s\", 2.5]\nprintln(x)";
         let tokens = Lexer::new(src).tokenize().unwrap();
         let program = Parser::new(tokens).parse_program().unwrap();
         let bytes = serialize_chunk(&compiler::compile(&program).unwrap()).unwrap();

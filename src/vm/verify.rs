@@ -669,7 +669,7 @@ mod tests {
             let o = { a: 1, b: [1, 2, (3, 4)] }
             try { let z = o.a / 0 } catch e { total = total + 1 }
             match o.a { 1 => total, _ => 0 }
-            say "value: {total}"
+            println("value: {total}")
         "#;
         let tokens = crate::lexer::Lexer::new(src).tokenize().unwrap();
         let program = crate::parser::Parser::new(tokens).parse_program().unwrap();

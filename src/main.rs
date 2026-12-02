@@ -118,7 +118,8 @@ struct Cli {
     strict: bool,
 
     /// Language edition to run under (overrides `edition` in forge.toml).
-    /// "2027" is in development: docs/editions/2027.md
+    /// "2027" is the default; "2026" keeps the natural syntax and the
+    /// older rules (docs/editions/2027.md)
     #[arg(long = "edition", value_name = "YEAR", global = true)]
     edition: Option<String>,
 
@@ -1222,10 +1223,10 @@ async fn async_main() {
             unreachable!("BUG: forge mcp is dispatched before the CLI policy is installed")
         }
         Some(Command::Learn { lesson }) => {
-            // The lessons are edition 2026 code (they teach the natural
-            // syntax too), whatever edition the current project uses.
+            // The lessons are edition 2027 code, whatever edition the
+            // current project uses.
             if cli.edition.is_none() {
-                semantics::edition::set_default(semantics::edition::Edition::E2026);
+                semantics::edition::set_default(semantics::edition::Edition::E2027);
             }
             learn::run_learn(lesson);
         }
@@ -1990,6 +1991,9 @@ mod tests {
 
     #[test]
     fn prepare_program_keeps_non_strict_warnings_non_fatal() {
+        // Tests an edition 2026 form.
+        let _edition =
+            crate::semantics::edition::scope(Some(crate::semantics::edition::Edition::E2026));
         let source = r#"
         fn needs_int(x: Int) { return x }
         needs_int("oops")
@@ -2045,7 +2049,7 @@ mod tests {
     fn vm_incompatibilities_allow_object_destructuring() {
         let source = r#"
         let user = { name: "Forge", age: 4 }
-        unpack { name, age } from user
+        let { name, age } = user
         name
         "#;
 
@@ -2073,7 +2077,7 @@ mod tests {
     fn vm_incompatibilities_allow_array_rest_destructuring() {
         let source = r#"
         let items = [1, 2, 3]
-        unpack [first, ...rest] from items
+        let [first, ...rest] = items
         first
         "#;
 
@@ -2085,10 +2089,10 @@ mod tests {
     fn vm_incompatibilities_allow_safe_blocks() {
         let source = r#"
         let mut status = "ok"
-        safe {
+        try {
             let crash = 1 / 0
             status = "bad"
-        }
+        } catch _ { }
         status
         "#;
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forge — The Internet-Native Programming Language</title>
-<meta name="description" content="Built-in HTTP, databases, crypto, AI, and a JIT compiler. Write less. Build more. Reads like English.">
+<meta name="description" content="Built-in HTTP, databases, crypto, AI, and a JIT compiler. One syntax, checked types, built for code that AI agents write.">
 <meta property="og:title" content="Forge — The Internet-Native Programming Language">
 <meta property="og:description" content="Built-in HTTP, databases, crypto, AI, and a JIT compiler. Write less. Build more.">
 <meta property="og:type" content="website">
@@ -1228,10 +1228,10 @@ footer {
         v0.11.0 — Edition 2027 Preview, Match Expressions &amp; an Eval Harness
       </div>
       <h1 class="fade-up stagger-1">
-        Code that<br>reads like<br><span class="accent">English.</span>
+        Built for<br>the code<br><span class="accent">agents write.</span>
       </h1>
       <p class="hero-sub fade-up stagger-2">
-        The internet-native programming language with built-in HTTP, databases, crypto, AI, and a JIT compiler. 18 modules. 238+ functions. Zero dependencies.
+        The internet-native programming language: one syntax, checked types, and built-in HTTP, databases, crypto, AI, and a JIT compiler. 22 modules. Zero dependencies.
       </p>
       <div class="hero-actions fade-up stagger-3">
         <a href="https://github.com/humancto/forge-lang" class="btn-primary">
@@ -1309,8 +1309,8 @@ footer {
       </div>
       <div class="why-card fade-up stagger-3">
         <div class="why-icon">📖</div>
-        <h3>Reads Like English</h3>
-        <p>Dual syntax — write <code>set name to "Forge"</code> or <code>let name = "Forge"</code>. Both compile the same. Your choice.</p>
+        <h3>One Syntax, Checked</h3>
+        <p>One way to write each thing, declared types enforced, no silent conversions — so code is right the first time. (Edition 2026's natural syntax still runs with <code>--edition 2026</code>.)</p>
       </div>
       <div class="why-card fade-up">
         <div class="why-icon">🤖</div>
@@ -1341,12 +1341,12 @@ footer {
   <div class="section-label fade-up">Dual Syntax</div>
   <div class="section-title fade-up stagger-1">Write it your way.</div>
   <p class="section-desc fade-up stagger-2">
-    Classic syntax for developers who think in code. Natural syntax for everyone else. Mix them freely — both compile identically.
+    Classic syntax is the language: edition 2027, the default. The natural syntax on the left is edition 2026 — still supported, run it with <code>forge --edition 2026</code>, or migrate with <code>forge fix --edition 2027</code>.
   </p>
 
   <div class="syntax-compare fade-up stagger-3">
     <div class="syntax-side">
-      <div class="syntax-header">✦ Natural Syntax</div>
+      <div class="syntax-header">✦ Natural Syntax (edition 2026)</div>
       <pre><span class="keyword">set</span> name <span class="keyword">to</span> <span class="string">"World"</span>
 <span class="function">say</span> <span class="string">"Hello, {name}!"</span>
 
@@ -1763,7 +1763,7 @@ footer {
   <div class="section-label fade-up">Debug Kit</div>
   <div class="section-title fade-up stagger-1">Debug like it's 2026.</div>
   <p class="section-desc fade-up stagger-2">
-    Forge ships a GenZ-inspired debug toolkit alongside the classics. Same functions, more personality.
+    Edition 2026 ships a GenZ-inspired debug toolkit alongside the classics (run with <code>forge --edition 2026</code>). Edition 2027, the default, keeps the classics: <code>assert</code>, <code>assert_eq</code>, <code>eprintln</code>.
   </p>
 
   <div class="genz-grid fade-up stagger-3">

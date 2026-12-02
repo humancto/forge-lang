@@ -4,19 +4,19 @@
 let x = 5
 let lo = 1
 let hi = 10
-check x between 1 and 10
-check x between 1 && 10
-check x between lo and hi
-check x between 1.0 and 10.0
-check 2.5 between 1 and 10
-check x between 0 - 1 and 2 * 5
-say "all passed"
+assert(x >= 1 && x <= 10)
+assert(x >= 1 && x <= 10)
+assert(x >= lo && x <= hi)
+assert(x >= 1.0 && x <= 10.0)
+assert(2.5 >= 1 && 2.5 <= 10)
+assert(x >= 0 - 1 && x <= 2 * 5)
+println("all passed")
 for v in [0, 11] {
     try {
-        check v between 1 && 10
-        say "bad {v}"
+        assert(v >= 1 && v <= 10)
+        println("bad {v}")
     } catch e {
-        say "caught {v}"
+        println("caught {v}")
     }
 }
 "ok"

@@ -6,7 +6,7 @@
 @test
 fn test_push_mutates_mutable_array() {
     let mut arr = [1, 2, 3]
-    push(arr, 4)
+    arr = push(arr, 4)
     assert_eq(arr, [1, 2, 3, 4])
 }
 
@@ -44,9 +44,9 @@ fn test_push_immutable_returns_new() {
 @test
 fn test_multiple_pushes() {
     let mut arr = []
-    push(arr, "a")
-    push(arr, "b")
-    push(arr, "c")
+    arr = push(arr, "a")
+    arr = push(arr, "b")
+    arr = push(arr, "c")
     assert_eq(len(arr), 3)
     assert_eq(arr, ["a", "b", "c"])
 }
@@ -62,11 +62,11 @@ fn test_pop_until_empty() {
 }
 
 @test
-fn test_push_returns_mutated_array() {
+fn test_push_returns_the_new_array() {
     let mut arr = [1]
     let result = push(arr, 2)
     assert_eq(result, [1, 2])
-    assert_eq(arr, [1, 2])
+    assert_eq(arr, [1])
 }
 
 @test
@@ -185,7 +185,7 @@ fn test_closure_with_array_mutation() {
     fn make_collector() {
         let mut items = []
         return {
-            add: fn(item) { push(items, item) },
+            add: fn(item) { items.push(item) },
             get: fn() { return items }
         }
     }

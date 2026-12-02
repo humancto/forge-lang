@@ -599,7 +599,7 @@ mod tests {
         assert_eq!(json["phase"], "runtime");
         assert!(json["hint"].as_str().unwrap().starts_with("valid indices"));
 
-        let human = d.to_human_with_color("let a = [1,2,3]\nsay a[5]\n", false);
+        let human = d.to_human_with_color("let a = [1,2,3]\nprintln(a[5])\n", false);
         assert!(human.contains("[E0009]"), "{}", human);
         assert!(human.contains("t.fg:2:5"), "{}", human);
         assert!(human.contains("valid indices are 0 to 2"), "{}", human);

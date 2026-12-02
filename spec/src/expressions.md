@@ -28,7 +28,7 @@ An identifier evaluates to the value bound to that name in the current scope.
 
 ```forge
 let x = 10
-say x       // evaluates to 10
+println(x)       // evaluates to 10
 ```
 
 If the identifier is not in scope, evaluation produces a runtime error.
@@ -51,7 +51,7 @@ Dot notation accesses fields on objects and struct instances. Embedded fields ar
 
 ```forge
 let user = { name: "Alice", age: 30 }
-say user.name   // "Alice"
+println(user.name)   // "Alice"
 ```
 
 See [Field Access](./expressions/field-access.md).
@@ -62,10 +62,10 @@ Bracket notation accesses elements by position in arrays or by key in objects.
 
 ```forge
 let items = [10, 20, 30]
-say items[0]    // 10
+println(items[0])    // 10
 
 let obj = { x: 1 }
-say obj["x"]    // 1
+println(obj["x"])    // 1
 ```
 
 ### Method Call Expressions
@@ -74,7 +74,7 @@ Method calls use dot notation followed by a function call. Forge resolves method
 
 ```forge
 let names = ["Charlie", "Alice", "Bob"]
-say names.sort()    // ["Alice", "Bob", "Charlie"]
+println(names.sort())    // ["Alice", "Bob", "Charlie"]
 ```
 
 See [Method Calls](./expressions/method-calls.md).
@@ -85,7 +85,7 @@ A function call evaluates a callable expression and applies it to a list of argu
 
 ```forge
 fn square(n) { n * n }
-say square(5)   // 25
+println(square(5))   // 25
 ```
 
 ### Closures and Lambdas
@@ -94,7 +94,7 @@ Anonymous functions that capture their enclosing environment.
 
 ```forge
 let double = fn(x) { x * 2 }
-say double(5)   // 10
+println(double(5))   // 10
 ```
 
 See [Closures and Lambdas](./expressions/closures.md).
@@ -119,9 +119,9 @@ Structural pattern matching with destructuring of algebraic data types.
 
 ```forge
 match shape {
-    Circle(r) => say "radius: {r}",
-    Rect(w, h) => say "area: {w * h}",
-    _ => say "unknown"
+    Circle(r) => println("radius: {r}",)
+    Rect(w, h) => println("area: {w * h}",)
+    _ => println("unknown")
 }
 ```
 
@@ -133,7 +133,7 @@ Double-quoted strings with embedded expressions in `{...}` delimiters.
 
 ```forge
 let name = "world"
-say "hello, {name}!"   // "hello, world!"
+println("hello, {name}!")   // "hello, world!"
 ```
 
 See [String Interpolation](./expressions/string-interpolation.md).

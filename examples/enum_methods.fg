@@ -31,17 +31,17 @@ impl Shape {
     }
 }
 
-say "Circle(5.0).area() = "
-say Circle(5.0).area()
+println("Circle(5.0).area() = ")
+println(Circle(5.0).area())
 
-say "Square(4.0).area() = "
-say Square(4.0).area()
+println("Square(4.0).area() = ")
+println(Square(4.0).area())
 
 // Chained: scale first, then measure.
-say "Circle(2.0).scale(3.0).area() = "
-say Circle(2.0).scale(3.0).area()
+println("Circle(2.0).scale(3.0).area() = ")
+println(Circle(2.0).scale(3.0).area())
 
 // Predicate dispatch via collection builtin.
 let shapes = [Circle(1.0), Square(2.0), Circle(3.0)]
-say "circles only: "
-say shapes.filter(fn(s) { return s.is_circle() }).len()
+println("circles only: ")
+println(shapes.filter(fn(s) { return s.is_circle() }).len())

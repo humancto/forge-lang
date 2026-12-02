@@ -4,15 +4,15 @@
 fn g(a, b = 10) {
     return a + b
 }
-say g(1)
-say g(1, 2)
+println(g(1))
+println(g(1, 2))
 
 fn h(a, b = a * 2) {
     return [a, b]
 }
-say h(3)
-say h(3, null)
+println(h(3))
+println(h(3, null))
 
 let inc = fn(x, step = 1) { x + step }
-say inc(4)
+println(inc(4))
 [g(1), g(1, 2), h(3), inc(4)]

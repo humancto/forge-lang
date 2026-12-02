@@ -1,7 +1,7 @@
 // stdlib_test.fg — Standard library tests
 
 @test
-define test_math() {
+fn test_math() {
     assert_eq(math.abs(-5), 5)
     assert_eq(math.max(3, 7), 7)
     assert_eq(math.min(3, 7), 3)
@@ -10,7 +10,7 @@ define test_math() {
 }
 
 @test
-define test_string_ops() {
+fn test_string_ops() {
     let parts = split("a,b,c", ",")
     assert(len(parts) == 3)
     let joined = join(parts, "-")
@@ -21,7 +21,7 @@ define test_string_ops() {
 }
 
 @test
-define test_array_ops() {
+fn test_array_ops() {
     let arr = [5, 3, 1, 4, 2]
     let sorted = sort(arr)
     assert_eq(sorted[0], 1)
@@ -32,7 +32,7 @@ define test_array_ops() {
 }
 
 @test
-define test_json() {
+fn test_json() {
     let text = """{"name":"Alice","age":30}"""
     let obj = json.parse(text)
     let back = json.stringify(obj)
@@ -40,7 +40,7 @@ define test_json() {
 }
 
 @test
-define test_crypto() {
+fn test_crypto() {
     let hash = crypto.sha256("hello")
     assert(len(hash) == 64)
     let encoded = crypto.base64_encode("test")

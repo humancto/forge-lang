@@ -1,2 +1,2 @@
-say "start"
+println("start")
 break

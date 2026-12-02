@@ -55,7 +55,7 @@ thing Printer {}
 
 give Printer {
     define print_line(it, text) {
-        say text
+        println(text)
     }
 }
 

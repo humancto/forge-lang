@@ -4,14 +4,14 @@
 let mut z = [1, 2]
 let w = z
 z[0] = 9
-say w
-say z
+println(w)
+println(z)
 
 let mut o = {a: 1}
 let p = o
 o.a = 5
-say p.a
-say o.a
+println(p.a)
+println(o.a)
 
 fn set_first(a) {
     let mut b = a
@@ -19,8 +19,8 @@ fn set_first(a) {
     return b
 }
 let q = [1, 2]
-say set_first(q)
-say q
+println(set_first(q))
+println(q)
 
 let mut cnt = [0]
 fn bump() {
@@ -28,7 +28,7 @@ fn bump() {
 }
 bump()
 bump()
-say cnt
+println(cnt)
 
 struct Counter { n: Int }
 give Counter {
@@ -41,13 +41,13 @@ give Counter {
 let mut c = Counter { n: 0 }
 let first = c.bump()
 let second = c.bump()
-say [first, second, c.n]
+println([first, second, c.n])
 
 let imm = [1]
 try {
     imm[0] = 2
-    say "mutated"
+    println("mutated")
 } catch e {
-    say e.message
+    println(e.message)
 }
 [first, second, c.n]

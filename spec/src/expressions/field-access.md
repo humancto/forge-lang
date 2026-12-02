@@ -16,15 +16,15 @@ Objects are unordered collections of key-value pairs. Dot notation retrieves a v
 
 ```forge
 let user = { name: "Alice", age: 30 }
-say user.name       // "Alice"
-say user.age        // 30
+println(user.name)       // "Alice"
+println(user.age)        // 30
 ```
 
 If the field does not exist on the object, a runtime error is produced:
 
 ```forge
 let user = { name: "Alice" }
-say user.email      // runtime error: no field 'email' on object
+println(user.email)      // runtime error: no field 'email' on object
 ```
 
 ## Struct Field Access
@@ -34,8 +34,8 @@ Struct instances (created from `thing`/`struct` definitions) are objects with a 
 ```forge
 thing Point { x: int, y: int }
 let p = Point { x: 10, y: 20 }
-say p.x     // 10
-say p.y     // 20
+println(p.x)     // 10
+println(p.y)     // 20
 ```
 
 ## Embedded Field Delegation
@@ -50,8 +50,8 @@ thing Extended {
 }
 
 let e = Extended { base: Base { id: 1 }, name: "test" }
-say e.name      // "test" (direct)
-say e.id        // 1 (delegated to e.base.id)
+println(e.name)      // "test" (direct)
+println(e.id)        // 1 (delegated to e.base.id)
 ```
 
 ### Resolution Order
@@ -74,8 +74,8 @@ let config = {
         port: 8080
     }
 }
-say config.server.host      // "localhost"
-say config.server.port      // 8080
+println(config.server.host)      // "localhost"
+println(config.server.port)      // 8080
 ```
 
 ## Built-in Field Access on Primitives
@@ -93,9 +93,9 @@ Certain built-in fields are available on primitive types:
 
 ```forge
 let s = "  Hello  "
-say s.len       // 9
-say s.upper     // "  HELLO  "
-say s.trim      // "Hello"
+println(s.len)       // 9
+println(s.upper)     // "  HELLO  "
+println(s.trim)      // "Hello"
 ```
 
 ### Arrays
@@ -106,7 +106,7 @@ say s.trim      // "Hello"
 
 ```forge
 let items = [1, 2, 3]
-say items.len   // 3
+println(items.len)   // 3
 ```
 
 ## Index-Based Access
@@ -116,7 +116,7 @@ For dynamic key access, use bracket notation instead of dot notation:
 ```forge
 let obj = { name: "Alice" }
 let key = "name"
-say obj[key]        // "Alice"
+println(obj[key])        // "Alice"
 ```
 
 Bracket notation works on both objects (with string keys) and arrays (with integer indices).

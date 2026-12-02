@@ -84,18 +84,18 @@ fn sandbox_denies_every_capability_on_both_engines() {
     let dir = tmpdir("deny");
     std::fs::write(dir.join("data.txt"), "secret").expect("write");
     let cases: &[(&str, &str)] = &[
-        (r#"say fs.read("data.txt")"#, "fs.read"),
-        (r#"say fs.list(".")"#, "fs.read"),
+        (r#"println(fs.read("data.txt"))"#, "fs.read"),
+        (r#"println(fs.list("."))"#, "fs.read"),
         (r#"fs.write("out.txt", "x")"#, "fs.write"),
         (r#"fs.remove("data.txt")"#, "fs.write"),
-        (r#"say csv.read("data.txt")"#, "fs.read"),
-        (r#"say http.get("https://example.com")"#, "net"),
-        (r#"say fetch("https://example.com")"#, "net"),
-        (r#"say env.get("HOME")"#, "env"),
+        (r#"println(csv.read("data.txt"))"#, "fs.read"),
+        (r#"println(http.get("https://example.com"))"#, "net"),
+        (r#"println(fetch("https://example.com"))"#, "net"),
+        (r#"println(env.get("HOME"))"#, "env"),
         (r#"db.open(":memory:")"#, "db"),
         (r#"sh("echo pwned")"#, "run"),
-        (r#"say shell("echo pwned")"#, "run"),
-        (r#"say run_command("echo pwned")"#, "run"),
+        (r#"println(shell("echo pwned"))"#, "run"),
+        (r#"println(run_command("echo pwned"))"#, "run"),
         (r#"let r = ask "hello""#, "ai"),
     ];
     for engine in ENGINES {
@@ -120,7 +120,7 @@ fn grants_enable_each_capability() {
             &dir,
             engine,
             &["--sandbox", "--allow-env"],
-            r#"say len(env.get("PATH")) > 0"#,
+            r#"println(len(env.get("PATH")) > 0)"#,
         ));
         assert_ok(&run_file(
             &dir,
@@ -138,7 +138,7 @@ fn grants_enable_each_capability() {
             &dir,
             engine,
             &["--sandbox", "--allow-run"],
-            r#"say sh("echo allowed")"#,
+            r#"println(sh("echo allowed"))"#,
         );
         assert_ok(&o);
         assert!(stdout(&o).contains("allowed"));
@@ -155,7 +155,7 @@ fn default_policy_is_unchanged() {
             &dir,
             engine,
             &[],
-            "fs.write(\"a.txt\", \"1\")\nsay fs.read(\"a.txt\")\nsay len(env.get(\"PATH\")) > 0\ndb.open(\":memory:\")",
+            "fs.write(\"a.txt\", \"1\")\nprintln(fs.read(\"a.txt\"))\nprintln(len(env.get(\"PATH\")) > 0)\ndb.open(\":memory:\")",
         );
         assert_ok(&o);
         assert_eq!(stdout(&o), "1\ntrue\n");
@@ -165,12 +165,12 @@ fn default_policy_is_unchanged() {
     }
     // -e keeps shell access (interactive context) unless sandboxed.
     let o = Command::new(FORGE)
-        .args(["-e", r#"say sh("echo eval-ok")"#])
+        .args(["-e", r#"println(sh("echo eval-ok"))"#])
         .output()
         .expect("spawn");
     assert_ok(&o);
     let o = Command::new(FORGE)
-        .args(["--sandbox", "-e", r#"say sh("echo nope")"#])
+        .args(["--sandbox", "-e", r#"println(sh("echo nope"))"#])
         .output()
         .expect("spawn");
     assert_denied(&o, "run");
@@ -181,7 +181,7 @@ fn default_policy_is_unchanged() {
 fn run_subcommand_accepts_permission_flags() {
     let dir = tmpdir("subflags");
     let file = dir.join("main.fg");
-    std::fs::write(&file, "say len(env.get(\"PATH\")) > 0").expect("write");
+    std::fs::write(&file, "println(len(env.get(\"PATH\")) > 0)").expect("write");
     let o = Command::new(FORGE)
         .current_dir(&dir)
         .args(["run", "--sandbox"])
@@ -228,19 +228,22 @@ fn scoped_paths_block_dotdot_and_symlink_escapes() {
             &work,
             engine,
             &flags,
-            "fs.write(\"allowed/out.txt\", fs.read(\"allowed/in.txt\"))\nsay fs.read(\"allowed/out.txt\")",
+            "fs.write(\"allowed/out.txt\", fs.read(\"allowed/in.txt\"))\nprintln(fs.read(\"allowed/out.txt\"))",
         );
         assert_ok(&o);
         assert_eq!(stdout(&o), "inside\n");
 
         let escapes = [
-            "say fs.read(\"allowed/../../secret.txt\")".to_string(),
-            format!("say fs.read(\"{}\")", forge_lit(&root.join("secret.txt"))),
-            "say fs.read(\"allowed/nope/../../../secret.txt\")".to_string(),
+            "println(fs.read(\"allowed/../../secret.txt\"))".to_string(),
+            format!(
+                "println(fs.read(\"{}\"))",
+                forge_lit(&root.join("secret.txt"))
+            ),
+            "println(fs.read(\"allowed/nope/../../../secret.txt\"))".to_string(),
             #[cfg(unix)]
-            "say fs.read(\"allowed/link.txt\")".to_string(),
+            "println(fs.read(\"allowed/link.txt\"))".to_string(),
             #[cfg(unix)]
-            "say fs.read(\"allowed/rootlink/secret.txt\")".to_string(),
+            "println(fs.read(\"allowed/rootlink/secret.txt\"))".to_string(),
         ];
         for src in &escapes {
             let o = run_file(&work, engine, &flags, src);
@@ -263,7 +266,10 @@ fn scoped_paths_block_dotdot_and_symlink_escapes() {
             &work,
             engine,
             &flags,
-            &format!("say fs.exists(\"{}\")", forge_lit(&root.join("secret.txt"))),
+            &format!(
+                "println(fs.exists(\"{}\"))",
+                forge_lit(&root.join("secret.txt"))
+            ),
         );
         assert_ok(&o);
         assert_eq!(stdout(&o), "false\n");
@@ -284,13 +290,18 @@ fn imports_next_to_the_entry_script_still_work_in_a_sandbox() {
             &dir,
             engine,
             &["--sandbox"],
-            "import \"helper\"\nsay greet()",
+            "import \"helper\"\nprintln(greet())",
         );
         assert_ok(&o);
         assert_eq!(stdout(&o), "hi from helper\n");
         // ...but reading the same file as data is still denied.
         assert_denied(
-            &run_file(&dir, engine, &["--sandbox"], r#"say fs.read("helper.fg")"#),
+            &run_file(
+                &dir,
+                engine,
+                &["--sandbox"],
+                r#"println(fs.read("helper.fg"))"#,
+            ),
             "fs.read",
         );
     }
@@ -306,8 +317,8 @@ fn sandbox_cannot_open_sockets() {
     let dir = tmpdir("sockets");
     for engine in ENGINES {
         for src in [
-            format!("say http.get(\"http://127.0.0.1:{port}/\")"),
-            format!("say fetch(\"http://127.0.0.1:{port}/\")"),
+            format!("println(http.get(\"http://127.0.0.1:{port}/\"))"),
+            format!("println(fetch(\"http://127.0.0.1:{port}/\"))"),
         ] {
             let o = run_file(&dir, engine, &["--sandbox"], &src);
             assert_denied(&o, "net");
@@ -317,7 +328,7 @@ fn sandbox_cannot_open_sockets() {
             &dir,
             engine,
             &["--allow-net=example.com"],
-            &format!("say http.get(\"http://127.0.0.1:{port}/\")"),
+            &format!("println(http.get(\"http://127.0.0.1:{port}/\"))"),
         );
         assert_denied(&o, "net");
     }
@@ -326,7 +337,7 @@ fn sandbox_cannot_open_sockets() {
         &dir,
         &["--interp"],
         &["--sandbox"],
-        &format!("say ws.connect(\"ws://127.0.0.1:{port}/\")"),
+        &format!("println(ws.connect(\"ws://127.0.0.1:{port}/\"))"),
     );
     assert_denied(&o, "net");
     // No connection ever reached the listener.
@@ -352,7 +363,7 @@ fn max_time_stops_an_infinite_loop() {
             &dir,
             engine,
             &["--max-time", "1"],
-            "say \"started\"\nlet mut i = 0\nwhile true { i = i + 1 }",
+            "println(\"started\")\nlet mut i = 0\nwhile true { i = i + 1 }",
         );
         assert_eq!(o.status.code(), Some(124), "stderr: {}", stderr(&o));
         assert!(stdout(&o).contains("started"));
@@ -360,7 +371,7 @@ fn max_time_stops_an_infinite_loop() {
         assert!(start.elapsed() < Duration::from_secs(20));
     }
     // A program that finishes in time is unaffected.
-    assert_ok(&run_file(&dir, &[], &["--max-time", "30"], "say 1"));
+    assert_ok(&run_file(&dir, &[], &["--max-time", "30"], "println(1)"));
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -376,13 +387,18 @@ fn forge_toml_permissions_section() {
     )
     .expect("write");
     for engine in ENGINES {
-        assert_ok(&run_file(&dir, engine, &[], r#"say fs.read("data/x.txt")"#));
+        assert_ok(&run_file(
+            &dir,
+            engine,
+            &[],
+            r#"println(fs.read("data/x.txt"))"#,
+        ));
         assert_denied(
-            &run_file(&dir, engine, &[], r#"say fs.read("secret.txt")"#),
+            &run_file(&dir, engine, &[], r#"println(fs.read("secret.txt"))"#),
             "fs.read",
         );
         assert_denied(
-            &run_file(&dir, engine, &[], r#"say env.get("HOME")"#),
+            &run_file(&dir, engine, &[], r#"println(env.get("HOME"))"#),
             "env",
         );
         // CLI flags add on top of the project policy.
@@ -390,7 +406,7 @@ fn forge_toml_permissions_section() {
             &dir,
             engine,
             &["--allow-env"],
-            r#"say env.get("HOME")"#,
+            r#"println(env.get("HOME"))"#,
         ));
     }
     // A typo in [permissions] fails closed instead of being ignored.
@@ -399,7 +415,7 @@ fn forge_toml_permissions_section() {
         "[permissions]\nsandbox = true\nallow-raed = true\n",
     )
     .expect("write");
-    let o = run_file(&dir, &[], &[], "say 1");
+    let o = run_file(&dir, &[], &[], "println(1)");
     assert!(!o.status.success());
     assert!(stderr(&o).contains("[permissions]"), "{}", stderr(&o));
     let _ = std::fs::remove_dir_all(&dir);

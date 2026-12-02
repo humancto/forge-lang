@@ -28,97 +28,97 @@ fn vm_run(source: &str) -> Result<(), crate::vm::machine::VMError> {
 
 #[test]
 fn vm_set_from_array() {
-    let output = vm_output("say len(set([1, 2, 3]))");
+    let output = vm_output("println(len(set([1, 2, 3])))");
     assert_eq!(output, vec!["3"]);
 }
 
 #[test]
 fn vm_set_from_tuple() {
-    let output = vm_output("say len(set((1, 2, 3)))");
+    let output = vm_output("println(len(set((1, 2, 3))))");
     assert_eq!(output, vec!["3"]);
 }
 
 #[test]
 fn vm_set_empty() {
-    let output = vm_output("say len(set())");
+    let output = vm_output("println(len(set()))");
     assert_eq!(output, vec!["0"]);
 }
 
 #[test]
 fn vm_set_dedup() {
-    let output = vm_output("say len(set([1, 1, 2, 2, 3, 3]))");
+    let output = vm_output("println(len(set([1, 1, 2, 2, 3, 3])))");
     assert_eq!(output, vec!["3"]);
 }
 
 #[test]
 fn vm_set_has_true() {
-    let output = vm_output("say set([1, 2, 3]).has(2)");
+    let output = vm_output("println(set([1, 2, 3]).has(2))");
     assert_eq!(output, vec!["true"]);
 }
 
 #[test]
 fn vm_set_has_false() {
-    let output = vm_output("say set([1, 2, 3]).has(99)");
+    let output = vm_output("println(set([1, 2, 3]).has(99))");
     assert_eq!(output, vec!["false"]);
 }
 
 #[test]
 fn vm_set_add() {
-    let output = vm_output("let s = set([1, 2]).add(3)\nsay len(s)");
+    let output = vm_output("let s = set([1, 2]).add(3)\nprintln(len(s))");
     assert_eq!(output, vec!["3"]);
 }
 
 #[test]
 fn vm_set_add_duplicate() {
-    let output = vm_output("let s = set([1, 2]).add(1)\nsay len(s)");
+    let output = vm_output("let s = set([1, 2]).add(1)\nprintln(len(s))");
     assert_eq!(output, vec!["2"]);
 }
 
 #[test]
 fn vm_set_remove() {
-    let output = vm_output("let s = set([1, 2, 3]).remove(2)\nsay len(s)");
+    let output = vm_output("let s = set([1, 2, 3]).remove(2)\nprintln(len(s))");
     assert_eq!(output, vec!["2"]);
 }
 
 #[test]
 fn vm_set_remove_missing() {
-    let output = vm_output("let s = set([1, 2]).remove(99)\nsay len(s)");
+    let output = vm_output("let s = set([1, 2]).remove(99)\nprintln(len(s))");
     assert_eq!(output, vec!["2"]);
 }
 
 #[test]
 fn vm_set_contains_builtin() {
-    let output = vm_output("say contains(set([1, 2, 3]), 2)");
+    let output = vm_output("println(contains(set([1, 2, 3]), 2))");
     assert_eq!(output, vec!["true"]);
 }
 
 #[test]
 fn vm_set_union() {
-    let output = vm_output("say len(set([1, 2, 3]).union(set([3, 4, 5])))");
+    let output = vm_output("println(len(set([1, 2, 3]).union(set([3, 4, 5]))))");
     assert_eq!(output, vec!["5"]);
 }
 
 #[test]
 fn vm_set_intersect() {
-    let output = vm_output("say len(set([1, 2, 3]).intersect(set([2, 3, 4])))");
+    let output = vm_output("println(len(set([1, 2, 3]).intersect(set([2, 3, 4]))))");
     assert_eq!(output, vec!["2"]);
 }
 
 #[test]
 fn vm_set_diff() {
-    let output = vm_output("say len(set([1, 2, 3]).diff(set([2, 3])))");
+    let output = vm_output("println(len(set([1, 2, 3]).diff(set([2, 3]))))");
     assert_eq!(output, vec!["1"]);
 }
 
 #[test]
 fn vm_set_equality_order_independent() {
-    let output = vm_output("say set([1, 2, 3]) == set([3, 2, 1])");
+    let output = vm_output("println(set([1, 2, 3]) == set([3, 2, 1]))");
     assert_eq!(output, vec!["true"]);
 }
 
 #[test]
 fn vm_set_inequality() {
-    let output = vm_output("say set([1, 2]) == set([1, 2, 3])");
+    let output = vm_output("println(set([1, 2]) == set([1, 2, 3]))");
     assert_eq!(output, vec!["false"]);
 }
 
@@ -130,7 +130,7 @@ fn vm_set_iteration() {
         for x in s {
             total = total + x
         }
-        say total
+        println(total)
     "#;
     let output = vm_output(source);
     assert_eq!(output, vec!["60"]);
@@ -138,25 +138,25 @@ fn vm_set_iteration() {
 
 #[test]
 fn vm_set_display() {
-    let output = vm_output("say set([1, 2, 3])");
+    let output = vm_output("println(set([1, 2, 3]))");
     assert_eq!(output, vec!["set(1, 2, 3)"]);
 }
 
 #[test]
 fn vm_set_to_array() {
-    let output = vm_output("say len(set([1, 2, 3]).to_array())");
+    let output = vm_output("println(len(set([1, 2, 3]).to_array()))");
     assert_eq!(output, vec!["3"]);
 }
 
 #[test]
 fn vm_set_typeof() {
-    let output = vm_output(r#"say type(set([1, 2]))"#);
+    let output = vm_output(r#"println(type(set([1, 2])))"#);
     assert_eq!(output, vec!["Set"]);
 }
 
 #[test]
 fn vm_set_string_elements() {
-    let output = vm_output(r#"say len(set(["a", "b", "a", "c"]))"#);
+    let output = vm_output(r#"println(len(set(["a", "b", "a", "c"])))"#);
     assert_eq!(output, vec!["3"]);
 }
 
@@ -177,7 +177,7 @@ fn vm_set_is_truthy() {
         let mut r = "empty"
         let s = set([1])
         if s { r = "non-empty" }
-        say r
+        println(r)
     "#,
     );
     assert_eq!(output, vec!["non-empty"]);

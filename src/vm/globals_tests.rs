@@ -272,6 +272,7 @@ fn a_chunk_shared_by_vms_of_different_domains_uses_each_domains_ids() {
     }
 }
 
+#[cfg(feature = "host")]
 #[test]
 fn spawn_and_server_forks_share_the_domain() {
     let mut vm = VM::new();

@@ -52,7 +52,7 @@ const COUNTER: &str = r#"
 let mut i = 0
 while true {
     i = i + 1
-    if i % 100 == 0 { say i }
+    if i % 100 == 0 { println(i) }
 }
 "#;
 
@@ -88,8 +88,8 @@ fn fuel_counts_exactly_across_small_budgets() {
 fn fuel_error_is_not_catchable() {
     let r = run(
         r#"
-        try { while true { } } catch e { say "caught: " + e.message }
-        say "after"
+        try { while true { } } catch e { println("caught: " + e.message) }
+        println("after")
         "#,
         fuel(10_000),
     );
@@ -104,7 +104,7 @@ fn fuel_trip_is_sticky_when_a_builtin_swallows_it() {
     let r = run(
         r#"
         let threw = assert_throws(fn() { while true { } })
-        say "after"
+        println("after")
         "#,
         fuel(10_000),
     );
@@ -119,9 +119,9 @@ fn normal_programs_are_unaffected_by_limits() {
         let xs = map(range(0, 100), fn(x) { return x * 2 })
         let mut s = ""
         for x in xs { s = s + str(x) }
-        try { let y = 1 / 0 } catch e { say "caught" }
-        say fib(15)
-        say len(s)
+        try { let y = 1 / 0 } catch e { println("caught") }
+        println(fib(15))
+        println(len(s))
     "#;
     let limited = run(
         src,
@@ -175,7 +175,7 @@ fn garbage_does_not_count_against_the_memory_limit() {
             let tmp = "temporary string number " + str(i)
             total = total + len(tmp)
         }
-        say total > 0
+        println(total > 0)
         "#,
         Limits {
             max_memory: Some(2 << 20),
@@ -200,8 +200,8 @@ fn memory_error_is_not_catchable() {
                 i = i + 1
             }
         }
-        try { fill() } catch e { say "caught" }
-        say "after"
+        try { fill() } catch e { println("caught") }
+        println("after")
         "#,
         Limits {
             max_memory: Some(1 << 20),
@@ -241,8 +241,8 @@ fn size_caps_reject_huge_values_before_allocating() {
     // Size-cap errors are ordinary errors: a program may catch them.
     let r = run(
         r#"
-        try { let r = range(0, 5000) } catch e { say "too big" }
-        say len(range(0, 1000))
+        try { let r = range(0, 5000) } catch e { println("too big") }
+        println(len(range(0, 1000)))
         "#,
         caps,
     );
@@ -280,9 +280,9 @@ fn task_limit_caps_concurrent_spawns() {
     let r = run(
         r#"
         let a = spawn { return 1 }
-        say await a
+        println(await a)
         let b = spawn { return 2 }
-        say await b
+        println(await b)
         "#,
         Limits {
             max_tasks: Some(1),
@@ -316,7 +316,7 @@ fn host_survives_and_unlimited_vm_is_unchanged_after_a_trip() {
     assert!(r.result.is_err());
     // No budget is left behind on this thread.
     assert!(limits::current().is_none());
-    let free = run("say 1 + 1", Limits::none());
+    let free = run("println(1 + 1)", Limits::none());
     assert!(free.result.is_ok());
     assert_eq!(free.output, vec!["2"]);
 }
@@ -329,7 +329,7 @@ fn fuel_keeps_hot_functions_out_of_the_jit() {
         fn spin(n) { let mut i = 0
                      while i < n { i = i + 1 }
                      return i }
-        say spin(100000000000)
+        println(spin(100000000000))
     "#;
     let tokens = Lexer::new(src).tokenize().expect("lex");
     let program = Parser::new(tokens).parse_program().expect("parse");
@@ -348,6 +348,7 @@ fn fuel_keeps_hot_functions_out_of_the_jit() {
 // ---------------------------------------------------------------------------
 
 /// A server template built under `limits`, like `forge run --max-fuel ...`.
+#[cfg(feature = "host")]
 fn serve_template(source: &str, limits: Limits) -> crate::vm::serve::VmTemplate {
     let tokens = Lexer::new(source).tokenize().expect("lex");
     let program = Parser::new(tokens).parse_program().expect("parse");
@@ -360,6 +361,7 @@ fn serve_template(source: &str, limits: Limits) -> crate::vm::serve::VmTemplate 
         .expect("template")
 }
 
+#[cfg(feature = "host")]
 const HANDLERS: &str = r#"
 fn work() {
     let mut i = 0
@@ -378,6 +380,7 @@ fn hoard() {
 }
 "#;
 
+#[cfg(feature = "host")]
 #[test]
 fn every_request_fork_gets_a_fresh_budget() {
     use crate::runtime::server::{HandlerRequest, ServeEngine};
@@ -415,6 +418,7 @@ fn every_request_fork_gets_a_fresh_budget() {
     assert_eq!(call("work").0.as_u16(), 200);
 }
 
+#[cfg(feature = "host")]
 #[test]
 fn websocket_connections_have_their_own_budget() {
     use crate::runtime::server::ServeEngine;

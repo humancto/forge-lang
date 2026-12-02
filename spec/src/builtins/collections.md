@@ -58,7 +58,7 @@ Returns an array of the object's keys as strings.
 
 ```forge
 let obj = { name: "Alice", age: 30 }
-say keys(obj)  // ["name", "age"]
+println(keys(obj))  // ["name", "age"]
 ```
 
 ## values(object) -> array
@@ -67,7 +67,7 @@ Returns an array of the object's values.
 
 ```forge
 let obj = { name: "Alice", age: 30 }
-say values(obj)  // ["Alice", 30]
+println(values(obj))  // ["Alice", 30]
 ```
 
 ## contains(collection, item) -> bool
@@ -102,7 +102,7 @@ Returns an array of `[index, value]` pairs.
 ```forge
 let names = ["Alice", "Bob", "Charlie"]
 for pair in enumerate(names) {
-    say str(pair[0]) + ": " + pair[1]
+    println(str(pair[0]) + ": " + pair[1])
 }
 // 0: Alice
 // 1: Bob
@@ -170,8 +170,8 @@ let people = [
     { name: "Charlie", dept: "eng" }
 ]
 let groups = group_by(people, fn(p) { p.dept })
-say keys(groups)  // ["eng", "sales"]
-say groups.eng    // [{name: "Alice", dept: "eng"}, {name: "Charlie", dept: "eng"}]
+println(keys(groups))  // ["eng", "sales"]
+println(groups.eng)    // [{name: "Alice", dept: "eng"}, {name: "Charlie", dept: "eng"}]
 ```
 
 ## chunk(array, size) -> array
@@ -199,8 +199,8 @@ Splits an array into two arrays: elements where `fn` returns truthy, and element
 ```forge
 let nums = [1, 2, 3, 4, 5, 6]
 let result = partition(nums, fn(n) { n % 2 == 0 })
-say result[0]  // [2, 4, 6]  (even)
-say result[1]  // [1, 3, 5]  (odd)
+println(result[0])  // [2, 4, 6]  (even)
+println(result[1])  // [1, 3, 5]  (odd)
 ```
 
 ## Functional Operations

@@ -1,1 +1,1 @@
-say len(5)
+println(len(5))

@@ -7,7 +7,7 @@
 // ── SQLite (db module) ───────────────────────────────────────────────────────
 
 let opened = db.open(":memory:")
-say "SQLite opened: " + str(opened)
+println("SQLite opened: " + str(opened))
 
 db.execute("CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, age INTEGER)")
 
@@ -23,12 +23,12 @@ let min_age = 28
 let rows = db.query("SELECT * FROM users WHERE age >= ?", [min_age])
 
 for row in rows {
-    say row.name + " is " + str(row.age)     // → Alice is 30
+    println(row.name + " is " + str(row.age))     // → Alice is 30
 }
 
 // Verify the injection attempt did NOT drop the table
 let all = db.query("SELECT COUNT(*) as total FROM users")
-say "Total users: " + str(all[0].total)      // → 2, table is safe
+println("Total users: " + str(all[0].total))      // → 2, table is safe
 
 db.close()
 

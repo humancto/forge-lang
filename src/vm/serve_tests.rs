@@ -163,7 +163,7 @@ fn handler_arguments_bind_like_the_interpreter() {
 
 #[test]
 fn errors_and_missing_handlers_are_500s() {
-    let t = template("fn boom() { bruh(\"kaboom\") }\n");
+    let t = template("fn boom() { assert(false, \"kaboom\") }\n");
     let (status, body) = get(&t, "boom");
     assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
     assert!(
@@ -249,7 +249,7 @@ fn deferred_schedule_is_not_started_by_top_level() {
     // With host runtime deferred, `schedule` records the block and starts
     // nothing until `launch_deferred_host_tasks`; the template must still
     // build (the queued closure is not part of the template).
-    let t = template("schedule every 1 hours { say \"tick\" }\nfn h() { return 1 }\n");
+    let t = template("schedule every 1 hours { println(\"tick\") }\nfn h() { return 1 }\n");
     assert_eq!(get(&t, "h"), (StatusCode::OK, json!(1)));
 }
 

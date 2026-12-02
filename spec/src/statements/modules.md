@@ -41,8 +41,8 @@ fn bump() {
 // main.fg
 import { bump } from "counter.fg"
 import { report } from "stats.fg"   // stats.fg also imports counter.fg
-say bump()                          // 1
-say report()                        // sees the same counter
+println(bump())                          // 1
+println(report())                        // sees the same counter
 ```
 
 A `let` binding is copied when it is imported: the importer gets its value at the time of the import. Functions read the module's current state.
@@ -57,9 +57,9 @@ let PI = 3.14159
 ```forge
 // main.fg
 import "utils.fg"
-say double(5)       // 10
-say triple(5)       // 15
-say PI              // 3.14159
+println(double(5))       // 10
+println(triple(5))       // 15
+println(PI)              // 3.14159
 ```
 
 ## Selective Imports
@@ -68,8 +68,8 @@ To import specific names from a file, list them after the path:
 
 ```forge
 import { double, PI } from "utils.fg"
-say double(5)       // 10
-say PI              // 3.14159
+println(double(5))       // 10
+println(PI)              // 3.14159
 // triple is NOT imported
 ```
 
@@ -83,8 +83,8 @@ Only the listed names are bound in the current scope. A name the module does not
 import { name as user_name } from "user.fg"
 import { name as team_name } from "team.fg"
 import { sqrt as root } from "math"
-say user_name()
-say root(16)        // 4.0
+println(user_name())
+println(root(16))        // 4.0
 ```
 
 Only functions and variables can be renamed. Structs, `type` definitions, their variants and interfaces keep their name — their values, methods and `match` patterns refer to it — so `import { Point as P } from "geometry.fg"` is error `E0019`. `as` is not available in native imports (`import native "lib" as name` names the whole library instead).
@@ -160,8 +160,8 @@ import "math"
 Built-in modules are accessed via dot notation:
 
 ```forge
-say math.sqrt(16)       // 4.0
-say math.pi             // 3.141592653589793
+println(math.sqrt(16))       // 4.0
+println(math.pi)             // 3.141592653589793
 let data = fs.read("file.txt")
 ```
 
@@ -171,7 +171,7 @@ When a file is imported, all of its top-level statements execute. This includes 
 
 ```forge
 // setup.fg
-say "setting up..."         // prints during import
+println("setting up...")         // prints during import
 let config = { debug: true }
 
 fn get_config() { config }
@@ -181,7 +181,7 @@ fn get_config() { config }
 // main.fg
 import "setup.fg"           // prints "setting up..."
 let c = get_config()
-say c.debug                 // true
+println(c.debug)                 // true
 ```
 
 ## Circular Imports

@@ -99,7 +99,7 @@
 
 ---
 
-# Part IV: Dual Syntax Reference
+# Part IV: Edition 2026 Syntax Reference
 
 - [Syntax Philosophy](./dual-syntax/philosophy.md)
 - [Complete Mapping Table](./dual-syntax/mapping.md)

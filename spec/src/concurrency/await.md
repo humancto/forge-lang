@@ -65,7 +65,7 @@ let va = await a    // 10
 let vb = await b    // 20
 let vc = await c    // 30
 
-say va + vb + vc    // 60
+println(va + vb + vc)    // 60
 ```
 
 Each `await` blocks until its specific task completes. Tasks run concurrently, so the total time is approximately the duration of the slowest task, not the sum.
