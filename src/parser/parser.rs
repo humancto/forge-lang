@@ -2425,6 +2425,7 @@ impl Parser {
                     }
                     if let Expr::Ident(ns) = &expr {
                         if self.namespaces.contains(ns)
+                            && !self.in_clause
                             && field.chars().next().is_some_and(|c| c.is_uppercase())
                             && self.check(&Token::LBrace)
                             && self.brace_opens_struct_fields()
@@ -4211,6 +4212,15 @@ mod tests {
             "{:?}",
             c.requires[0].expr
         );
+        // The same holds for a member of an imported namespace.
+        let program = parse_with_clauses(
+            "import \"limits.fg\" as limits\nfn f(x) requires x == limits.Limit { }",
+        )
+        .expect("the brace is the body");
+        let Stmt::FnDef { clauses, body, .. } = &program.statements[1].stmt else {
+            panic!("expected a function");
+        };
+        assert_eq!((clauses.requires.len(), body.len()), (1, 0));
         // Outside a clause the same shape is still a struct literal.
         let program = parse_program("let v = Limit { }");
         let Stmt::Let { value, .. } = &program.statements[0].stmt else {
