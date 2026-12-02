@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -191,9 +191,9 @@ SpawnExpr = "spawn" Block
 <h2 id="statement-form-fire-and-forget"><a class="header" href="#statement-form-fire-and-forget">Statement Form (Fire-and-Forget)</a></h2>
 <p>When <code>spawn</code> is used as a statement, the block is executed concurrently and its result is discarded:</p>
 <pre><code class="language-forge">spawn {
-    say "running in background"
+    println("running in background")
 }
-say "continues immediately"
+println("continues immediately")
 </code></pre>
 <p>The parent does not wait for the spawned task to complete. The spawned block runs independently.</p>
 <h2 id="expression-form-task-handle"><a class="header" href="#expression-form-task-handle">Expression Form (Task Handle)</a></h2>
@@ -231,10 +231,10 @@ let result = await handle    // 42
 </ul>
 <pre><code class="language-forge">let x = 10
 spawn {
-    say x        // 10 — sees parent's x
+    println(x)        // 10 — sees parent's x
     let x = 20   // shadows, does not affect parent
 }
-say x            // 10 — parent's x unchanged
+println(x)            // 10 — parent's x unchanged
 </code></pre>
 <h2 id="return-values"><a class="header" href="#return-values">Return Values</a></h2>
 <p>The spawned block may use <code>return</code> to provide a result. This value is stored in the task handle’s result slot:</p>
@@ -260,7 +260,7 @@ let result = await h    // may be 2 or null depending on block signal
     let x = 1 / 0    // error: division by zero
 }
 // Parent continues normally
-say "still running"
+println("still running")
 </code></pre>
 <p>When the handle is awaited, the result is <code>null</code>:</p>
 <pre><code class="language-forge">let h = spawn {
@@ -275,7 +275,7 @@ let b = spawn { return 20 }
 
 let va = await a    // 10
 let vb = await b    // 20
-say va + vb         // 30
+println(va + vb)         // 30
 </code></pre>
 <p>Tasks run concurrently in separate threads. The order of completion is non-deterministic.</p>
 <h2 id="spawn-with-channels"><a class="header" href="#spawn-with-channels">Spawn with Channels</a></h2>

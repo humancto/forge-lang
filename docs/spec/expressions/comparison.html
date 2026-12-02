@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -201,33 +201,33 @@
 </div>
 <h3 id="equality"><a class="header" href="#equality">Equality</a></h3>
 <p>The <code>==</code> operator tests structural equality. Two values are equal if they have the same type and the same content.</p>
-<pre><code class="language-forge">say 1 == 1              // true
-say "abc" == "abc"      // true
-say [1, 2] == [1, 2]   // true
-say null == null        // true
-say 1 == 1.0            // true (numeric promotion)
-say 1 == "1"            // false (different types)
+<pre><code class="language-forge">println(1 == 1)              // true
+println("abc" == "abc")      // true
+println([1, 2] == [1, 2])   // true
+println(null == null)        // true
+println(1 == 1.0)            // true (numeric promotion)
+println(1 == "1")            // false (different types)
 </code></pre>
 <h3 id="numeric-comparison"><a class="header" href="#numeric-comparison">Numeric Comparison</a></h3>
 <p>Integers and floats can be compared directly. When comparing an <code>int</code> with a <code>float</code>, the integer is promoted to float.</p>
-<pre><code class="language-forge">say 3 &lt; 5           // true
-say 3.14 &gt; 2.71     // true
-say 10 &gt;= 10        // true
-say 5 &lt;= 3          // false
-say 1 &lt; 2.5         // true (int promoted to float)
+<pre><code class="language-forge">println(3 &lt; 5)           // true
+println(3.14 &gt; 2.71)     // true
+println(10 &gt;= 10)        // true
+println(5 &lt;= 3)          // false
+println(1 &lt; 2.5)         // true (int promoted to float)
 </code></pre>
 <h3 id="string-comparison"><a class="header" href="#string-comparison">String Comparison</a></h3>
 <p>Strings are compared lexicographically (by Unicode code points).</p>
-<pre><code class="language-forge">say "apple" &lt; "banana"      // true
-say "abc" == "abc"          // true
-say "a" &lt; "b"               // true
+<pre><code class="language-forge">println("apple" &lt; "banana")      // true
+println("abc" == "abc")          // true
+println("a" &lt; "b")               // true
 </code></pre>
 <h3 id="null-comparison"><a class="header" href="#null-comparison">Null Comparison</a></h3>
 <p>Only <code>null</code> is equal to <code>null</code>. Comparing <code>null</code> with any other value using <code>==</code> yields <code>false</code>.</p>
-<pre><code class="language-forge">say null == null        // true
-say null == 0           // false
-say null == ""          // false
-say null == false       // false
+<pre><code class="language-forge">println(null == null)        // true
+println(null == 0)           // false
+println(null == "")          // false
+println(null == false)       // false
 </code></pre>
 <h2 id="logical-operators"><a class="header" href="#logical-operators">Logical Operators</a></h2>
 <p>Forge supports two syntactic forms for each logical operator. Both forms are equivalent.</p>
@@ -245,22 +245,22 @@ say null == false       // false
 </div>
 <h3 id="logical-and"><a class="header" href="#logical-and">Logical AND</a></h3>
 <p>Returns <code>true</code> if both operands are truthy. Uses short-circuit evaluation: if the left operand is falsy, the right operand is not evaluated.</p>
-<pre><code class="language-forge">say true and true       // true
-say true and false      // false
-say false and true      // false (right side not evaluated)
+<pre><code class="language-forge">println(true and true)       // true
+println(true and false)      // false
+println(false and true)      // false (right side not evaluated)
 </code></pre>
 <h3 id="logical-or"><a class="header" href="#logical-or">Logical OR</a></h3>
 <p>Returns <code>true</code> if either operand is truthy. Uses short-circuit evaluation: if the left operand is truthy, the right operand is not evaluated.</p>
-<pre><code class="language-forge">say false or true       // true
-say true or false       // true (right side not evaluated)
-say false or false      // false
+<pre><code class="language-forge">println(false or true)       // true
+println(true or false)       // true (right side not evaluated)
+println(false or false)      // false
 </code></pre>
 <h3 id="logical-not"><a class="header" href="#logical-not">Logical NOT</a></h3>
 <p>Returns the boolean negation of the operand. Applies truthiness rules.</p>
-<pre><code class="language-forge">say not true        // false
-say not false       // true
-say !null           // true
-say not 0           // false (0 is truthy in Forge)
+<pre><code class="language-forge">println(not true)        // false
+println(not false)       // true
+println(!null)           // true
+println(not 0)           // false (0 is truthy in Forge)
 </code></pre>
 <h2 id="short-circuit-evaluation"><a class="header" href="#short-circuit-evaluation">Short-Circuit Evaluation</a></h2>
 <p>Short-circuit evaluation means the right operand of <code>and</code>/<code>&amp;&amp;</code> or <code>or</code>/<code>||</code> is only evaluated when necessary.</p>
@@ -297,17 +297,17 @@ x != null and x.name == "Alice"
 <li><code>{}</code> (empty object)</li>
 </ul>
 <pre><code class="language-forge">if 0 {
-    say "zero is truthy"    // this executes
+    println("zero is truthy")    // this executes
 }
 
 if "" {
-    say "empty string is truthy"    // this executes
+    println("empty string is truthy")    // this executes
 }
 
 if null {
-    say "unreachable"
+    println("unreachable")
 } otherwise {
-    say "null is falsy"     // this executes
+    println("null is falsy")     // this executes
 }
 </code></pre>
 <h2 id="operator-precedence"><a class="header" href="#operator-precedence">Operator Precedence</a></h2>
@@ -319,8 +319,8 @@ if null {
 <li><code>and</code> / <code>&amp;&amp;</code></li>
 <li><code>or</code> / <code>||</code></li>
 </ol>
-<pre><code class="language-forge">say true or false and false     // true (and binds tighter than or)
-say not false and true          // true (not binds tightest)
+<pre><code class="language-forge">println(true or false and false)     // true (and binds tighter than or)
+println(not false and true)          // true (not binds tightest)
 </code></pre>
 <p>See the <a href="../appendix/precedence.html">Operator Precedence</a> appendix for the full table.</p>
 

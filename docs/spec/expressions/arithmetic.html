@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -218,9 +218,9 @@ let e = 10 % 3      // 1
 </code></pre>
 <h3 id="integer-division"><a class="header" href="#integer-division">Integer Division</a></h3>
 <p>Integer division truncates toward zero. The result is always an integer when both operands are integers.</p>
-<pre><code class="language-forge">say 7 / 2       // 3
-say -7 / 2      // -3
-say 7 / -2      // -3
+<pre><code class="language-forge">println(7 / 2)       // 3
+println(-7 / 2)      // -3
+println(7 / -2)      // -3
 </code></pre>
 <h2 id="float-arithmetic"><a class="header" href="#float-arithmetic">Float Arithmetic</a></h2>
 <p>Float arithmetic uses 64-bit IEEE 754 double-precision floating-point numbers (<code>f64</code>).</p>
@@ -230,23 +230,23 @@ let c = 2.5 % 1.0      // 0.5
 </code></pre>
 <h2 id="mixed-arithmetic"><a class="header" href="#mixed-arithmetic">Mixed Arithmetic</a></h2>
 <p>When one operand is <code>int</code> and the other is <code>float</code>, the integer is promoted to a float before the operation. The result is always <code>float</code>.</p>
-<pre><code class="language-forge">say 5 + 2.0      // 7.0
-say 10 / 3.0     // 3.3333333333333335
-say 3 * 1.5      // 4.5
+<pre><code class="language-forge">println(5 + 2.0)      // 7.0
+println(10 / 3.0)     // 3.3333333333333335
+println(3 * 1.5)      // 4.5
 </code></pre>
 <h2 id="string-concatenation"><a class="header" href="#string-concatenation">String Concatenation</a></h2>
 <p>The <code>+</code> operator concatenates two strings. If one operand is a string and the other is not, the non-string operand is converted to its string representation.</p>
-<pre><code class="language-forge">say "hello" + " " + "world"    // "hello world"
-say "count: " + str(42)        // "count: 42"
+<pre><code class="language-forge">println("hello" + " " + "world")    // "hello world"
+println("count: " + str(42))        // "count: 42"
 </code></pre>
 <p>For embedding expressions in strings, prefer <a href="./string-interpolation.html">string interpolation</a>:</p>
-<pre><code class="language-forge">say "count: {42}"              // "count: 42"
+<pre><code class="language-forge">println("count: {42}")              // "count: 42"
 </code></pre>
 <h2 id="unary-negation"><a class="header" href="#unary-negation">Unary Negation</a></h2>
 <p>The <code>-</code> prefix operator negates a numeric value.</p>
 <pre><code class="language-forge">let x = 5
-say -x          // -5
-say -3.14       // -3.14
+println(-x)          // -5
+println(-3.14)       // -3.14
 </code></pre>
 <h2 id="operator-precedence"><a class="header" href="#operator-precedence">Operator Precedence</a></h2>
 <p>Arithmetic operators follow standard mathematical precedence:</p>
@@ -256,13 +256,13 @@ say -3.14       // -3.14
 <li><code>+</code>, <code>-</code> (lowest among arithmetic)</li>
 </ol>
 <p>Parentheses override precedence:</p>
-<pre><code class="language-forge">say 2 + 3 * 4       // 14
-say (2 + 3) * 4     // 20
+<pre><code class="language-forge">println(2 + 3 * 4)       // 14
+println((2 + 3) * 4)     // 20
 </code></pre>
 <p>See the <a href="../appendix/precedence.html">Operator Precedence</a> appendix for the full precedence table including all operator categories.</p>
 <h2 id="division-by-zero"><a class="header" href="#division-by-zero">Division by Zero</a></h2>
 <p>Dividing by zero produces a runtime error:</p>
-<pre><code class="language-forge">say 10 / 0      // runtime error: division by zero
+<pre><code class="language-forge">println(10 / 0)      // runtime error: division by zero
 </code></pre>
 <p>Float division by zero follows IEEE 754 rules and may produce infinity or NaN.</p>
 

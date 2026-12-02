@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -187,19 +187,19 @@
 <p>The <code>for</code>-<code>in</code> loop iterates over elements of a collection.</p>
 <pre><code class="language-forge">let names = ["Alice", "Bob", "Charlie"]
 for name in names {
-    say "Hello, {name}"
+    println("Hello, {name}")
 }
 </code></pre>
 <h3 id="for-each-variant"><a class="header" href="#for-each-variant">For Each Variant</a></h3>
 <p>The <code>for each</code> form is equivalent to <code>for</code>-<code>in</code>:</p>
 <pre><code class="language-forge">for each name in names {
-    say "Hello, {name}"
+    println("Hello, {name}")
 }
 </code></pre>
 <h3 id="iterating-over-arrays"><a class="header" href="#iterating-over-arrays">Iterating Over Arrays</a></h3>
 <pre><code class="language-forge">let nums = [10, 20, 30]
 for n in nums {
-    say n
+    println(n)
 }
 // Output: 10, 20, 30
 </code></pre>
@@ -207,21 +207,21 @@ for n in nums {
 <p>When iterating over an object, the loop variable receives each key:</p>
 <pre><code class="language-forge">let user = { name: "Alice", age: 30 }
 for key in user {
-    say "{key}: {user[key]}"
+    println("{key}: {user[key]}")
 }
 </code></pre>
 <h3 id="iterating-with-index"><a class="header" href="#iterating-with-index">Iterating with Index</a></h3>
 <p>Use <code>enumerate</code> or a two-variable for loop to access both index and value:</p>
 <pre><code class="language-forge">let items = ["a", "b", "c"]
 for i, item in items {
-    say "{i}: {item}"
+    println("{i}: {item}")
 }
 // Output: 0: a, 1: b, 2: c
 </code></pre>
 <h3 id="iterating-over-ranges"><a class="header" href="#iterating-over-ranges">Iterating Over Ranges</a></h3>
 <p>The <code>range</code> function generates a sequence of integers:</p>
 <pre><code class="language-forge">for i in range(0, 5) {
-    say i
+    println(i)
 }
 // Output: 0, 1, 2, 3, 4
 </code></pre>
@@ -230,7 +230,7 @@ for i, item in items {
 <p>The <code>while</code> loop executes as long as its condition is truthy.</p>
 <pre><code class="language-forge">let mut count = 0
 while count &lt; 5 {
-    say count
+    println(count)
     count += 1
 }
 // Output: 0, 1, 2, 3, 4
@@ -243,7 +243,7 @@ loop {
     if n &gt;= 3 {
         break
     }
-    say n
+    println(n)
     n += 1
 }
 // Output: 0, 1, 2
@@ -251,7 +251,7 @@ loop {
 <h2 id="repeat-n-times"><a class="header" href="#repeat-n-times">Repeat N Times</a></h2>
 <p>The <code>repeat</code> loop executes a body a fixed number of times.</p>
 <pre><code class="language-forge">repeat 3 times {
-    say "hello"
+    println("hello")
 }
 // Output: hello, hello, hello
 </code></pre>
@@ -262,7 +262,7 @@ loop {
     if i == 5 {
         break
     }
-    say i
+    println(i)
 }
 // Output: 0, 1, 2, 3, 4
 </code></pre>
@@ -273,7 +273,7 @@ loop {
     if i == 2 {
         continue
     }
-    say i
+    println(i)
 }
 // Output: 0, 1, 3, 4
 </code></pre>
@@ -284,7 +284,7 @@ loop {
         if j == 1 {
             break       // exits inner loop only
         }
-        say "{i},{j}"
+        println("{i},{j}")
     }
 }
 // Output: 0,0  1,0  2,0
@@ -293,7 +293,7 @@ loop {
 <p>Variables declared inside a loop body are scoped to each iteration:</p>
 <pre><code class="language-forge">for i in range(0, 3) {
     let msg = "iteration {i}"
-    say msg
+    println(msg)
 }
 // msg is not accessible here
 </code></pre>
@@ -301,7 +301,7 @@ loop {
 <h2 id="wait-in-loops"><a class="header" href="#wait-in-loops">Wait in Loops</a></h2>
 <p>The <code>wait</code> statement can be used inside loops to introduce delays:</p>
 <pre><code class="language-forge">repeat 3 times {
-    say "tick"
+    println("tick")
     wait 1 second
 }
 </code></pre>

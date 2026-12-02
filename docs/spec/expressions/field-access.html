@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -190,19 +190,19 @@
 <h2 id="object-field-access"><a class="header" href="#object-field-access">Object Field Access</a></h2>
 <p>Objects are unordered collections of key-value pairs. Dot notation retrieves a value by key.</p>
 <pre><code class="language-forge">let user = { name: "Alice", age: 30 }
-say user.name       // "Alice"
-say user.age        // 30
+println(user.name)       // "Alice"
+println(user.age)        // 30
 </code></pre>
 <p>If the field does not exist on the object, a runtime error is produced:</p>
 <pre><code class="language-forge">let user = { name: "Alice" }
-say user.email      // runtime error: no field 'email' on object
+println(user.email)      // runtime error: no field 'email' on object
 </code></pre>
 <h2 id="struct-field-access"><a class="header" href="#struct-field-access">Struct Field Access</a></h2>
 <p>Struct instances (created from <code>thing</code>/<code>struct</code> definitions) are objects with a <code>__type__</code> field. Field access works identically.</p>
 <pre><code class="language-forge">thing Point { x: int, y: int }
 let p = Point { x: 10, y: 20 }
-say p.x     // 10
-say p.y     // 20
+println(p.x)     // 10
+println(p.y)     // 20
 </code></pre>
 <h2 id="embedded-field-delegation"><a class="header" href="#embedded-field-delegation">Embedded Field Delegation</a></h2>
 <p>When a struct uses <code>has</code> to embed another type, field access delegates to the embedded field if the field is not found directly on the outer object.</p>
@@ -213,8 +213,8 @@ thing Extended {
 }
 
 let e = Extended { base: Base { id: 1 }, name: "test" }
-say e.name      // "test" (direct)
-say e.id        // 1 (delegated to e.base.id)
+println(e.name)      // "test" (direct)
+println(e.id)        // 1 (delegated to e.base.id)
 </code></pre>
 <h3 id="resolution-order"><a class="header" href="#resolution-order">Resolution Order</a></h3>
 <p>Field access resolves in this order:</p>
@@ -231,8 +231,8 @@ say e.id        // 1 (delegated to e.base.id)
         port: 8080
     }
 }
-say config.server.host      // "localhost"
-say config.server.port      // 8080
+println(config.server.host)      // "localhost"
+println(config.server.port)      // 8080
 </code></pre>
 <h2 id="built-in-field-access-on-primitives"><a class="header" href="#built-in-field-access-on-primitives">Built-in Field Access on Primitives</a></h2>
 <p>Certain built-in fields are available on primitive types:</p>
@@ -251,9 +251,9 @@ say config.server.port      // 8080
 </table>
 </div>
 <pre><code class="language-forge">let s = "  Hello  "
-say s.len       // 9
-say s.upper     // "  HELLO  "
-say s.trim      // "Hello"
+println(s.len)       // 9
+println(s.upper)     // "  HELLO  "
+println(s.trim)      // "Hello"
 </code></pre>
 <h3 id="arrays"><a class="header" href="#arrays">Arrays</a></h3>
 <div class="table-wrapper">
@@ -267,13 +267,13 @@ say s.trim      // "Hello"
 </table>
 </div>
 <pre><code class="language-forge">let items = [1, 2, 3]
-say items.len   // 3
+println(items.len)   // 3
 </code></pre>
 <h2 id="index-based-access"><a class="header" href="#index-based-access">Index-Based Access</a></h2>
 <p>For dynamic key access, use bracket notation instead of dot notation:</p>
 <pre><code class="language-forge">let obj = { name: "Alice" }
 let key = "name"
-say obj[key]        // "Alice"
+println(obj[key])        // "Alice"
 </code></pre>
 <p>Bracket notation works on both objects (with string keys) and arrays (with integer indices).</p>
 

@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -253,7 +253,7 @@ let c = Config { port: 3000 }
 <p>The <code>__type__</code> field is a regular field and can be read like any other:</p>
 <pre><code class="language-forge">thing Dog { name: String }
 let d = Dog { name: "Rex" }
-say d.__type__    // "Dog"
+println(d.__type__)    // "Dog"
 </code></pre>
 <p>Manually setting <code>__type__</code> in the constructor is permitted but will be overwritten by the automatic insertion.</p>
 <h2 id="registration"><a class="header" href="#registration">Registration</a></h2>
@@ -269,8 +269,8 @@ say d.__type__    // "Dog"
 <pre><code class="language-forge">thing Person { name: String, age: Int }
 let p = Person { name: "Alice", age: 30 }
 
-say p.name    // "Alice"
-say p.age     // 30
+println(p.name)    // "Alice"
+println(p.age)     // 30
 </code></pre>
 <p>If the field does not exist on the object directly, the runtime checks embedded sub-objects before reporting an error. See <a href="composition.html">Composition</a>.</p>
 

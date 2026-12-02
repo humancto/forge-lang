@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -219,8 +219,8 @@ typeof(Err("x"))  // "Result"
 </code></pre>
 <h2 id="display-format"><a class="header" href="#display-format">Display Format</a></h2>
 <p>Results are displayed as <code>Ok(value)</code> or <code>Err(value)</code>:</p>
-<pre><code class="language-forge">say Ok(42)              // Ok(42)
-say Err("not found")    // Err(not found)
+<pre><code class="language-forge">println(Ok(42))              // Ok(42)
+println(Err("not found"))    // Err(not found)
 </code></pre>
 <p>In JSON serialization, Results produce <code>{ "Ok": value }</code> or <code>{ "Err": value }</code>.</p>
 <h2 id="inspection-functions"><a class="header" href="#inspection-functions">Inspection Functions</a></h2>
@@ -259,8 +259,8 @@ unwrap_or(None, 0)         // 0
 <pre><code class="language-forge">let result = Ok(42)
 
 match result {
-    Ok(value) -&gt; say "Got: " + str(value),
-    Err(msg) -&gt; say "Error: " + msg
+    Ok(value) -&gt; println("Got: " + str(value),)
+    Err(msg) -&gt; println("Error: " + msg)
 }
 </code></pre>
 <h2 id="results-in-functions"><a class="header" href="#results-in-functions">Results in Functions</a></h2>
@@ -274,7 +274,7 @@ match result {
 
 let result = divide(10, 0)
 if is_err(result) {
-    say "Cannot divide: " + unwrap(Err("division by zero"))
+    println("Cannot divide: " + unwrap(Err("division by zero")))
 }
 </code></pre>
 <h2 id="equality"><a class="header" href="#equality">Equality</a></h2>

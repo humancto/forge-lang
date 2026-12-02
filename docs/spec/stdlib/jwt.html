@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -217,22 +217,22 @@
 <h3 id="jwtverifytoken-secret---object"><a class="header" href="#jwtverifytoken-secret---object">jwt.verify(token, secret) -&gt; object</a></h3>
 <p>Verifies the token signature and expiration, then returns the decoded claims as an object. Returns an error if the token is expired, has an invalid signature, or is malformed.</p>
 <pre><code class="language-forge">let claims = jwt.verify(token, "my-secret")
-say claims.user_id  // 123
-say claims.role     // "admin"
+println(claims.user_id)  // 123
+println(claims.role)     // "admin"
 </code></pre>
 <h3 id="jwtdecodetoken---object"><a class="header" href="#jwtdecodetoken---object">jwt.decode(token) -&gt; object</a></h3>
 <p>Decodes the token <strong>without</strong> verifying the signature. Useful for debugging or inspecting tokens in middleware. Returns an object with <code>header</code> and <code>payload</code> fields.</p>
 <pre><code class="language-forge">let decoded = jwt.decode(token)
-say decoded.header.alg      // "HS256"
-say decoded.header.typ      // "JWT"
-say decoded.payload.user_id // 123
+println(decoded.header.alg)      // "HS256"
+println(decoded.header.typ)      // "JWT"
+println(decoded.payload.user_id) // 123
 </code></pre>
 <h3 id="jwtvalidtoken-secret---bool"><a class="header" href="#jwtvalidtoken-secret---bool">jwt.valid(token, secret) -&gt; bool</a></h3>
 <p>Convenience function that returns <code>true</code> if the token is valid, <code>false</code> otherwise. Never throws an error.</p>
 <pre><code class="language-forge">if jwt.valid(token, "secret") {
-    say "Token is valid"
+    println("Token is valid")
 } else {
-    say "Token is invalid or expired"
+    println("Token is invalid or expired")
 }
 </code></pre>
 <h2 id="example"><a class="header" href="#example">Example</a></h2>
@@ -248,20 +248,20 @@ let token = jwt.sign({
     issuer: "forge-app"
 })
 
-say "Token: " + token
+println("Token: " + token)
 
 // Verify and extract claims
 let claims = jwt.verify(token, secret)
-say "User: " + claims.name    // Alice
-say "Role: " + claims.role    // admin
+println("User: " + claims.name)    // Alice
+println("Role: " + claims.role)    // admin
 
 // Decode without verification (for debugging)
 let decoded = jwt.decode(token)
-say "Algorithm: " + decoded.header.alg  // HS256
+println("Algorithm: " + decoded.header.alg)  // HS256
 
 // Quick validity check
-say jwt.valid(token, secret)         // true
-say jwt.valid(token, "wrong-key")    // false
+println(jwt.valid(token, secret))         // true
+println(jwt.valid(token, "wrong-key"))    // false
 </code></pre>
 <h2 id="supported-algorithms"><a class="header" href="#supported-algorithms">Supported Algorithms</a></h2>
 <div class="table-wrapper">

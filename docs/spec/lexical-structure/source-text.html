@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -206,7 +206,7 @@ tests/math_test.fg
 <p>A bare carriage return (<code>\r</code> without a following <code>\n</code>) is not treated as a line ending. Both recognized forms are normalized to a single <code>Newline</code> token in the token stream.</p>
 <h2 id="source-structure"><a class="header" href="#source-structure">Source Structure</a></h2>
 <p>A Forge source file consists of a sequence of top-level statements executed in order. There is no required <code>main</code> function, module declaration, or package header. The simplest valid Forge program is:</p>
-<pre><code class="language-forge">say "hello"
+<pre><code class="language-forge">println("hello")
 </code></pre>
 <p>Forge programs are executed from the first statement to the last, top to bottom. Functions and type definitions are hoisted conceptually in that they can be referenced before their textual position, but side effects in top-level statements execute in source order.</p>
 <h2 id="character-set"><a class="header" href="#character-set">Character Set</a></h2>

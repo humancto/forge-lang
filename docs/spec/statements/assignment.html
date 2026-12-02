@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -187,12 +187,12 @@
 <h3 id="classic-syntax"><a class="header" href="#classic-syntax">Classic Syntax</a></h3>
 <pre><code class="language-forge">let mut x = 10
 x = 20
-say x       // 20
+println(x)       // 20
 </code></pre>
 <h3 id="natural-syntax"><a class="header" href="#natural-syntax">Natural Syntax</a></h3>
 <pre><code class="language-forge">set mut x to 10
 change x to 20
-say x       // 20
+println(x)       // 20
 </code></pre>
 <p>Both forms evaluate the right-hand expression and store the result in the named variable.</p>
 <h2 id="mutability-requirement"><a class="header" href="#mutability-requirement">Mutability Requirement</a></h2>
@@ -225,28 +225,28 @@ count /= 3          // count is 3
 <p>Compound assignment with <code>+=</code> on strings performs concatenation:</p>
 <pre><code class="language-forge">let mut msg = "hello"
 msg += " world"
-say msg     // "hello world"
+println(msg)     // "hello world"
 </code></pre>
 <h2 id="field-assignment"><a class="header" href="#field-assignment">Field Assignment</a></h2>
 <p>Fields on objects and struct instances can be assigned using dot notation:</p>
 <pre><code class="language-forge">let mut user = { name: "Alice", age: 30 }
 user.age = 31
-say user.age    // 31
+println(user.age)    // 31
 </code></pre>
 <p>Nested field assignment is supported:</p>
 <pre><code class="language-forge">let mut config = { server: { port: 8080 } }
 config.server.port = 3000
-say config.server.port  // 3000
+println(config.server.port)  // 3000
 </code></pre>
 <h2 id="index-assignment"><a class="header" href="#index-assignment">Index Assignment</a></h2>
 <p>Array elements and object keys can be assigned using bracket notation:</p>
 <pre><code class="language-forge">let mut items = [10, 20, 30]
 items[1] = 99
-say items       // [10, 99, 30]
+println(items)       // [10, 99, 30]
 
 let mut obj = { a: 1, b: 2 }
 obj["a"] = 100
-say obj.a       // 100
+println(obj.a)       // 100
 </code></pre>
 <h2 id="assignment-is-not-an-expression"><a class="header" href="#assignment-is-not-an-expression">Assignment Is Not an Expression</a></h2>
 <p>In Forge, assignment is a statement, not an expression. Assignment does not produce a value and cannot be used in expression position:</p>

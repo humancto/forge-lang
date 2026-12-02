@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -196,7 +196,7 @@
 <pre><code class="language-forge">let obj = {
     greet: fn(name) { "hello, {name}" }
 }
-say obj.greet("world")      // "hello, world"
+println(obj.greet("world"))      // "hello, world"
 </code></pre>
 <h3 id="2-static-method-lookup"><a class="header" href="#2-static-method-lookup">2. Static Method Lookup</a></h3>
 <p>If the receiver is a struct type reference (not an instance), static methods registered via <code>give</code>/<code>impl</code> blocks are checked.</p>
@@ -221,7 +221,7 @@ give Circle {
 }
 
 let c = Circle { radius: 5.0 }
-say c.area()    // 78.53975
+println(c.area())    // 78.53975
 </code></pre>
 <h3 id="4-embedded-field-delegation"><a class="header" href="#4-embedded-field-delegation">4. Embedded Field Delegation</a></h3>
 <p>If the receiver is a typed object and no method is found in step 3, the interpreter checks embedded fields (declared with <code>has</code>). For each embedded field, the interpreter looks up the embedded type’s method table. If a match is found, the embedded sub-object is passed as <code>self</code> instead of the outer object.</p>
@@ -236,7 +236,7 @@ thing Pet {
 }
 
 let p = Pet { animal: Animal { name: "Rex" }, owner: "Alice" }
-say p.speak()   // "Rex speaks" (delegated to Animal.speak)
+println(p.speak())   // "Rex speaks" (delegated to Animal.speak)
 </code></pre>
 <h3 id="5-built-in-string-methods"><a class="header" href="#5-built-in-string-methods">5. Built-in String Methods</a></h3>
 <p>Strings have a small set of built-in methods that are resolved directly without going through the method table:</p>
@@ -254,21 +254,21 @@ say p.speak()   // "Rex speaks" (delegated to Animal.speak)
 </tbody>
 </table>
 </div>
-<pre><code class="language-forge">say "hello".upper()     // "HELLO"
-say "  hi  ".trim()     // "hi"
-say "abc".chars()       // ["a", "b", "c"]
+<pre><code class="language-forge">println("hello".upper())     // "HELLO"
+println("  hi  ".trim())     // "hi"
+println("abc".chars())       // ["a", "b", "c"]
 </code></pre>
 <h3 id="6-known-built-in-methods"><a class="header" href="#6-known-built-in-methods">6. Known Built-in Methods</a></h3>
 <p>If none of the above steps match, Forge checks a set of known built-in method names. If the method name matches, the call is rewritten as a function call with the receiver prepended to the argument list: <code>obj.method(args)</code> becomes <code>method(obj, args)</code>.</p>
 <p>This allows calling built-in functions with method syntax:</p>
 <pre><code class="language-forge">let nums = [3, 1, 2]
-say nums.sort()             // [1, 2, 3]
-say nums.map(fn(x) { x * 2 })  // [6, 2, 4]
-say nums.filter(fn(x) { x &gt; 1 })   // [3, 2]
+println(nums.sort())             // [1, 2, 3]
+println(nums.map(fn(x) { x * 2 }))  // [6, 2, 4]
+println(nums.filter(fn(x) { x &gt; 1 }))   // [3, 2]
 
 let text = "hello world"
-say text.split(" ")        // ["hello", "world"]
-say text.starts_with("hello")  // true
+println(text.split(" "))        // ["hello", "world"]
+println(text.starts_with("hello"))  // true
 </code></pre>
 <p>The full list of known built-in methods includes: <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>sort</code>, <code>reverse</code>, <code>push</code>, <code>pop</code>, <code>len</code>, <code>contains</code>, <code>keys</code>, <code>values</code>, <code>enumerate</code>, <code>split</code>, <code>join</code>, <code>replace</code>, <code>find</code>, <code>flat_map</code>, <code>has_key</code>, <code>get</code>, <code>pick</code>, <code>omit</code>, <code>merge</code>, <code>entries</code>, <code>from_entries</code>, <code>starts_with</code>, <code>ends_with</code>, <code>upper</code>, <code>lower</code>, <code>trim</code>, <code>substring</code>, <code>index_of</code>, <code>last_index_of</code>, <code>pad_start</code>, <code>pad_end</code>, <code>capitalize</code>, <code>title</code>, <code>repeat_str</code>, <code>count</code>, <code>sum</code>, <code>min_of</code>, <code>max_of</code>, <code>any</code>, <code>all</code>, <code>unique</code>, <code>zip</code>, <code>flatten</code>, <code>group_by</code>, <code>chunk</code>, <code>slice</code>, <code>slugify</code>, <code>snake_case</code>, <code>camel_case</code>, <code>sample</code>, <code>shuffle</code>, <code>partition</code>, <code>diff</code>.</p>
 <h2 id="self-parameter"><a class="header" href="#self-parameter">Self Parameter</a></h2>
@@ -295,7 +295,7 @@ give Rect {
 <h2 id="resolution-failure"><a class="header" href="#resolution-failure">Resolution Failure</a></h2>
 <p>If method resolution exhausts all steps without finding a match, a runtime error is produced:</p>
 <pre><code class="language-forge">let x = 42
-say x.nonexistent()     // runtime error: unknown method 'nonexistent'
+println(x.nonexistent())     // runtime error: unknown method 'nonexistent'
 </code></pre>
 
                     </main>

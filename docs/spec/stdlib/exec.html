@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -201,14 +201,14 @@
 </table>
 </div>
 <pre><code class="language-forge">let result = run_command("ls -la")
-say result.stdout
-say result.ok      // true
+println(result.stdout)
+println(result.ok)      // true
 
 let git = run_command("git status")
 if git.ok {
-    say git.stdout
+    println(git.stdout)
 } else {
-    say "Git error: " + git.stderr
+    println("Git error: " + git.stderr)
 }
 </code></pre>
 <h2 id="notes"><a class="header" href="#notes">Notes</a></h2>

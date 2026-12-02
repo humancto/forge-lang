@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -205,9 +205,9 @@ __internal
 <pre><code class="language-forge">let name = "alice"
 let Name = "Bob"
 let NAME = "CHARLIE"
-say name   // alice
-say Name   // Bob
-say NAME   // CHARLIE
+println(name)   // alice
+println(Name)   // Bob
+println(NAME)   // CHARLIE
 </code></pre>
 <h2 id="reserved-words"><a class="header" href="#reserved-words">Reserved Words</a></h2>
 <p>If an identifier matches a keyword string (see <a href="./keywords.html">Keywords</a>), it is lexed as that keyword token rather than as an <code>Ident</code> token. Keywords cannot be used as identifiers.</p>
@@ -245,7 +245,7 @@ give Person {
 }
 
 set p to craft Person { name: "Alice", age: 30 }
-say p.greet()  // Hi, I'm Alice
+println(p.greet())  // Hi, I'm Alice
 </code></pre>
 <p>When <code>p.greet()</code> is called, the value of <code>p</code> is automatically bound to <code>it</code> inside the method body. The caller does not pass <code>it</code> explicitly.</p>
 <p>If the first parameter of a method is <em>not</em> named <code>it</code>, the method is treated as a <strong>static method</strong> — it is called on the type itself rather than on an instance:</p>
@@ -261,25 +261,25 @@ set baby to Person.infant("Bob")
 <h2 id="underscore"><a class="header" href="#underscore">Underscore</a></h2>
 <p>A lone underscore (<code>_</code>) is a valid identifier. By convention, it is used as a placeholder for values that are intentionally ignored:</p>
 <pre><code class="language-forge">match result {
-    Ok(_) =&gt; say "success"
-    Err(msg) =&gt; say "error: {msg}"
+    Ok(_) =&gt; println("success")
+    Err(msg) =&gt; println("error: {msg}")
 }
 </code></pre>
 <pre><code class="language-forge">for _, value in enumerate(items) {
-    say value
+    println(value)
 }
 </code></pre>
 <h2 id="shadowing"><a class="header" href="#shadowing">Shadowing</a></h2>
 <p>A new <code>let</code> or <code>set</code> declaration may reuse an identifier that is already in scope. The new binding <em>shadows</em> the previous one within the inner scope:</p>
 <pre><code class="language-forge">let x = 10
-say x        // 10
+println(x)        // 10
 
 if true {
     let x = 20
-    say x    // 20 (shadows outer x)
+    println(x)    // 20 (shadows outer x)
 }
 
-say x        // 10 (outer x is unchanged)
+println(x)        // 10 (outer x is unchanged)
 </code></pre>
 <p>Shadowing creates a new binding; it does not mutate the original variable.</p>
 

@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -253,14 +253,14 @@
 <p>Curly braces within a string literal delimit an <em>interpolation expression</em>. The expression is evaluated at runtime, converted to a string, and inserted at that position:</p>
 <pre><code class="language-forge">let name = "Forge"
 let version = 3
-say "Welcome to {name} v{version}!"
+println("Welcome to {name} v{version}!")
 // Output: Welcome to Forge v3!
 </code></pre>
 <p>Interpolation supports arbitrary expressions, not just variable names:</p>
 <pre><code class="language-forge">let x = 7
-say "Seven squared is {x * x}"
-say "Length: {len("hello")}"
-say "Upper: {name}"
+println("Seven squared is {x * x}")
+println("Length: {len("hello")}")
+println("Upper: {name}")
 </code></pre>
 <p>To include a literal <code>{</code> or <code>}</code> in a string without triggering interpolation, escape it: <code>"\{name\}"</code> is the seven characters <code>{name}</code>. A <code>{</code> that cannot start an interpolation (followed by a quote, or not closed on the line) and <code>{}</code> are also literal.</p>
 <h2 id="raw-string-literals"><a class="header" href="#raw-string-literals">Raw String Literals</a></h2>
@@ -289,7 +289,7 @@ let deleted = false
 </blockquote>
 <p>The <code>null</code> literal represents the absence of a value. It produces a value of type <code>Null</code>. It is a keyword token.</p>
 <pre><code class="language-forge">let nothing = null
-say typeof(nothing)  // Null
+println(typeof(nothing))  // Null
 </code></pre>
 <h2 id="array-literals"><a class="header" href="#array-literals">Array Literals</a></h2>
 <blockquote>

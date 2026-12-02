@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -186,37 +186,37 @@
 <h2 id="shcommand---string"><a class="header" href="#shcommand---string">sh(command) -&gt; string</a></h2>
 <p>Executes a shell command and returns stdout as a string. Errors if the command fails.</p>
 <pre><code class="language-forge">let files = sh("ls -la")
-say files
+println(files)
 
 let count = sh("wc -l &lt; data.txt")
-say count
+println(count)
 </code></pre>
 <h2 id="shellcommand---object"><a class="header" href="#shellcommand---object">shell(command) -&gt; object</a></h2>
 <p>Executes a shell command and returns a detailed result object with <code>stdout</code>, <code>stderr</code>, <code>status</code>, and <code>ok</code> fields.</p>
 <pre><code class="language-forge">let result = shell("git status")
 if result.ok {
-    say result.stdout
+    println(result.stdout)
 } else {
-    say "Error: " + result.stderr
+    println("Error: " + result.stderr)
 }
 </code></pre>
 <h2 id="sh_linescommand---array"><a class="header" href="#sh_linescommand---array">sh_lines(command) -&gt; array</a></h2>
 <p>Executes a shell command and returns stdout split into an array of lines.</p>
 <pre><code class="language-forge">let files = sh_lines("ls *.fg")
 for file in files {
-    say "Found: " + file
+    println("Found: " + file)
 }
 </code></pre>
 <h2 id="sh_jsoncommand---any"><a class="header" href="#sh_jsoncommand---any">sh_json(command) -&gt; any</a></h2>
 <p>Executes a shell command and parses stdout as JSON.</p>
 <pre><code class="language-forge">let config = sh_json("cat package.json")
-say config.name
-say config.version
+println(config.name)
+println(config.version)
 </code></pre>
 <h2 id="sh_okcommand---bool"><a class="header" href="#sh_okcommand---bool">sh_ok(command) -&gt; bool</a></h2>
 <p>Executes a shell command and returns <code>true</code> if the exit code is 0.</p>
 <pre><code class="language-forge">if sh_ok("which python3") {
-    say "Python 3 is installed"
+    println("Python 3 is installed")
 }
 </code></pre>
 <h2 id="whichprogram---string--null"><a class="header" href="#whichprogram---string--null">which(program) -&gt; string | null</a></h2>
@@ -226,17 +226,17 @@ which("foobar")  // null
 </code></pre>
 <h2 id="cwd---string"><a class="header" href="#cwd---string">cwd() -&gt; string</a></h2>
 <p>Returns the current working directory as a string.</p>
-<pre><code class="language-forge">say cwd()  // "/home/alice/project"
+<pre><code class="language-forge">println(cwd())  // "/home/alice/project"
 </code></pre>
 <h2 id="cdpath---null"><a class="header" href="#cdpath---null">cd(path) -&gt; null</a></h2>
 <p>Changes the current working directory.</p>
 <pre><code class="language-forge">cd("/tmp")
-say cwd()  // "/tmp"
+println(cwd())  // "/tmp"
 </code></pre>
 <h2 id="pipe_tocommand-input---string"><a class="header" href="#pipe_tocommand-input---string">pipe_to(command, input) -&gt; string</a></h2>
 <p>Pipes <code>input</code> as stdin to the given command and returns stdout.</p>
 <pre><code class="language-forge">let sorted = pipe_to("sort", "banana\napple\ncherry")
-say sorted
+println(sorted)
 // apple
 // banana
 // cherry

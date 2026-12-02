@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -188,11 +188,11 @@
 <pre><code class="language-forge">let x = 42
 let y = -7
 let z = 0
-say typeof(x)  // Int
+println(typeof(x))  // Int
 </code></pre>
 <p>Integer arithmetic follows standard rules. Division between two integers produces an integer result (truncating toward zero):</p>
-<pre><code class="language-forge">say 7 / 2    // 3
-say -7 / 2   // -3
+<pre><code class="language-forge">println(7 / 2)    // 3
+println(-7 / 2)   // -3
 </code></pre>
 <p>Integer overflow behavior is implementation-defined. The interpreter wraps on overflow (Rust’s default for <code>i64</code> in release mode).</p>
 <h2 id="float"><a class="header" href="#float">Float</a></h2>
@@ -200,11 +200,11 @@ say -7 / 2   // -3
 <pre><code class="language-forge">let pi = 3.14159
 let temp = -0.5
 let one = 1.0
-say typeof(pi)  // Float
+println(typeof(pi))  // Float
 </code></pre>
 <p>When an arithmetic operation involves both an <code>Int</code> and a <code>Float</code>, the integer is implicitly promoted to a float, and the result is a <code>Float</code>:</p>
-<pre><code class="language-forge">say 5 + 2.0    // 7.0
-say 10 / 3.0   // 3.3333333333333335
+<pre><code class="language-forge">println(5 + 2.0)    // 7.0
+println(10 / 3.0)   // 3.3333333333333335
 </code></pre>
 <p>Special float values (<code>NaN</code>, <code>Infinity</code>, <code>-Infinity</code>) may arise from operations like division by zero on floats, but there is no literal syntax for these values.</p>
 <h2 id="string"><a class="header" href="#string">String</a></h2>
@@ -213,7 +213,7 @@ say 10 / 3.0   // 3.3333333333333335
 let empty = ""
 let multiline = """This is
 a raw string."""
-say typeof(greeting)  // String
+println(typeof(greeting))  // String
 </code></pre>
 <h3 id="key-properties"><a class="header" href="#key-properties">Key Properties</a></h3>
 <ul>
@@ -224,19 +224,19 @@ say typeof(greeting)  // String
 </ul>
 <pre><code class="language-forge">let name = "Forge"
 let version = 3
-say "Welcome to {name} v{version}!"  // Welcome to Forge v3!
-say "Hello" + ", " + "World!"         // Hello, World!
+println("Welcome to {name} v{version}!")  // Welcome to Forge v3!
+println("Hello" + ", " + "World!")         // Hello, World!
 </code></pre>
 <h3 id="string-comparison"><a class="header" href="#string-comparison">String Comparison</a></h3>
 <p>Strings are compared lexicographically (byte-by-byte) using the standard comparison operators:</p>
-<pre><code class="language-forge">say "apple" &lt; "banana"   // true
-say "hello" == "hello"   // true
+<pre><code class="language-forge">println("apple" &lt; "banana")   // true
+println("hello" == "hello")   // true
 </code></pre>
 <h2 id="bool"><a class="header" href="#bool">Bool</a></h2>
 <p>The <code>Bool</code> type has exactly two values: <code>true</code> and <code>false</code>.</p>
 <pre><code class="language-forge">let active = true
 let deleted = false
-say typeof(active)  // Bool
+println(typeof(active))  // Bool
 </code></pre>
 <p>Boolean values result from comparison operators (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>) and logical operators (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>). They are the natural type for <code>if</code> conditions, <code>while</code> conditions, and other control flow predicates.</p>
 <h3 id="logical-operations"><a class="header" href="#logical-operations">Logical Operations</a></h3>
@@ -257,7 +257,7 @@ say typeof(active)  // Bool
 <h2 id="null"><a class="header" href="#null">Null</a></h2>
 <p>The <code>Null</code> type has exactly one value: <code>null</code>. It represents the absence of a meaningful value.</p>
 <pre><code class="language-forge">let nothing = null
-say typeof(nothing)  // Null
+println(typeof(nothing))  // Null
 </code></pre>
 <p><code>null</code> is returned by functions that have no explicit <code>return</code> statement. It is falsy in boolean contexts.</p>
 <h3 id="null-vs-none"><a class="header" href="#null-vs-none">Null vs. None</a></h3>

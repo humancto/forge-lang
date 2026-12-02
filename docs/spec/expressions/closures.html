@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -188,17 +188,17 @@
 </code></pre>
 <p>The keyword <code>fn</code> introduces a closure. Parameters are comma-separated identifiers enclosed in parentheses. The body is a block of statements.</p>
 <pre><code class="language-forge">let double = fn(x) { x * 2 }
-say double(5)       // 10
+println(double(5))       // 10
 </code></pre>
 <h2 id="no-parameter-closures"><a class="header" href="#no-parameter-closures">No-Parameter Closures</a></h2>
 <p>Closures with no parameters use empty parentheses:</p>
 <pre><code class="language-forge">let greet = fn() { "hello" }
-say greet()         // "hello"
+println(greet())         // "hello"
 </code></pre>
 <h2 id="implicit-return"><a class="header" href="#implicit-return">Implicit Return</a></h2>
 <p>The last expression in a closure body is its return value. An explicit <code>return</code> statement is also permitted but rarely needed.</p>
 <pre><code class="language-forge">let add = fn(a, b) { a + b }       // implicit return
-say add(3, 4)                       // 7
+println(add(3, 4))                       // 7
 
 let abs = fn(x) {
     if x &lt; 0 {
@@ -214,18 +214,18 @@ let increment = fn() {
     count = count + 1
     count
 }
-say increment()     // 1
-say increment()     // 2
-say count           // 2
+println(increment())     // 1
+println(increment())     // 2
+println(count)           // 2
 </code></pre>
 <h3 id="capture-at-definition-time"><a class="header" href="#capture-at-definition-time">Capture at Definition Time</a></h3>
 <p>The closure captures a reference to the variable’s binding, not its current value. The variable is resolved at the time the closure is called, not when it is defined.</p>
 <pre><code class="language-forge">let mut x = 10
 let get_x = fn() { x }
-say get_x()         // 10
+println(get_x())         // 10
 
 x = 20
-say get_x()         // 20
+println(get_x())         // 20
 </code></pre>
 <h2 id="higher-order-functions"><a class="header" href="#higher-order-functions">Higher-Order Functions</a></h2>
 <p>Closures enable higher-order programming patterns. A higher-order function either takes a function as an argument or returns one.</p>
@@ -234,13 +234,13 @@ say get_x()         // 20
 <pre><code class="language-forge">let nums = [1, 2, 3, 4, 5]
 
 let evens = filter(nums, fn(x) { x % 2 == 0 })
-say evens       // [2, 4]
+println(evens)       // [2, 4]
 
 let doubled = map(nums, fn(x) { x * 2 })
-say doubled     // [2, 4, 6, 8, 10]
+println(doubled)     // [2, 4, 6, 8, 10]
 
 let total = reduce(nums, 0, fn(acc, x) { acc + x })
-say total       // 15
+println(total)       // 15
 </code></pre>
 <h3 id="returning-closures"><a class="header" href="#returning-closures">Returning Closures</a></h3>
 <p>Functions can return closures, creating function factories:</p>
@@ -249,14 +249,14 @@ say total       // 15
 }
 
 let add5 = make_adder(5)
-say add5(10)    // 15
-say add5(20)    // 25
+println(add5(10))    // 15
+println(add5(20))    // 25
 </code></pre>
 <h2 id="closures-in-method-syntax"><a class="header" href="#closures-in-method-syntax">Closures in Method Syntax</a></h2>
 <p>Closures integrate naturally with method-style calls:</p>
 <pre><code class="language-forge">let names = ["Charlie", "Alice", "Bob"]
 let sorted = names.sort(fn(a, b) { a &lt; b })
-say sorted      // ["Alice", "Bob", "Charlie"]
+println(sorted)      // ["Alice", "Bob", "Charlie"]
 </code></pre>
 <h2 id="multi-statement-bodies"><a class="header" href="#multi-statement-bodies">Multi-Statement Bodies</a></h2>
 <p>Closure bodies can contain multiple statements. The last expression is the return value.</p>
@@ -265,7 +265,7 @@ say sorted      // ["Alice", "Bob", "Charlie"]
     let doubled = map(filtered, fn(x) { x * 2 })
     doubled
 }
-say process([-1, 2, -3, 4])    // [4, 8]
+println(process([-1, 2, -3, 4]))    // [4, 8]
 </code></pre>
 <h2 id="closures-vs-named-functions"><a class="header" href="#closures-vs-named-functions">Closures vs Named Functions</a></h2>
 <p>Closures and named functions (<code>fn name(...) { }</code> / <code>define name(...) { }</code>) differ in two ways:</p>
@@ -280,7 +280,7 @@ say process([-1, 2, -3, 4])    // [4, 8]
     if n &lt;= 1 { 1 }
     else { n * factorial(n - 1) }
 }
-say factorial(5)    // 120
+println(factorial(5))    // 120
 </code></pre>
 <h2 id="type-annotations"><a class="header" href="#type-annotations">Type Annotations</a></h2>
 <p>Closures do not currently support parameter or return type annotations. The types of parameters and the return value are inferred at runtime.</p>

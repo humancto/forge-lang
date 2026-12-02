@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -187,28 +187,28 @@
 <h3 id="jsonparsestring---any"><a class="header" href="#jsonparsestring---any">json.parse(string) -&gt; any</a></h3>
 <p>Parses a JSON string and returns the corresponding Forge value. Objects become Forge objects, arrays become Forge arrays, and JSON primitives map to their Forge equivalents.</p>
 <pre><code class="language-forge">let data = json.parse('{"name": "Forge", "version": 3}')
-say data.name     // "Forge"
-say data.version   // 3
+println(data.name)     // "Forge"
+println(data.version)   // 3
 
 let arr = json.parse("[1, 2, 3]")
-say arr[0]  // 1
+println(arr[0])  // 1
 </code></pre>
 <h3 id="jsonstringifyvalue---string"><a class="header" href="#jsonstringifyvalue---string">json.stringify(value) -&gt; string</a></h3>
 <p>Serializes a Forge value into a compact JSON string (no extra whitespace).</p>
 <pre><code class="language-forge">let obj = { name: "Forge", tags: ["fast", "fun"] }
 let s = json.stringify(obj)
-say s  // {"name": "Forge", "tags": ["fast", "fun"]}
+println(s)  // {"name": "Forge", "tags": ["fast", "fun"]}
 </code></pre>
 <h3 id="jsonprettyvalue-indent---string"><a class="header" href="#jsonprettyvalue-indent---string">json.pretty(value, indent?) -&gt; string</a></h3>
 <p>Serializes a Forge value into a pretty-printed JSON string. The optional <code>indent</code> parameter specifies the number of spaces per indentation level (default: 2).</p>
 <pre><code class="language-forge">let obj = { name: "Forge", version: 3 }
-say json.pretty(obj)
+println(json.pretty(obj))
 // {
 //   "name": "Forge",
 //   "version": 3
 // }
 
-say json.pretty(obj, 4)
+println(json.pretty(obj, 4))
 // {
 //     "name": "Forge",
 //     "version": 3

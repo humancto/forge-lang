@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fdd2f5ad.js"></script>
+        <script src="toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -219,7 +219,7 @@ let result = await handle    // 42
 <h2 id="error-isolation"><a class="header" href="#error-isolation">Error Isolation</a></h2>
 <p>Errors in spawned tasks do not crash the parent task. If a spawned task encounters a runtime error, the error is printed to stderr and the task’s result is <code>null</code>:</p>
 <pre><code class="language-forge">spawn { let x = 1 / 0 }    // prints error to stderr, does not crash parent
-say "still running"          // executes normally
+println("still running")          // executes normally
 </code></pre>
 <h2 id="subsections"><a class="header" href="#subsections">Subsections</a></h2>
 <p>The following subsections define each concurrency mechanism in detail:</p>

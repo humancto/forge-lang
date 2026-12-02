@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -186,20 +186,20 @@
 <h2 id="conversion-functions"><a class="header" href="#conversion-functions">Conversion Functions</a></h2>
 <h3 id="strvalue--convert-to-string"><a class="header" href="#strvalue--convert-to-string"><code>str(value)</code> — Convert to String</a></h3>
 <p>Converts any value to its string representation.</p>
-<pre><code class="language-forge">say str(42)       // "42"
-say str(3.14)     // "3.14"
-say str(true)     // "true"
-say str(null)     // "null"
-say str([1, 2])   // "[1, 2]"
+<pre><code class="language-forge">println(str(42))       // "42"
+println(str(3.14))     // "3.14"
+println(str(true))     // "true"
+println(str(null))     // "null"
+println(str([1, 2]))   // "[1, 2]"
 </code></pre>
 <p><code>str()</code> never fails. Every Forge value has a string representation.</p>
 <h3 id="intvalue--convert-to-int"><a class="header" href="#intvalue--convert-to-int"><code>int(value)</code> — Convert to Int</a></h3>
 <p>Converts a value to a 64-bit signed integer.</p>
-<pre><code class="language-forge">say int("42")     // 42
-say int("100")    // 100
-say int(3.14)     // 3 (truncates toward zero)
-say int(true)     // 1
-say int(false)    // 0
+<pre><code class="language-forge">println(int("42"))     // 42
+println(int("100"))    // 100
+println(int(3.14))     // 3 (truncates toward zero)
+println(int(true))     // 1
+println(int(false))    // 0
 </code></pre>
 <p>If the input string cannot be parsed as an integer, <code>int()</code> produces a runtime error. Always validate user input before converting.</p>
 <div class="table-wrapper">
@@ -218,10 +218,10 @@ say int(false)    // 0
 </div>
 <h3 id="floatvalue--convert-to-float"><a class="header" href="#floatvalue--convert-to-float"><code>float(value)</code> — Convert to Float</a></h3>
 <p>Converts a value to a 64-bit floating-point number.</p>
-<pre><code class="language-forge">say float("3.14")  // 3.14
-say float(42)      // 42.0
-say float(true)    // 1.0
-say float(false)   // 0.0
+<pre><code class="language-forge">println(float("3.14"))  // 3.14
+println(float(42))      // 42.0
+println(float(true))    // 1.0
+println(float(false))   // 0.0
 </code></pre>
 <p>If the input string cannot be parsed as a float, <code>float()</code> produces a runtime error.</p>
 <div class="table-wrapper">
@@ -241,51 +241,51 @@ say float(false)   // 0.0
 <h2 id="type-inspection-functions"><a class="header" href="#type-inspection-functions">Type Inspection Functions</a></h2>
 <h3 id="typeofvalue--get-type-name"><a class="header" href="#typeofvalue--get-type-name"><code>typeof(value)</code> — Get Type Name</a></h3>
 <p>Returns a string describing the runtime type of a value.</p>
-<pre><code class="language-forge">say typeof(42)                  // Int
-say typeof(3.14)                // Float
-say typeof("hello")             // String
-say typeof(true)                // Bool
-say typeof(null)                // Null
-say typeof([1, 2, 3])           // Array
-say typeof({ name: "Alice" })   // Object
+<pre><code class="language-forge">println(typeof(42))                  // Int
+println(typeof(3.14))                // Float
+println(typeof("hello"))             // String
+println(typeof(true))                // Bool
+println(typeof(null))                // Null
+println(typeof([1, 2, 3]))           // Array
+println(typeof({ name: "Alice" }))   // Object
 </code></pre>
 <p>For struct instances, <code>typeof()</code> returns the struct name:</p>
 <pre><code class="language-forge">thing Point { x: Int, y: Int }
 let p = Point { x: 1, y: 2 }
-say typeof(p)   // Point
+println(typeof(p))   // Point
 </code></pre>
 <p>For functions:</p>
 <pre><code class="language-forge">fn f() { return 1 }
-say typeof(f)   // Function
+println(typeof(f))   // Function
 </code></pre>
 <h3 id="typevalue--alias-for-typeof"><a class="header" href="#typevalue--alias-for-typeof"><code>type(value)</code> — Alias for <code>typeof</code></a></h3>
 <p>The <code>type()</code> function is an alias for <code>typeof()</code>. Both return identical results:</p>
 <pre><code class="language-forge">let value = 3.14
 if type(value) == "Float" {
-    say "It's a float"
+    println("It's a float")
 }
 </code></pre>
 <h2 id="implicit-conversions"><a class="header" href="#implicit-conversions">Implicit Conversions</a></h2>
 <p>Forge performs very few implicit conversions:</p>
 <h3 id="int-to-float-promotion"><a class="header" href="#int-to-float-promotion">Int-to-Float Promotion</a></h3>
 <p>When an arithmetic operator has one <code>Int</code> operand and one <code>Float</code> operand, the integer is implicitly promoted to a float. The result is a <code>Float</code>:</p>
-<pre><code class="language-forge">say 5 + 2.0    // 7.0 (Int promoted to Float)
-say 10 / 3.0   // 3.3333333333333335
+<pre><code class="language-forge">println(5 + 2.0)    // 7.0 (Int promoted to Float)
+println(10 / 3.0)   // 3.3333333333333335
 </code></pre>
 <h3 id="string-interpolation"><a class="header" href="#string-interpolation">String Interpolation</a></h3>
 <p>Inside string interpolation (<code>{expr}</code>), the expression result is implicitly converted to a string using the same logic as <code>str()</code>:</p>
 <pre><code class="language-forge">let n = 42
-say "The answer is {n}"  // "The answer is 42"
+println("The answer is {n}")  // "The answer is 42"
 </code></pre>
 <h3 id="truthiness"><a class="header" href="#truthiness">Truthiness</a></h3>
 <p>When a value is used in a boolean context (e.g., <code>if</code> condition), it is evaluated for truthiness (see <a href="../types.html">Types</a>). This is not a type conversion — the value itself is not changed. It is a contextual interpretation.</p>
 <h2 id="no-other-implicit-coercion"><a class="header" href="#no-other-implicit-coercion">No Other Implicit Coercion</a></h2>
 <p>Operations between incompatible types (e.g., adding a string and an integer) produce a runtime error. Explicit conversion is required:</p>
 <pre><code class="language-forge">// Error: cannot add String and Int
-// say "age: " + 30
+// println("age: " + 30)
 
 // Correct: convert explicitly
-say "age: " + str(30)
+println("age: " + str(30))
 </code></pre>
 
                     </main>

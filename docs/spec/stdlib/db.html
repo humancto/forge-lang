@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -206,7 +206,7 @@ db.execute("INSERT INTO users VALUES (2, 'Bob', 'bob@example.com')")
 
 // Parameterized query
 let result = db.query("SELECT * FROM users WHERE id = ?", [1])
-say result[0].name  // "Alice"
+println(result[0].name)  // "Alice"
 </code></pre>
 <h3 id="dbclose---null"><a class="header" href="#dbclose---null">db.close() -&gt; null</a></h3>
 <p>Closes the current database connection.</p>
@@ -230,10 +230,10 @@ db.execute("INSERT INTO tasks (title) VALUES (?)", ["Deploy v2"])
 
 // Read
 let all_tasks = db.query("SELECT * FROM tasks")
-say all_tasks
+println(all_tasks)
 
 let pending = db.query("SELECT * FROM tasks WHERE done = ?", [0])
-say len(pending)  // 3
+println(len(pending))  // 3
 
 // Update
 db.execute("UPDATE tasks SET done = ? WHERE id = ?", [1, 1])
@@ -243,7 +243,7 @@ db.execute("DELETE FROM tasks WHERE id = ?", [3])
 
 // Verify
 let remaining = db.query("SELECT * FROM tasks")
-say remaining
+println(remaining)
 
 // Close
 db.close()

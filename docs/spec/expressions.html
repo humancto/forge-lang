@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fdd2f5ad.js"></script>
+        <script src="toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -207,7 +207,7 @@
 <h3 id="identifier-expressions"><a class="header" href="#identifier-expressions">Identifier Expressions</a></h3>
 <p>An identifier evaluates to the value bound to that name in the current scope.</p>
 <pre><code class="language-forge">let x = 10
-say x       // evaluates to 10
+println(x)       // evaluates to 10
 </code></pre>
 <p>If the identifier is not in scope, evaluation produces a runtime error.</p>
 <h3 id="arithmetic-expressions"><a class="header" href="#arithmetic-expressions">Arithmetic Expressions</a></h3>
@@ -219,32 +219,32 @@ say x       // evaluates to 10
 <h3 id="field-access-expressions"><a class="header" href="#field-access-expressions">Field Access Expressions</a></h3>
 <p>Dot notation accesses fields on objects and struct instances. Embedded fields are resolved through delegation.</p>
 <pre><code class="language-forge">let user = { name: "Alice", age: 30 }
-say user.name   // "Alice"
+println(user.name)   // "Alice"
 </code></pre>
 <p>See <a href="./expressions/field-access.html">Field Access</a>.</p>
 <h3 id="index-expressions"><a class="header" href="#index-expressions">Index Expressions</a></h3>
 <p>Bracket notation accesses elements by position in arrays or by key in objects.</p>
 <pre><code class="language-forge">let items = [10, 20, 30]
-say items[0]    // 10
+println(items[0])    // 10
 
 let obj = { x: 1 }
-say obj["x"]    // 1
+println(obj["x"])    // 1
 </code></pre>
 <h3 id="method-call-expressions"><a class="header" href="#method-call-expressions">Method Call Expressions</a></h3>
 <p>Method calls use dot notation followed by a function call. Forge resolves methods through a multi-step dispatch chain: object fields, type method tables, embedded field delegation, then known built-in methods.</p>
 <pre><code class="language-forge">let names = ["Charlie", "Alice", "Bob"]
-say names.sort()    // ["Alice", "Bob", "Charlie"]
+println(names.sort())    // ["Alice", "Bob", "Charlie"]
 </code></pre>
 <p>See <a href="./expressions/method-calls.html">Method Calls</a>.</p>
 <h3 id="function-call-expressions"><a class="header" href="#function-call-expressions">Function Call Expressions</a></h3>
 <p>A function call evaluates a callable expression and applies it to a list of argument expressions.</p>
 <pre><code class="language-forge">fn square(n) { n * n }
-say square(5)   // 25
+println(square(5))   // 25
 </code></pre>
 <h3 id="closures-and-lambdas"><a class="header" href="#closures-and-lambdas">Closures and Lambdas</a></h3>
 <p>Anonymous functions that capture their enclosing environment.</p>
 <pre><code class="language-forge">let double = fn(x) { x * 2 }
-say double(5)   // 10
+println(double(5))   // 10
 </code></pre>
 <p>See <a href="./expressions/closures.html">Closures and Lambdas</a>.</p>
 <h3 id="when-guard-expressions"><a class="header" href="#when-guard-expressions">When Guard Expressions</a></h3>
@@ -259,16 +259,16 @@ say double(5)   // 10
 <h3 id="match-expressions"><a class="header" href="#match-expressions">Match Expressions</a></h3>
 <p>Structural pattern matching with destructuring of algebraic data types.</p>
 <pre><code class="language-forge">match shape {
-    Circle(r) =&gt; say "radius: {r}",
-    Rect(w, h) =&gt; say "area: {w * h}",
-    _ =&gt; say "unknown"
+    Circle(r) =&gt; println("radius: {r}",)
+    Rect(w, h) =&gt; println("area: {w * h}",)
+    _ =&gt; println("unknown")
 }
 </code></pre>
 <p>See <a href="./expressions/match.html">Match Expressions</a>.</p>
 <h3 id="string-interpolation-expressions"><a class="header" href="#string-interpolation-expressions">String Interpolation Expressions</a></h3>
 <p>Double-quoted strings with embedded expressions in <code>{...}</code> delimiters.</p>
 <pre><code class="language-forge">let name = "world"
-say "hello, {name}!"   // "hello, world!"
+println("hello, {name}!")   // "hello, world!"
 </code></pre>
 <p>See <a href="./expressions/string-interpolation.html">String Interpolation</a>.</p>
 <h3 id="pipeline-expressions"><a class="header" href="#pipeline-expressions">Pipeline Expressions</a></h3>

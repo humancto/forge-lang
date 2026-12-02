@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -212,8 +212,8 @@ fn bump() {
 <pre><code class="language-forge">// main.fg
 import { bump } from "counter.fg"
 import { report } from "stats.fg"   // stats.fg also imports counter.fg
-say bump()                          // 1
-say report()                        // sees the same counter
+println(bump())                          // 1
+println(report())                        // sees the same counter
 </code></pre>
 <p>A <code>let</code> binding is copied when it is imported: the importer gets its value at the time of the import. Functions read the module’s current state.</p>
 <pre><code class="language-forge">// utils.fg
@@ -223,15 +223,15 @@ let PI = 3.14159
 </code></pre>
 <pre><code class="language-forge">// main.fg
 import "utils.fg"
-say double(5)       // 10
-say triple(5)       // 15
-say PI              // 3.14159
+println(double(5))       // 10
+println(triple(5))       // 15
+println(PI)              // 3.14159
 </code></pre>
 <h2 id="selective-imports"><a class="header" href="#selective-imports">Selective Imports</a></h2>
 <p>To import specific names from a file, list them after the path:</p>
 <pre><code class="language-forge">import { double, PI } from "utils.fg"
-say double(5)       // 10
-say PI              // 3.14159
+println(double(5))       // 10
+println(PI)              // 3.14159
 // triple is NOT imported
 </code></pre>
 <p>Only the listed names are bound in the current scope. A name the module does not define is error <code>E0019</code>.</p>
@@ -240,8 +240,8 @@ say PI              // 3.14159
 <pre><code class="language-forge">import { name as user_name } from "user.fg"
 import { name as team_name } from "team.fg"
 import { sqrt as root } from "math"
-say user_name()
-say root(16)        // 4.0
+println(user_name())
+println(root(16))        // 4.0
 </code></pre>
 <p>Only functions and variables can be renamed. Structs, <code>type</code> definitions, their variants and interfaces keep their name — their values, methods and <code>match</code> patterns refer to it — so <code>import { Point as P } from "geometry.fg"</code> is error <code>E0019</code>. <code>as</code> is not available in native imports (<code>import native "lib" as name</code> names the whole library instead).</p>
 <h2 id="namespace-imports"><a class="header" href="#namespace-imports">Namespace Imports</a></h2>
@@ -303,14 +303,14 @@ name.</li>
 // Error: 'math' is a built-in module — it's already available. Use it directly: math.function()
 </code></pre>
 <p>Built-in modules are accessed via dot notation:</p>
-<pre><code class="language-forge">say math.sqrt(16)       // 4.0
-say math.pi             // 3.141592653589793
+<pre><code class="language-forge">println(math.sqrt(16))       // 4.0
+println(math.pi)             // 3.141592653589793
 let data = fs.read("file.txt")
 </code></pre>
 <h2 id="module-level-execution"><a class="header" href="#module-level-execution">Module-Level Execution</a></h2>
 <p>When a file is imported, all of its top-level statements execute. This includes not just declarations but also expression statements and side effects:</p>
 <pre><code class="language-forge">// setup.fg
-say "setting up..."         // prints during import
+println("setting up...")         // prints during import
 let config = { debug: true }
 
 fn get_config() { config }
@@ -318,7 +318,7 @@ fn get_config() { config }
 <pre><code class="language-forge">// main.fg
 import "setup.fg"           // prints "setting up..."
 let c = get_config()
-say c.debug                 // true
+println(c.debug)                 // true
 </code></pre>
 <h2 id="circular-imports"><a class="header" href="#circular-imports">Circular Imports</a></h2>
 <p>A module that imports itself, directly or through other modules, is error <code>E0019</code> with the chain:</p>

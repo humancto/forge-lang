@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -186,12 +186,12 @@
 <h2 id="basic-declaration"><a class="header" href="#basic-declaration">Basic Declaration</a></h2>
 <h3 id="classic-syntax"><a class="header" href="#classic-syntax">Classic Syntax</a></h3>
 <pre><code class="language-forge">fn greet(name) {
-    say "Hello, {name}!"
+    println("Hello, {name}!")
 }
 </code></pre>
 <h3 id="natural-syntax"><a class="header" href="#natural-syntax">Natural Syntax</a></h3>
 <pre><code class="language-forge">define greet(name) {
-    say "Hello, {name}!"
+    println("Hello, {name}!")
 }
 </code></pre>
 <p>Both forms are semantically identical. The function is bound to the given name in the current scope.</p>
@@ -200,19 +200,19 @@
 <pre><code class="language-forge">fn add(a, b) {
     a + b
 }
-say add(3, 4)   // 7
+println(add(3, 4))   // 7
 </code></pre>
 <h3 id="no-parameters"><a class="header" href="#no-parameters">No Parameters</a></h3>
 <p>Functions with no parameters use empty parentheses:</p>
 <pre><code class="language-forge">fn hello() {
-    say "hello"
+    println("hello")
 }
 hello()
 </code></pre>
 <h3 id="default-parameters"><a class="header" href="#default-parameters">Default Parameters</a></h3>
 <p>Parameters can have default values. Default values are used when the caller does not provide an argument for that position.</p>
 <pre><code class="language-forge">fn greet(name, greeting = "Hello") {
-    say "{greeting}, {name}!"
+    println("{greeting}, {name}!")
 }
 greet("Alice")              // "Hello, Alice!"
 greet("Bob", "Hi")          // "Hi, Bob!"
@@ -223,7 +223,7 @@ greet("Bob", "Hi")          // "Hi, Bob!"
 <pre><code class="language-forge">fn sum_all(numbers) {
     reduce(numbers, 0, fn(acc, n) { acc + n })
 }
-say sum_all([1, 2, 3, 4])  // 10
+println(sum_all([1, 2, 3, 4]))  // 10
 </code></pre>
 <h2 id="return-type-annotation"><a class="header" href="#return-type-annotation">Return Type Annotation</a></h2>
 <p>An optional return type annotation may follow the parameter list:</p>
@@ -238,7 +238,7 @@ say sum_all([1, 2, 3, 4])  // 10
 <pre><code class="language-forge">fn double(x) {
     x * 2
 }
-say double(5)   // 10
+println(double(5))   // 10
 </code></pre>
 <h3 id="explicit-return"><a class="header" href="#explicit-return">Explicit Return</a></h3>
 <p>The <code>return</code> keyword exits the function immediately with a value:</p>
@@ -254,7 +254,7 @@ say double(5)   // 10
     if x &lt;= 0 {
         return
     }
-    say "positive: {x}"
+    println("positive: {x}")
 }
 </code></pre>
 <p>See <a href="./jump.html">Return, Break, Continue</a> for details.</p>
@@ -265,7 +265,7 @@ say double(5)   // 10
 fn scale(x) {
     x * multiplier      // accesses 'multiplier' from outer scope
 }
-say scale(5)    // 50
+println(scale(5))    // 50
 </code></pre>
 <h2 id="recursion"><a class="header" href="#recursion">Recursion</a></h2>
 <p>Functions can call themselves recursively:</p>
@@ -273,13 +273,13 @@ say scale(5)    // 50
     if n &lt;= 1 { return 1 }
     n * factorial(n - 1)
 }
-say factorial(5)    // 120
+println(factorial(5))    // 120
 </code></pre>
 <pre><code class="language-forge">fn fib(n) {
     if n &lt;= 1 { return n }
     fib(n - 1) + fib(n - 2)
 }
-say fib(10)     // 55
+println(fib(10))     // 55
 </code></pre>
 <h2 id="async-functions"><a class="header" href="#async-functions">Async Functions</a></h2>
 <p>Async functions are declared with <code>async fn</code> (classic) or <code>forge</code> (natural):</p>
@@ -299,7 +299,7 @@ forge fetch_data(url) {
 <p>Functions can be declared inside other functions:</p>
 <pre><code class="language-forge">fn outer() {
     fn inner() {
-        say "inside"
+        println("inside")
     }
     inner()
 }
@@ -312,8 +312,8 @@ outer()     // "inside"
 fn sub(a, b) { a - b }
 
 let ops = [add, sub]
-say ops[0](10, 3)   // 13
-say ops[1](10, 3)   // 7
+println(ops[0](10, 3))   // 13
+println(ops[1](10, 3))   // 7
 </code></pre>
 <h2 id="parameter-type-annotations"><a class="header" href="#parameter-type-annotations">Parameter Type Annotations</a></h2>
 <p>Parameters can include optional type annotations:</p>

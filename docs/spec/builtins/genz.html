@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -182,6 +182,9 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="genz-debug-kit"><a class="header" href="#genz-debug-kit">GenZ Debug Kit</a></h1>
+<blockquote>
+<p><strong>Edition 2026 only.</strong> These builtins exist in edition 2026. Edition 2027, the default since Forge 0.12, removed them (<code>assert</code>, <code>assert_eq</code>, <code>eprintln</code> cover the same ground); run this page’s examples with <code>forge --edition 2026</code>, and see <a href="https://github.com/humancto/forge-lang/blob/main/docs/editions/2027.md"><code>docs/editions/2027.md</code></a> for the replacements (<code>forge fix --edition 2027</code> rewrites old code).</p>
+</blockquote>
 <p>A set of debugging and assertion functions with personality. These are fully functional tools with expressive error messages – not just jokes.</p>
 <h2 id="susvalue---value"><a class="header" href="#susvalue---value">sus(value) -&gt; value</a></h2>
 <p>Inspects a value and prints its type and content to stderr, then returns the value unchanged. Works like Rust’s <code>dbg!</code> macro – you can wrap any expression without changing program behavior.</p>

@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -228,7 +228,7 @@ fn list_users() {
 <p>Registers a function as a POST handler.</p>
 <pre><code class="language-forge">@post("/users")
 fn create_user(body) {
-    say "Creating: " + body.name
+    println("Creating: " + body.name)
     return { ok: true }
 }
 </code></pre>
@@ -275,9 +275,9 @@ fn get_user(id) {
 </div>
 <pre><code class="language-forge">@post("/search")
 fn search(body, query, req) {
-    say "Search body: " + str(body)
-    say "Query params: " + str(query)
-    say "Method: " + req.method
+    println("Search body: " + str(body))
+    println("Query params: " + str(query))
+    println("Method: " + req.method)
     return { results: [] }
 }
 </code></pre>

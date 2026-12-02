@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -225,7 +225,7 @@ impl Describable for Person {
 <h2 id="checking-satisfaction"><a class="header" href="#checking-satisfaction">Checking Satisfaction</a></h2>
 <p>The <code>satisfies()</code> built-in function checks whether a value’s type satisfies a given interface at runtime:</p>
 <pre><code class="language-forge">set alice to craft Person { name: "Alice", age: 30 }
-say satisfies(alice, Describable)   // true
+println(satisfies(alice, Describable))   // true
 </code></pre>
 <p>If a type has not implemented the interface, <code>satisfies()</code> returns <code>false</code>:</p>
 <pre><code class="language-forge">thing Robot {
@@ -233,7 +233,7 @@ say satisfies(alice, Describable)   // true
 }
 
 set r to craft Robot { id: 1 }
-say satisfies(r, Describable)   // false
+println(satisfies(r, Describable))   // false
 </code></pre>
 <h2 id="multiple-interfaces"><a class="header" href="#multiple-interfaces">Multiple Interfaces</a></h2>
 <p>A single type may implement multiple interfaces:</p>

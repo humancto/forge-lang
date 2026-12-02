@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -186,27 +186,27 @@
 <h2 id="functions"><a class="header" href="#functions">Functions</a></h2>
 <h3 id="npcname---string"><a class="header" href="#npcname---string">npc.name() -&gt; string</a></h3>
 <p>Returns a random full name (first + last).</p>
-<pre><code class="language-forge">say npc.name()  // e.g. "Luna Nakamura"
+<pre><code class="language-forge">println(npc.name())  // e.g. "Luna Nakamura"
 </code></pre>
 <h3 id="npcfirst_name---string"><a class="header" href="#npcfirst_name---string">npc.first_name() -&gt; string</a></h3>
 <p>Returns a random first name from a diverse, gender-neutral pool.</p>
-<pre><code class="language-forge">say npc.first_name()  // e.g. "Phoenix"
+<pre><code class="language-forge">println(npc.first_name())  // e.g. "Phoenix"
 </code></pre>
 <h3 id="npclast_name---string"><a class="header" href="#npclast_name---string">npc.last_name() -&gt; string</a></h3>
 <p>Returns a random last name from a globally diverse pool.</p>
-<pre><code class="language-forge">say npc.last_name()  // e.g. "Patel"
+<pre><code class="language-forge">println(npc.last_name())  // e.g. "Patel"
 </code></pre>
 <h3 id="npcemail---string"><a class="header" href="#npcemail---string">npc.email() -&gt; string</a></h3>
 <p>Returns a random email address.</p>
-<pre><code class="language-forge">say npc.email()  // e.g. "luna.garcia42@proton.me"
+<pre><code class="language-forge">println(npc.email())  // e.g. "luna.garcia42@proton.me"
 </code></pre>
 <h3 id="npcusername---string"><a class="header" href="#npcusername---string">npc.username() -&gt; string</a></h3>
 <p>Returns a random username in the format <code>adjective_noun123</code>.</p>
-<pre><code class="language-forge">say npc.username()  // e.g. "turbo_wizard847"
+<pre><code class="language-forge">println(npc.username())  // e.g. "turbo_wizard847"
 </code></pre>
 <h3 id="npcphone---string"><a class="header" href="#npcphone---string">npc.phone() -&gt; string</a></h3>
 <p>Returns a random US-format phone number.</p>
-<pre><code class="language-forge">say npc.phone()  // e.g. "(555) 234-5678"
+<pre><code class="language-forge">println(npc.phone())  // e.g. "(555) 234-5678"
 </code></pre>
 <h3 id="npcnumbermin-max---int"><a class="header" href="#npcnumbermin-max---int">npc.number(min?, max?) -&gt; int</a></h3>
 <p>Returns a random integer. Defaults to range 0-100.</p>
@@ -217,40 +217,40 @@ npc.number(1000, 9999)  // 4-digit number
 <h3 id="npcpickarray---any"><a class="header" href="#npcpickarray---any">npc.pick(array) -&gt; any</a></h3>
 <p>Returns a random element from the given array.</p>
 <pre><code class="language-forge">let color = npc.pick(["red", "green", "blue"])
-say color  // e.g. "green"
+println(color)  // e.g. "green"
 </code></pre>
 <h3 id="npcbool---bool"><a class="header" href="#npcbool---bool">npc.bool() -&gt; bool</a></h3>
 <p>Returns a random boolean.</p>
-<pre><code class="language-forge">say npc.bool()  // true or false
+<pre><code class="language-forge">println(npc.bool())  // true or false
 </code></pre>
 <h3 id="npcsentenceword_count---string"><a class="header" href="#npcsentenceword_count---string">npc.sentence(word_count?) -&gt; string</a></h3>
 <p>Returns a random sentence. Default word count is 5-12.</p>
-<pre><code class="language-forge">say npc.sentence()    // e.g. "The quick data flows through every node."
-say npc.sentence(5)   // exactly 5 words
+<pre><code class="language-forge">println(npc.sentence())    // e.g. "The quick data flows through every node."
+println(npc.sentence(5))   // exactly 5 words
 </code></pre>
 <h3 id="npcword---string"><a class="header" href="#npcword---string">npc.word() -&gt; string</a></h3>
 <p>Returns a single random word.</p>
-<pre><code class="language-forge">say npc.word()  // e.g. "algorithms"
+<pre><code class="language-forge">println(npc.word())  // e.g. "algorithms"
 </code></pre>
 <h3 id="npcid---string"><a class="header" href="#npcid---string">npc.id() -&gt; string</a></h3>
 <p>Returns a random UUID-like identifier (format: <code>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</code>).</p>
-<pre><code class="language-forge">say npc.id()  // e.g. "a3b2f1c8-d4e5-f6a7-b8c9-d0e1f2a3b4c5"
+<pre><code class="language-forge">println(npc.id())  // e.g. "a3b2f1c8-d4e5-f6a7-b8c9-d0e1f2a3b4c5"
 </code></pre>
 <h3 id="npccolor---string"><a class="header" href="#npccolor---string">npc.color() -&gt; string</a></h3>
 <p>Returns a random hex color code.</p>
-<pre><code class="language-forge">say npc.color()  // e.g. "#3a7fb2"
+<pre><code class="language-forge">println(npc.color())  // e.g. "#3a7fb2"
 </code></pre>
 <h3 id="npcip---string"><a class="header" href="#npcip---string">npc.ip() -&gt; string</a></h3>
 <p>Returns a random IPv4 address.</p>
-<pre><code class="language-forge">say npc.ip()  // e.g. "192.168.45.12"
+<pre><code class="language-forge">println(npc.ip())  // e.g. "192.168.45.12"
 </code></pre>
 <h3 id="npcurl---string"><a class="header" href="#npcurl---string">npc.url() -&gt; string</a></h3>
 <p>Returns a random URL.</p>
-<pre><code class="language-forge">say npc.url()  // e.g. "https://techflow.io/dashboard"
+<pre><code class="language-forge">println(npc.url())  // e.g. "https://techflow.io/dashboard"
 </code></pre>
 <h3 id="npccompany---string"><a class="header" href="#npccompany---string">npc.company() -&gt; string</a></h3>
 <p>Returns a random company name.</p>
-<pre><code class="language-forge">say npc.company()  // e.g. "QuantumLeap"
+<pre><code class="language-forge">println(npc.company())  // e.g. "QuantumLeap"
 </code></pre>
 <h2 id="example-seeding-a-database"><a class="header" href="#example-seeding-a-database">Example: Seeding a Database</a></h2>
 <pre><code class="language-forge">db.open(":memory:")

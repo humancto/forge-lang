@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d5ff92f4.js";
+            window.path_to_searchindex_js = "../searchindex-9b949c1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fdd2f5ad.js"></script>
+        <script src="../toc-9a56ef4d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -204,15 +204,15 @@
 <h3 id="httpgeturl-options---object"><a class="header" href="#httpgeturl-options---object">http.get(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP GET request.</p>
 <pre><code class="language-forge">let resp = http.get("https://api.example.com/users")
-say resp.status  // 200
-say resp.json    // [{id: 1, name: "Alice"}, ...]
+println(resp.status)  // 200
+println(resp.json)    // [{id: 1, name: "Alice"}, ...]
 </code></pre>
 <h3 id="httpposturl-options---object"><a class="header" href="#httpposturl-options---object">http.post(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP POST request.</p>
 <pre><code class="language-forge">let resp = http.post("https://api.example.com/users", {
     body: { name: "Alice", email: "alice@example.com" }
 })
-say resp.status  // 201
+println(resp.status)  // 201
 </code></pre>
 <h3 id="httpputurl-options---object"><a class="header" href="#httpputurl-options---object">http.put(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP PUT request.</p>
@@ -223,7 +223,7 @@ say resp.status  // 201
 <h3 id="httpdeleteurl-options---object"><a class="header" href="#httpdeleteurl-options---object">http.delete(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP DELETE request.</p>
 <pre><code class="language-forge">let resp = http.delete("https://api.example.com/users/1")
-say resp.status  // 204
+println(resp.status)  // 204
 </code></pre>
 <h3 id="httppatchurl-options---object"><a class="header" href="#httppatchurl-options---object">http.patch(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP PATCH request.</p>
@@ -234,7 +234,7 @@ say resp.status  // 204
 <h3 id="httpheadurl-options---object"><a class="header" href="#httpheadurl-options---object">http.head(url, options?) -&gt; object</a></h3>
 <p>Sends an HTTP HEAD request (headers only, no body).</p>
 <pre><code class="language-forge">let resp = http.head("https://example.com")
-say resp.status
+println(resp.status)
 </code></pre>
 <h3 id="options-object"><a class="header" href="#options-object">Options Object</a></h3>
 <div class="table-wrapper">
@@ -283,7 +283,7 @@ say resp.status
 <h3 id="httpdownloadurl-destination---object"><a class="header" href="#httpdownloadurl-destination---object">http.download(url, destination?) -&gt; object</a></h3>
 <p>Downloads a file from <code>url</code> and saves it to <code>destination</code>. If no destination is provided, the filename is derived from the URL. Returns an object with <code>path</code>, <code>size</code>, and <code>status</code>.</p>
 <pre><code class="language-forge">let result = http.download("https://example.com/data.zip", "data.zip")
-say result.size  // bytes downloaded
+println(result.size)  // bytes downloaded
 </code></pre>
 <h3 id="httpcrawlurl---object"><a class="header" href="#httpcrawlurl---object">http.crawl(url) -&gt; object</a></h3>
 <p>Fetches a web page and extracts structured data. Returns an object with:</p>
@@ -304,8 +304,8 @@ say result.size  // bytes downloaded
 </table>
 </div>
 <pre><code class="language-forge">let page = http.crawl("https://example.com")
-say page.title
-say len(page.links)
+println(page.title)
+println(len(page.links))
 </code></pre>
 <h3 id="httpresponsestatus-body-headers---object"><a class="header" href="#httpresponsestatus-body-headers---object">http.response(status, body?, headers?) -&gt; object</a></h3>
 <p>Builds the response an HTTP handler returns when it needs a status code other than 200, response headers, or a body that is not JSON (see <a href="#server-decorators">Server Decorators</a>).</p>
