@@ -131,7 +131,7 @@ jobs:
         run: |
           python -m pip install --no-index --find-links dist forge-lang
           cd "$RUNNER_TEMP"
-          python -c "import forge_lang; assert forge_lang.Sandbox().run('say 1 + 1').stdout == '2\n'; print(forge_lang.__version__, 'ok')"
+          python -c "import forge_lang; assert forge_lang.Sandbox().run('println(1 + 1)').stdout == '2\n'; print(forge_lang.__version__, 'ok')"
       - uses: actions/upload-artifact@v4
         with:
           name: wheels-${{ matrix.platform.name }}
