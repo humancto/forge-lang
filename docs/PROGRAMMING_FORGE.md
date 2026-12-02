@@ -3,7 +3,7 @@ title: "Programming Forge"
 subtitle: "The Internet-Native Language That Reads Like English"
 author: "Archith Rapaka"
 edition: "First Edition"
-version: "0.11.0"
+version: "0.12.0"
 year: "2026"
 publisher: "Self-Published"
 lang: "en"
@@ -12062,7 +12062,7 @@ Display version information.
 
 ```bash
 forge version
-# Output: Forge v0.11.0
+# Output: Forge v0.12.0
 #         Internet-native programming language
 #         Bytecode VM with mark-sweep GC
 ```

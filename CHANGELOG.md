@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-02
+
 ### Added
 
 - **Unicode escapes and `chr`/`ord`** (both engines, all editions) — `"..."` strings accept `\u{e9}` / `\u{1F600}` (1 to 6 hex digits) and `\u00e9` (exactly 4; a surrogate pair `\uD83D\uDE00` is one character); a lone surrogate, a value above `10FFFF` or a malformed escape is a syntax error saying how to write it, and an unknown escape lists the valid ones. `chr(n)` returns the character for a code point, `ord(s)` the code point of a one-character string (invalid arguments are E0015 on both engines). `llms.txt` and the spec list every escape (V3 finding 19).
