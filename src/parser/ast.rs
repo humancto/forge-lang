@@ -83,6 +83,8 @@ pub enum Stmt {
         body: Vec<SpannedStmt>,
         decorators: Vec<Decorator>,
         is_async: bool,
+        /// `requires` / `ensures` / `uses` clauses (RFC 0009).
+        clauses: Clauses,
     },
     /// `let [mut] {a, b: c} = v`, `let [mut] [x, ...rest] = v`,
     /// `let [mut] (a, b) = v`, and the 2026 `unpack ... from v`.
@@ -346,6 +348,66 @@ pub enum UnaryOp {
     Neg,
     Not,
 }
+
+/// The contract and effect clauses written between a function's signature
+/// and its body (RFC 0009):
+///
+/// ```text
+/// fn withdraw(acct, amount) -> Account
+///     requires amount > 0
+///     ensures result.balance == acct.balance - amount
+///     uses none
+/// { ... }
+/// ```
+#[derive(Debug, Clone, Default)]
+pub struct Clauses {
+    /// Preconditions, in source order.
+    pub requires: Vec<Clause>,
+    /// Postconditions, in source order (`result` is the returned value,
+    /// `old(e)` the value of `e` on entry).
+    pub ensures: Vec<Clause>,
+    /// The capabilities the function may use; `None` when there is no
+    /// `uses` clause (unconstrained), `Some(vec![])` for `uses none`.
+    pub uses: Option<Vec<Effect>>,
+}
+
+impl Clauses {
+    pub fn is_empty(&self) -> bool {
+        self.requires.is_empty() && self.ensures.is_empty() && self.uses.is_none()
+    }
+}
+
+/// One `requires` or `ensures` condition.
+#[derive(Debug, Clone)]
+pub struct Clause {
+    pub expr: Expr,
+    /// Line of the clause keyword.
+    pub line: usize,
+    pub col: usize,
+}
+
+/// One entry of a `uses` clause: a capability name with an optional scope,
+/// `net("api.example.com")`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Effect {
+    pub name: String,
+    pub scope: Option<String>,
+}
+
+/// The capability names a `uses` clause may list, and whether each takes a
+/// scope argument (a path prefix, host or library, as the matching
+/// `--allow-*` flag does).
+pub const EFFECT_NAMES: &[(&str, bool)] = &[
+    ("read", true),
+    ("write", true),
+    ("net", true),
+    ("env", false),
+    ("db", false),
+    ("run", false),
+    ("ai", false),
+    ("process", false),
+    ("ffi", true),
+];
 
 #[derive(Debug, Clone)]
 #[allow(dead_code)]

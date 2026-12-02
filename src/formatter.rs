@@ -369,6 +369,9 @@ pub fn format_tokens(source: &str) -> Result<String, LexError> {
     // Indent level of the line that opened each still-open bracket.
     let mut open: Vec<usize> = Vec::new();
     let mut prev_blank = false;
+    // Between a function's signature line and the `{` of its body: the
+    // `requires` / `ensures` / `uses` clause lines there are indented once.
+    let mut after_signature = false;
     for line in &lines {
         if line.is_empty() {
             if !prev_blank {
@@ -380,9 +383,28 @@ pub fn format_tokens(source: &str) -> Result<String, LexError> {
         prev_blank = false;
 
         let mut level = open.last().map_or(0, |owner| owner + 1);
+        let code: Vec<&Token> = line.iter().filter_map(|item| item.token).collect();
+        let is_clause = after_signature
+            && matches!(code.first(), Some(Token::Ident(w)) if matches!(w.as_str(), "requires" | "ensures" | "uses"));
+        // A comment between clauses is indented with them.
+        let with_clauses = is_clause || (after_signature && code.is_empty());
+        // The body's `{` may end a clause line; the body is still indented
+        // from the function, not from the clause.
+        let clause_indent = usize::from(with_clauses);
+        level += clause_indent;
+        if !code.is_empty() {
+            let starts_fn = code
+                .iter()
+                .take(2)
+                .any(|t| matches!(t, Token::Fn | Token::Define));
+            let opens_body = matches!(code.last(), Some(Token::LBrace));
+            after_signature = (starts_fn || is_clause) && !opens_body;
+        }
         for (index, item) in line.iter().enumerate() {
             match item.token {
-                Some(Token::LBrace | Token::LBracket | Token::LParen) => open.push(level),
+                Some(Token::LBrace | Token::LBracket | Token::LParen) => {
+                    open.push(level - clause_indent)
+                }
                 Some(Token::RBrace | Token::RBracket | Token::RParen) => {
                     let owner = open.pop().unwrap_or(0);
                     if index == 0 {
@@ -1058,6 +1080,7 @@ otherwise { z() }
             let ast = |src: &str| {
                 let tokens = Lexer::new(src).tokenize().unwrap();
                 crate::parser::Parser::new(tokens)
+                    .accepting_clauses()
                     .parse_program()
                     .map(|p| strip_spans(&format!("{:?}", p)))
                     .map_err(|e| e.to_string())
@@ -1085,5 +1108,27 @@ otherwise { z() }
         }
         out.push_str(rest);
         out
+    }
+
+    #[test]
+    fn clause_lines_are_indented_once_under_the_signature() {
+        let src = "fn withdraw(balance: Int, amount: Int) -> Int\nrequires amount > 0\n// both in cents\n        ensures result == balance - amount\nuses none\n{\nreturn balance - amount\n}\n";
+        let formatted = fmt(src);
+        assert_eq!(
+            formatted,
+            "fn withdraw(balance: Int, amount: Int) -> Int\n    requires amount > 0\n    // both in cents\n    ensures result == balance - amount\n    uses none\n{\n    return balance - amount\n}\n"
+        );
+        assert_eq!(fmt(&formatted), formatted);
+
+        // The body may open on the last clause line, also inside an impl.
+        let src = "impl T {\nfn get(it) -> Int\nrequires it.x > 0 {\nif true {\nreturn 1\n} else {\nreturn 2\n}\n}\n}\n";
+        assert_eq!(
+            fmt(src),
+            "impl T {\n    fn get(it) -> Int\n        requires it.x > 0 {\n        if true {\n            return 1\n        } else {\n            return 2\n        }\n    }\n}\n"
+        );
+
+        // The words are ordinary names elsewhere and get no extra indent.
+        let src = "fn f() {\n    return 1\n}\nlet uses = 1\nuses\nrequires = 2\n";
+        assert_eq!(fmt(src), src);
     }
 }

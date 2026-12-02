@@ -1,6 +1,6 @@
 # RFC 0009: Contracts and Effects — Functions That State What They Promise
 
-- **Status:** draft
+- **Status:** accepted (in development: step 1 of the implementation notes, the syntax, has landed; clauses are refused at run time until they are enforced)
 - **Author:** Forge maintainers
 - **Date:** 2026-12-01
 
