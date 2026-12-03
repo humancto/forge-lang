@@ -32,6 +32,15 @@ pub struct Parser {
     /// Edition 2027 or later: report the removed natural-syntax forms
     /// (`parser/removed.rs`). Read once, when the parser is created.
     report_removed: bool,
+    /// Whether `requires` / `ensures` / `uses` clauses are accepted. Off by
+    /// default until both engines enforce them (RFC 0009): a clause that
+    /// parsed but was not checked would be a silent lie, so run paths
+    /// refuse it. Tools that only read the syntax turn it on
+    /// ([`Parser::accepting_clauses`]).
+    accept_clauses: bool,
+    /// Set while a clause condition is parsed: `Name {` there starts the
+    /// function body, never a struct literal.
+    in_clause: bool,
     /// Names bound by `import "path" as name` so far: `name.Point { ... }`
     /// is a struct literal only after such an import (elsewhere
     /// `a.B { x: 1 }` keeps its old meaning).
@@ -56,8 +65,17 @@ impl Parser {
             or_alternative: false,
             report_removed: crate::semantics::edition::current()
                 >= crate::semantics::edition::Edition::E2027,
+            accept_clauses: false,
+            in_clause: false,
             namespaces: std::collections::HashSet::new(),
         }
+    }
+
+    /// Accept contract and effect clauses on functions (RFC 0009). For
+    /// tools that read syntax without running it (the formatter, tests).
+    pub fn accepting_clauses(mut self) -> Self {
+        self.accept_clauses = true;
+        self
     }
 
     /// A parser that also builds a [`SyntaxIndex`] of every name and scope
@@ -1414,10 +1432,11 @@ impl Parser {
                 None
             };
 
+            let clauses = p.parse_clauses()?;
             let body = p.parse_block()?;
-            Ok((type_params, params, return_type, body))
+            Ok((type_params, params, return_type, clauses, body))
         });
-        let (type_params, params, return_type, body) = parsed?;
+        let (type_params, params, return_type, clauses, body) = parsed?;
         let end = self.prev_end();
         self.set_visible(def, end);
 
@@ -1429,7 +1448,115 @@ impl Parser {
             body,
             decorators,
             is_async,
+            clauses,
         })
+    }
+
+    /// The `requires` / `ensures` / `uses` clauses between a function's
+    /// signature and its body (RFC 0009), in any order. The three words
+    /// are names everywhere else: only an identifier in this position,
+    /// which was a syntax error before, starts a clause.
+    fn parse_clauses(&mut self) -> Result<Clauses, ParseError> {
+        let mut clauses = Clauses::default();
+        loop {
+            // Clauses usually sit on their own lines; only look past the
+            // line break when a clause keyword follows it.
+            let mut ahead = self.pos;
+            while matches!(
+                self.tokens.get(ahead).map(|t| &t.token),
+                Some(Token::Newline)
+            ) {
+                ahead += 1;
+            }
+            let word = match self.tokens.get(ahead).map(|t| &t.token) {
+                Some(Token::Ident(w)) if matches!(w.as_str(), "requires" | "ensures" | "uses") => {
+                    w.clone()
+                }
+                _ => return Ok(clauses),
+            };
+            self.pos = ahead;
+            let (line, col) = self.current_pos();
+            if !self.accept_clauses {
+                return Err(self.error(&crate::semantics::contracts::not_enforced_yet(&word)));
+            }
+            self.advance();
+            if word == "uses" {
+                if clauses.uses.is_some() {
+                    return Err(self.error("a function has at most one `uses` clause"));
+                }
+                clauses.uses = Some(self.parse_effects()?);
+                continue;
+            }
+            let was = std::mem::replace(&mut self.in_clause, true);
+            let expr = self.parse_expr();
+            self.in_clause = was;
+            let clause = Clause {
+                expr: expr?,
+                line,
+                col,
+            };
+            if word == "requires" {
+                clauses.requires.push(clause);
+            } else {
+                clauses.ensures.push(clause);
+            }
+        }
+    }
+
+    /// The effect list of a `uses` clause: `none`, or capability names
+    /// with an optional string scope, separated by commas.
+    fn parse_effects(&mut self) -> Result<Vec<Effect>, ParseError> {
+        let mut effects: Vec<Effect> = Vec::new();
+        loop {
+            let name = match self.current_token() {
+                Token::Ident(name) => name.clone(),
+                _ => return Err(self.error(&crate::semantics::contracts::expected_effect())),
+            };
+            if name == "none" {
+                if !effects.is_empty() {
+                    return Err(self.error("`uses none` cannot list other effects"));
+                }
+                self.advance();
+                if self.check(&Token::Comma) {
+                    return Err(self.error("`uses none` cannot list other effects"));
+                }
+                return Ok(effects);
+            }
+            let Some((_, takes_scope)) = EFFECT_NAMES.iter().find(|(n, _)| *n == name) else {
+                return Err(self.error(&crate::semantics::contracts::unknown_effect(&name)));
+            };
+            self.advance();
+            let scope = if self.check(&Token::LParen) {
+                if !takes_scope {
+                    return Err(self.error(&format!("effect `{}` takes no scope argument", name)));
+                }
+                self.advance();
+                let scope = match self.current_token() {
+                    Token::StringLit(text) => crate::lexer::literal_braces(&text).into_owned(),
+                    _ => {
+                        return Err(self.error(&format!(
+                            "the scope of effect `{}` must be a string literal, e.g. {}(\"...\")",
+                            name, name
+                        )))
+                    }
+                };
+                self.advance();
+                self.expect(Token::RParen)?;
+                Some(scope)
+            } else {
+                None
+            };
+            let effect = Effect { name, scope };
+            if effects.contains(&effect) {
+                return Err(self.error("the same effect is listed twice"));
+            }
+            effects.push(effect);
+            if self.check(&Token::Comma) {
+                self.advance();
+            } else {
+                return Ok(effects);
+            }
+        }
     }
 
     fn parse_struct_def(&mut self) -> Result<Stmt, ParseError> {
@@ -2298,6 +2425,7 @@ impl Parser {
                     }
                     if let Expr::Ident(ns) = &expr {
                         if self.namespaces.contains(ns)
+                            && !self.in_clause
                             && field.chars().next().is_some_and(|c| c.is_uppercase())
                             && self.check(&Token::LBrace)
                             && self.brace_opens_struct_fields()
@@ -2426,6 +2554,7 @@ impl Parser {
 
                 // Check for struct init: Name { field: value }
                 if name.chars().next().is_some_and(|c| c.is_uppercase())
+                    && !self.in_clause
                     && self.check(&Token::LBrace)
                     && self.brace_opens_struct_fields()
                 {
@@ -3984,5 +4113,171 @@ mod tests {
             .map(|o| format!("{:?}", o.role))
             .collect();
         assert_eq!(kinds, vec!["Def(PatternBinding)", "Ref", "Ref", "Ref"]);
+    }
+
+    // ---- contract and effect clauses (RFC 0009) ----
+
+    fn parse_with_clauses(input: &str) -> Result<Program, ParseError> {
+        let tokens = Lexer::new(input).tokenize().expect("lexing should succeed");
+        Parser::new(tokens).accepting_clauses().parse_program()
+    }
+
+    fn clauses_of(input: &str) -> Clauses {
+        let program = parse_with_clauses(input).expect("parsing should succeed");
+        let Stmt::FnDef { clauses, .. } = &program.statements[0].stmt else {
+            panic!("expected a function");
+        };
+        clauses.clone()
+    }
+
+    #[test]
+    fn functions_carry_requires_ensures_and_uses() {
+        let c = clauses_of(
+            "fn withdraw(balance: Int, amount: Int) -> Int\n    requires amount > 0\n    requires amount <= balance\n    ensures result == balance - amount\n    uses none\n{\n    return balance - amount\n}",
+        );
+        assert_eq!(c.requires.len(), 2);
+        assert_eq!(c.ensures.len(), 1);
+        assert_eq!(c.uses, Some(vec![]));
+        assert_eq!((c.requires[0].line, c.requires[0].col), (2, 5));
+        assert_eq!(c.requires[1].line, 3);
+        assert!(
+            matches!(c.ensures[0].expr, Expr::BinOp { .. }),
+            "{:?}",
+            c.ensures[0].expr
+        );
+
+        // On one line, in any order, and with scoped effects.
+        let c = clauses_of(
+            "fn f(x) uses net(\"api.example.com\"), read, read(\"./data\") ensures result > 0 requires x > 0 { return x }",
+        );
+        assert_eq!((c.requires.len(), c.ensures.len()), (1, 1));
+        let effects: Vec<(String, Option<String>)> = c
+            .uses
+            .expect("a uses clause")
+            .into_iter()
+            .map(|e| (e.name, e.scope))
+            .collect();
+        assert_eq!(
+            effects,
+            [
+                ("net".to_string(), Some("api.example.com".to_string())),
+                ("read".to_string(), None),
+                ("read".to_string(), Some("./data".to_string())),
+            ]
+        );
+
+        // No clause: nothing recorded, and `uses` absent is not `uses none`.
+        let c = clauses_of("fn f() { }");
+        assert!(c.is_empty());
+        assert_eq!(c.uses, None);
+    }
+
+    #[test]
+    fn clauses_apply_to_methods_and_async_functions() {
+        let program = parse_with_clauses(
+            "struct T { x: Int }\nimpl T {\n    fn get(it) -> Int\n        requires it.x > 0\n    {\n        return it.x\n    }\n}\nasync fn g() uses net { }",
+        )
+        .expect("parses");
+        let Stmt::ImplBlock { methods, .. } = &program.statements[1].stmt else {
+            panic!("expected an impl block: {:?}", program.statements[1].stmt);
+        };
+        let Stmt::FnDef { clauses, .. } = &methods[0].stmt else {
+            panic!("expected a method");
+        };
+        assert_eq!(clauses.requires.len(), 1);
+        let Stmt::FnDef {
+            clauses, is_async, ..
+        } = &program.statements[2].stmt
+        else {
+            panic!("expected a function");
+        };
+        assert!(*is_async);
+        assert_eq!(clauses.uses.as_ref().map(Vec::len), Some(1));
+    }
+
+    #[test]
+    fn clause_words_stay_ordinary_names() {
+        // Only the position between a signature and its body is a clause.
+        let program = parse_program(
+            "let requires = 1\nlet ensures = 2\nlet uses = [requires, ensures]\nlet none = 0\nfn old(result) { return result }\nprintln(old(uses))\nfn f(requires, uses) {\n    return requires + uses\n}",
+        );
+        assert_eq!(program.statements.len(), 7);
+    }
+
+    #[test]
+    fn a_clause_condition_never_swallows_the_body_as_a_struct_literal() {
+        let c = clauses_of("fn f(x) requires x == Limit { }");
+        assert!(
+            matches!(&c.requires[0].expr, Expr::BinOp { right, .. } if matches!(**right, Expr::Ident(_))),
+            "{:?}",
+            c.requires[0].expr
+        );
+        // The same holds for a member of an imported namespace.
+        let program = parse_with_clauses(
+            "import \"limits.fg\" as limits\nfn f(x) requires x == limits.Limit { }",
+        )
+        .expect("the brace is the body");
+        let Stmt::FnDef { clauses, body, .. } = &program.statements[1].stmt else {
+            panic!("expected a function");
+        };
+        assert_eq!((clauses.requires.len(), body.len()), (1, 0));
+        // Outside a clause the same shape is still a struct literal.
+        let program = parse_program("let v = Limit { }");
+        let Stmt::Let { value, .. } = &program.statements[0].stmt else {
+            panic!("expected a let");
+        };
+        assert!(matches!(value, Expr::StructInit { .. }));
+    }
+
+    #[test]
+    fn malformed_clauses_are_syntax_errors() {
+        for (source, expected) in [
+            ("fn f() uses teleport { }", "unknown effect `teleport`"),
+            ("fn f() uses { }", "expected an effect after `uses`"),
+            (
+                "fn f() uses none, net { }",
+                "`uses none` cannot list other effects",
+            ),
+            (
+                "fn f() uses net, none { }",
+                "`uses none` cannot list other effects",
+            ),
+            ("fn f() uses net uses read { }", "at most one `uses` clause"),
+            (
+                "fn f() uses env(\"HOME\") { }",
+                "effect `env` takes no scope argument",
+            ),
+            ("fn f(h) uses net(h) { }", "must be a string literal"),
+            (
+                "fn f() uses net, net { }",
+                "the same effect is listed twice",
+            ),
+        ] {
+            let err = parse_with_clauses(source).expect_err(source);
+            assert!(err.message.contains(expected), "{source}: {}", err.message);
+        }
+        // Scoped and unscoped forms of one capability are different entries.
+        assert!(parse_with_clauses("fn f() uses net, net(\"a.example\") { }").is_ok());
+    }
+
+    #[test]
+    fn clauses_are_refused_where_code_is_run() {
+        // Neither engine enforces clauses yet, and both parse with
+        // `Parser::new`: a written contract is never silently ignored.
+        for (source, word) in [
+            ("fn f(x) requires x > 0 { }", "requires"),
+            ("fn f(x)\n    ensures result > 0\n{ }", "ensures"),
+            ("fn f() uses none { }", "uses"),
+        ] {
+            let tokens = Lexer::new(source).tokenize().expect("lexes");
+            let err = Parser::new(tokens).parse_program().expect_err(source);
+            assert!(
+                err.message
+                    .starts_with(&format!("`{word}` clauses are not enforced yet")),
+                "{}",
+                err.message
+            );
+            assert!(err.message.contains("\n  hint: "), "{}", err.message);
+        }
     }
 }

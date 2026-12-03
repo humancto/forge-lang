@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Contract and effect clause syntax (RFC 0009, first step)** — a function may carry `requires <condition>`, `ensures <condition>` and `uses <effects>` between its signature and its body (`uses none`, or capability names with an optional scope: `uses net("api.example.com"), read("./data")`). The three words stay ordinary names everywhere else, and `forge fmt` indents clause lines once. **Clauses are not enforced yet, so a program that writes one is refused** with a syntax error saying so, on both engines; enforcement follows in later steps of the RFC.
+
 ## [0.12.0] - 2026-12-02
 
 ### Added
